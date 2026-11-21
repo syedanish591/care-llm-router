@@ -1,0 +1,12 @@
+1.0 mc 0.1 {'v4': np.float64(0.0061), 'v5a': np.float64(0.0008), 'v5b': np.float64(0.0012), 'v5c': np.float64(0.0008)}
+1.0 mc 0.15 {'v4': np.float64(0.0135), 'v5a': np.float64(0.0114), 'v5b': np.float64(0.0121), 'v5c': np.float64(0.0004)}
+1.0 mc 0.2 {'v4': np.float64(0.017), 'v5a': np.float64(0.018), 'v5b': np.float64(0.0186), 'v5c': np.float64(0.0004)}
+1.0 nonmc 0.1 {'v4': np.float64(0.0162), 'v5a': np.float64(0.0158), 'v5b': np.float64(0.0158), 'v5c': np.float64(0.0005)}
+1.0 nonmc 0.15 {'v4': np.float64(0.0136), 'v5a': np.float64(0.0168), 'v5b': np.float64(0.0168), 'v5c': np.float64(0.0006)}
+1.0 nonmc 0.2 {'v4': np.float64(0.0093), 'v5a': np.float64(0.0124), 'v5b': np.float64(0.0124), 'v5c': np.float64(0.0005)}
+0.85 mc 0.1 {'v4': np.float64(0.0067), 'v5a': np.float64(0.0015), 'v5b': np.float64(0.0025), 'v5c': np.float64(0.0004)}
+0.85 mc 0.15 {'v4': np.float64(0.0119), 'v5a': np.float64(0.0116), 'v5b': np.float64(0.013), 'v5c': np.float64(0.0004)}
+0.85 mc 0.2 {'v4': np.float64(0.0169), 'v5a': np.float64(0.0181), 'v5b': np.float64(0.0191), 'v5c': np.float64(0.0012)}
+0.85 nonmc 0.1 {'v4': np.float64(0.0155), 'v5a': np.float64(0.019), 'v5b': np.float64(0.0191), 'v5c': np.float64(0.0004)}
+0.85 nonmc 0.15 {'v4': np.float64(0.012), 'v5a': np.float64(0.0136), 'v5b': np.float64(0.0136), 'v5c': np.float64(0.0002)}
+0.85 nonmc 0.2 {'v4': np.float64(0.0114), 'v5a': np.float64(0.0), 'v5b': np.float64(0.0), 'v5c': np.float64(0.0)}

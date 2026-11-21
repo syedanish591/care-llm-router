@@ -1,0 +1,44 @@
+# CARE research change log
+
+Each entry: what changed, why, which reviewer concern it answers, before/after numbers, and status.
+Development results come from the 2,681 development questions; final results will come only from the fresh test set.
+
+## 2026-11-21 · v4 reference frozen for comparison
+- Git repository initialised; commit `904cdc5`, tag `v4-reference`. The keys file, `archive/`, `logs/` and artifact folders are not tracked.
+- `research/5_v5/v4_reference_manifest.md5`: checksums of all router, service, collection, test and script files and the deployed artifacts
+  (model `faff9cc8…`, thresholds `407c2122…`, report `af6ef9ca…`).
+- Copy of the deployed artifacts: `archive/superseded_models/artifacts_v4_platt_2026-11-21/`.
+
+## 2026-11-21 · P1.1 fixed threshold grid (development)
+- Why: v4 `pick()` used calibration scores as threshold candidates, so the Learn-then-Test proof did not apply exactly (audit C2).
+- Change: candidates = quantiles of TRAINING out-of-fold scores; v5a/v5b/v5c compared with v4 on the 100 development splits.
+- Result (15% target): v4 58.6% kept, v5b 58.3%, v5a 54.6%, v5c 53.3%. v4 path reproduces `final_results_v4.json` exactly.
+- Decision D8 (development choice, to be frozen before fresh calibration and final testing): **v5b**, i.e. start the fixed
+  sequence one grid step after the first step that training data predicts will pass. Chosen after seeing v5a fail on three
+  development splits. Validity does not depend on this choice; only coverage does.
+- Files: `research/5_v5/p11_fixed_grid.py`, `cert.py`, `test_ltt.py`, `r_p11_p12.json`, `r_p11_splits.csv`, `p11_full.log`.
+
+## 2026-11-21 · P1.2 validity verification (development)
+- Synthetic simulation: 10,000 repetitions per setting (the plan first said 20,000; the run used 10,000, after a 2,000-repetition pilot).
+  Violations at most 1.9% for every procedure against a nominal 5%.
+- Semi-real check (100 splits x 200 resampled calibration sets, no test noise): at most 1.3% for every procedure.
+- Fast mode: true violations with delta/2 are 1.0–1.9% (nominal 5%); the 10/10/6% test-split violations behind v4's delta/4 were noise.
+  Recommendation D1: delta/2 (not yet frozen).
+- Files: `research/5_v5/p12_validity_sim.py`, `r_p12_sim.json`, `p12_sim.log`. Written proof: still to add (`GUARANTEE.md`).
+
+## 2026-11-21 · P1.3 deployed router with held-out calibration (side by side; v4 still deployed)
+- Why: v4 `train.py` set lanes and thresholds on out-of-fold scores of other models, reusing the same rows (audit C3).
+- New files: `care_router/certify.py` (v5b certification), `care_router/train_v5.py` (held-out protocol),
+  `tests/test_router_v5.py` (12 tests), `research/5_v5/p13_compare.py`. No existing file was modified except `.gitignore`
+  (ignores `artifacts_v5/`, `artifacts_v5_*/`).
+- Protocol: grouped, format-stratified split, seed 0: training 1,741 (MC 649, non-MC 1,092) / calibration 940 (MC 350, non-MC 590).
+  Models, kNN index and display Platt fitted on training only; lanes and grid from training out-of-fold scores; thresholds by
+  v5b on calibration only; Fast mode the same with delta/2 (`--fast-delta-div 2`, decision D1 pending).
+- Output: `artifacts_v5/` (and `artifacts_v5_rerun/` for the determinism check). Certified bounds and kept shares on calibration:
+  10%: MC none (skips small model), non-MC 77.0% kept, bound 9.8%; overall 48.3% kept, 7.5% error.
+  15%: MC 20.3% kept, bound 10.6%; non-MC 82.2%, bound 14.0%; overall 59.2% kept, 10.4% error, system accuracy 87.5%.
+  20%: MC 47.7%, bound 16.9%; non-MC 92.5%, bound 19.9%; overall 75.9% kept, 15.9% error.
+- Checks: existing 48 tests pass on v4; 12 new tests pass; 25 existing router tests pass on v5; 5 research tests pass; two trainings
+  give byte-identical thresholds; router certification equals the validated research code on 9,000 random cases; v4 artifacts
+  unchanged (checksums); live check on Phi-3-mini routes 7 questions consistently with the v5 thresholds.
+- Status: built and validated side by side. Switching the deployed `artifacts/` to v5 awaits approval.

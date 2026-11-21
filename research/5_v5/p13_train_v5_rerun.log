@@ -1,0 +1,129 @@
+training 1741 (mc 649, non-mc 1092) | calibration 940 (mc 350, non-mc 590)
+{
+ "sizes": {
+  "train": {
+   "mc": 649,
+   "nonmc": 1092
+  },
+  "cal": {
+   "mc": 350,
+   "nonmc": 590
+  }
+ },
+ "oof_auc_train": {
+  "mc": {
+   "stage1": 0.8187,
+   "stage2": 0.8633
+  },
+  "nonmc": {
+   "stage1": 0.8145,
+   "stage2": 0.9082
+  }
+ },
+ "auc_cal": {
+  "mc": {
+   "stage1": 0.7897,
+   "stage2": 0.8372
+  },
+  "nonmc": {
+   "stage1": 0.7598,
+   "stage2": 0.9043
+  }
+ },
+ "kept_cal": {
+  "0.1": {
+   "kept_share_cal": 0.483,
+   "error_kept_cal": 0.0749,
+   "system_acc_cal": 0.8979
+  },
+  "0.15": {
+   "kept_share_cal": 0.5915,
+   "error_kept_cal": 0.1043,
+   "system_acc_cal": 0.8745
+  },
+  "0.2": {
+   "kept_share_cal": 0.7585,
+   "error_kept_cal": 0.1585,
+   "system_acc_cal": 0.833
+  }
+ },
+ "fast_mode_cal": {
+  "0.1": {
+   "nonmc_kept_share_cal": 0.2153,
+   "nonmc_error_kept_cal": 0.0394,
+   "certified_bound": 0.080993
+  },
+  "0.15": {
+   "nonmc_kept_share_cal": 0.5593,
+   "nonmc_error_kept_cal": 0.1,
+   "certified_bound": 0.131429
+  },
+  "0.2": {
+   "nonmc_kept_share_cal": 0.9254,
+   "nonmc_error_kept_cal": 0.1703,
+   "certified_bound": 0.199022
+  }
+ },
+ "certified": {
+  "0.1": {
+   "mc": {
+    "threshold": null,
+    "certified_bound": null,
+    "n_cal": 350,
+    "n_kept_cal": 0,
+    "kept_share_cal": 0.0,
+    "error_kept_cal": null,
+    "skip_small_model": true
+   },
+   "nonmc": {
+    "threshold": 0.3025122984971922,
+    "certified_bound": 0.098455,
+    "n_cal": 590,
+    "n_kept_cal": 454,
+    "kept_share_cal": 0.7695,
+    "error_kept_cal": 0.0749,
+    "skip_small_model": false
+   }
+  },
+  "0.15": {
+   "mc": {
+    "threshold": -0.9352850232480704,
+    "certified_bound": 0.105598,
+    "n_cal": 350,
+    "n_kept_cal": 71,
+    "kept_share_cal": 0.2029,
+    "error_kept_cal": 0.0423,
+    "skip_small_model": false
+   },
+   "nonmc": {
+    "threshold": 0.4962518047799554,
+    "certified_bound": 0.139895,
+    "n_cal": 590,
+    "n_kept_cal": 485,
+    "kept_share_cal": 0.822,
+    "error_kept_cal": 0.1134,
+    "skip_small_model": false
+   }
+  },
+  "0.2": {
+   "mc": {
+    "threshold": 0.3498739735352156,
+    "certified_bound": 0.169252,
+    "n_cal": 350,
+    "n_kept_cal": 167,
+    "kept_share_cal": 0.4771,
+    "error_kept_cal": 0.1198,
+    "skip_small_model": false
+   },
+   "nonmc": {
+    "threshold": 2.606015358595781,
+    "certified_bound": 0.199022,
+    "n_cal": 590,
+    "n_kept_cal": 546,
+    "kept_share_cal": 0.9254,
+    "error_kept_cal": 0.1703,
+    "skip_small_model": false
+   }
+  }
+ }
+}
