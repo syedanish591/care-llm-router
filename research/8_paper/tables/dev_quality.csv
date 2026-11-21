@@ -1,0 +1,21 @@
+,mean over 100 splits
+auroc_s1_mc,0.7851
+auroc_s2_mc,0.827
+cascade_auc_s2_mc,0.1983
+cascade_auc_s1_mc,0.2049
+auroc_s1_nonmc,0.8019
+auroc_s2_nonmc,0.9128
+cascade_auc_s2_nonmc,0.0581
+cascade_auc_s1_nonmc,0.0762
+auroc_RT_mc,0.7619
+cascade_auc_RT_mc,0.1978
+auroc_RT_per_benchmark_mc,0.7619
+cascade_auc_RT_per_benchmark_mc,0.1978
+auroc_logprob_mc,0.7389
+cascade_auc_logprob_mc,0.2067
+auroc_RT_nonmc,0.7429
+cascade_auc_RT_nonmc,0.0852
+auroc_RT_per_benchmark_nonmc,0.7487
+cascade_auc_RT_per_benchmark_nonmc,0.0848
+auroc_logprob_nonmc,0.7126
+cascade_auc_logprob_nonmc,0.087

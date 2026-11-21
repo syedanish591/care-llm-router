@@ -21,12 +21,21 @@ First time on a new machine, or after upgrading scikit-learn: double-click **`sc
 | `care_collect/` | Model calls, answer parsers and signal collectors shared by data collection and serving. |
 | `artifacts/` | Trained model and certified thresholds (`care_model.joblib`, `care_thresholds.json`, `train_report.json`). |
 | `data/` | All datasets; see `data/README.md`. |
-| `tests/` | 48 unit tests (no Ollama or Groq needed). |
+| `tests/` | 76 unit tests (no Ollama or Groq needed). |
 | `scripts/` | Retrain-and-test, Groq connection check, live check, latency benchmark. |
 | `logs/` | Request log (`care_requests.jsonl`, query text hashed) and optional audit log. |
 | `docs/` | Router guide, project brief, literature analysis, early reports. |
 | `research/` | Experiments behind the paper, by stage; see `research/README.md`. |
 | `archive/` | Superseded material kept instead of deleted; see `archive/README.md`. |
+
+## Research protocol (v5-frozen) and paper package
+The certified version of CARE follows a frozen protocol: training on the 2,681 development questions, a single certification on fresh calibration questions and a single evaluation on fresh test questions. See:
+- `docs/REPRODUCIBILITY.md`: every command, in order, with environment versions.
+- `care_router/pipeline.py`: the method (shared by the development study, certification and evaluation).
+- `research/7_dev_study/`: the development study (ablations, model choice, CARE vs RT) and its pre-written adoption rule.
+- `research/6_frozen/`: pool building, dedup, draw, collection, certification, evaluation and freeze checks; `frozen_config.json` holds every constant.
+- `research/8_paper/`: figures and tables for the paper.
+- `research/REGISTRY.md`: every frozen-protocol run, with commit and SHA-256 hashes.
 
 ## Commands (run from this folder)
     python3 -m care_router.train                     # retrain: data/ -> artifacts/

@@ -1,0 +1,18 @@
+{
+ "round1_winner": "hgb_small",
+ "round2": {
+  "hgb_small+mc_os0": {
+   "pass": false,
+   "delta_kept_points": [
+    -0.16,
+    0.2,
+    0.92,
+    0.32,
+    -0.2,
+    0.88
+   ],
+   "passes_change": 0.0161
+  }
+ },
+ "final_design": "hgb_small"
+}

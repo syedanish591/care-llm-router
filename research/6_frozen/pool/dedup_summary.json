@@ -1,0 +1,66 @@
+{
+ "tau": {
+  "gsm": 0.4,
+  "mc": 0.5
+ },
+ "pool_before": {
+  "MMLU": 12937,
+  "GSM8K_train": 7463,
+  "Arithmetic": 6000,
+  "GSM8K_test_unused": 317
+ },
+ "pool_after": {
+  "MMLU": 11619,
+  "GSM8K_train": 7325,
+  "Arithmetic": 5983,
+  "GSM8K_test_unused": 312
+ },
+ "removed": [
+  {
+   "stratum": "Arithmetic",
+   "removed": "duplicate_within_pool",
+   "n": 15
+  },
+  {
+   "stratum": "Arithmetic",
+   "removed": "group_with_development_item",
+   "n": 2
+  },
+  {
+   "stratum": "GSM8K_test_unused",
+   "removed": "duplicate_within_pool",
+   "n": 2
+  },
+  {
+   "stratum": "GSM8K_test_unused",
+   "removed": "group_with_development_item",
+   "n": 3
+  },
+  {
+   "stratum": "GSM8K_train",
+   "removed": "duplicate_within_pool",
+   "n": 118
+  },
+  {
+   "stratum": "GSM8K_train",
+   "removed": "group_with_development_item",
+   "n": 20
+  },
+  {
+   "stratum": "MMLU",
+   "removed": "duplicate_within_pool",
+   "n": 952
+  },
+  {
+   "stratum": "MMLU",
+   "removed": "group_with_development_item",
+   "n": 366
+  }
+ ],
+ "removal_share": {
+  "MMLU": 0.1019,
+  "GSM8K_train": 0.0185,
+  "Arithmetic": 0.0028,
+  "GSM8K_test_unused": 0.0158
+ }
+}

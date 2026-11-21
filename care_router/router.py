@@ -59,6 +59,10 @@ class CareRouter(object):
         self.version = artifact.get("version", "?")
         self._train_emb = np.asarray(artifact["knn"]["train_emb"])
         self._train_wrong = np.asarray(artifact["knn"]["train_wrong"])
+        # v5-frozen artifacts carry the configuration their certificate covers (Protocol rev 2); older ones do not.
+        self.certified = artifact.get("certified_configuration") or {}
+        if self.certified and config.ESCALATE_NOVEL and not self.certified.get("escalate_novel"):
+            raise ArtifactError("novelty escalation (CARE_ESCALATE_NOVEL=1) is not covered by this artifact's certificate")
 
     @staticmethod
     def _check_artifacts(art, th):
@@ -151,8 +155,13 @@ class CareRouter(object):
                           risk_stage1=None, risk_stage2=None, risk_calibrated=None, composite=None, threshold=None, lane=None,
                           decision=None, answered_by=None, answer=None, answer_text=None,
                           warning=None, uncertain=False, novel_query=None, similarity=None, timings={})
+        if self.certified.get("ignore_answer_type_override"):
+            answer_type = None                            # certified configuration: the prompt decides the answer type (R3)
         st = {"prompt": prompt, "fmtk": fmtk, "small_text": None,
               "fmt": "mc_letter" if fmtk == "mc" else (answer_type or answer_type_of(prompt))}
+        if self.certified.get("escalate_substring") and fmtk == "nonmc" and st["fmt"] == "substring":
+            res["lane"] = "skip_small (text-answer question: outside the certified population)"
+            return self._escalate(res, st, use_large, second_opinion, t_start)
 
         if fmtk == "unsupported":
             res["lane"] = "skip_small (multiple choice not in the calibrated 4-option template)"
@@ -241,6 +250,10 @@ class CareRouter(object):
         if keep:
             shown = display_text(text)
             ans = (cc.parse_answer(shown, fmt) or cc.parse_answer(text, fmt)) if fmt != "substring" else shown.strip()
+            if fmtk == "mc" and self.certified.get("mc_answer") == "os0" and st.get("os_rows"):
+                ans = LET[int(np.argmax(st["os_rows"][0]))]  # certified MC answer: original-order option-score argmax
+                m_ = MC_PAT.match(prompt)
+                shown = "%s) %s" % (ans, m_.group(2 + LET.index(ans)).strip()) if m_ else ans
             res.update(decision="keep_small", answered_by="small", answer_text=shown, answer=ans)
             if res["novel_query"]:
                 res["warning"] = "note: this query is unlike the calibration data, so the error guarantee may not apply"

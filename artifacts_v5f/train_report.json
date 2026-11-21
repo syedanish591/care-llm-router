@@ -1,0 +1,189 @@
+{
+ "version": "v5f",
+ "n_train": 2681,
+ "B": {
+  "mc": 48,
+  "nonmc": 6
+ },
+ "b_rate": {
+  "mc": 0.04804804804804805,
+  "nonmc": 0.0035671819262782403
+ },
+ "sklearn": "1.3.2",
+ "numpy": "1.24.4",
+ "cfg": {
+  "model": "hgb_small",
+  "stage1": {
+   "mc": [
+    "lp_mean",
+    "lp_min",
+    "lp_first5_mean",
+    "lp_ntokens",
+    "first_margin",
+    "first_entropy",
+    "first_top1_prob",
+    "mean_margin",
+    "min_margin",
+    "mean_entropy",
+    "max_entropy",
+    "small_completion_tokens",
+    "ans_len",
+    "knn_wrong",
+    "knn_wrong_w",
+    "knn_sim_mean",
+    "knn_sim_top",
+    "os0_top",
+    "os0_margin",
+    "os0_entropy",
+    "os0_mass",
+    "os0_orig_prob"
+   ],
+   "nonmc": [
+    "lp_mean",
+    "lp_min",
+    "lp_first5_mean",
+    "lp_ntokens",
+    "first_margin",
+    "first_entropy",
+    "first_top1_prob",
+    "mean_margin",
+    "min_margin",
+    "mean_entropy",
+    "max_entropy",
+    "small_completion_tokens",
+    "ans_len",
+    "knn_wrong",
+    "knn_wrong_w",
+    "knn_sim_mean",
+    "knn_sim_top"
+   ]
+  },
+  "stage2": {
+   "mc": [
+    "lp_mean",
+    "lp_min",
+    "lp_first5_mean",
+    "lp_ntokens",
+    "first_margin",
+    "first_entropy",
+    "first_top1_prob",
+    "mean_margin",
+    "min_margin",
+    "mean_entropy",
+    "max_entropy",
+    "small_completion_tokens",
+    "ans_len",
+    "perm_agree",
+    "perm_nuniq",
+    "perm_match_orig",
+    "perm_unparsed",
+    "knn_wrong",
+    "knn_wrong_w",
+    "knn_sim_mean",
+    "knn_sim_top",
+    "os0_top",
+    "os0_margin",
+    "os0_entropy",
+    "os0_mass",
+    "os0_orig_prob",
+    "os_top",
+    "os_margin",
+    "os_entropy",
+    "os_mass_mean",
+    "os_top_std",
+    "os_orig_prob",
+    "os_argmax_is_orig",
+    "os_argmax_agree"
+   ],
+   "nonmc": [
+    "lp_mean",
+    "lp_min",
+    "lp_first5_mean",
+    "lp_ntokens",
+    "first_margin",
+    "first_entropy",
+    "first_top1_prob",
+    "mean_margin",
+    "min_margin",
+    "mean_entropy",
+    "max_entropy",
+    "small_completion_tokens",
+    "ans_len",
+    "sc_agree",
+    "sc_nuniq",
+    "sc_match_greedy",
+    "sc_unparsed",
+    "knn_wrong",
+    "knn_wrong_w",
+    "knn_sim_mean",
+    "knn_sim_top"
+   ]
+  },
+  "two_stage_alphas": [
+   0.15,
+   0.2
+  ],
+  "a_frac": 0.5,
+  "b_rate": 0.75,
+  "min_lane": 30,
+  "k_nn": 15,
+  "oof_folds": 5,
+  "b_in_training": false
+ },
+ "oof_auc": {
+  "mc": {
+   "stage1": 0.7746,
+   "stage2": 0.8234
+  },
+  "nonmc": {
+   "stage1": 0.8093,
+   "stage2": 0.9122
+  }
+ },
+ "display_calibration": {
+  "mc": {
+   "stage1": {
+    "ece_raw_pct": 3.29,
+    "ece_platt_pct": 2.85,
+    "brier_raw": 0.1833,
+    "brier_platt": 0.1832,
+    "mean_risk_raw": 0.3641,
+    "mean_risk_platt": 0.3657,
+    "actual_error_rate": 0.3659,
+    "platt_used": true
+   },
+   "stage2": {
+    "ece_raw_pct": 2.31,
+    "ece_platt_pct": 2.52,
+    "brier_raw": 0.1629,
+    "brier_platt": 0.1633,
+    "mean_risk_raw": 0.366,
+    "mean_risk_platt": 0.3657,
+    "actual_error_rate": 0.3659,
+    "platt_used": false
+   }
+  },
+  "nonmc": {
+   "stage1": {
+    "ece_raw_pct": 2.13,
+    "ece_platt_pct": 2.26,
+    "brier_raw": 0.1219,
+    "brier_platt": 0.1221,
+    "mean_risk_raw": 0.2155,
+    "mean_risk_platt": 0.2154,
+    "actual_error_rate": 0.2154,
+    "platt_used": false
+   },
+   "stage2": {
+    "ece_raw_pct": 2.15,
+    "ece_platt_pct": 2.73,
+    "brier_raw": 0.0899,
+    "brier_platt": 0.0902,
+    "mean_risk_raw": 0.2155,
+    "mean_risk_platt": 0.2155,
+    "actual_error_rate": 0.2154,
+    "platt_used": false
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+ablation,d_kept_full_0.10,d_kept_full_0.15,d_kept_full_0.20,d_kept_fast_0.15,kept_full_0.15,passes,passes_final
+confidence features only,-26.0,-17.52,-6.72,-10.32,0.4367,0.6611,3.1903
+no kNN history features,-0.45,-0.26,-0.04,-0.85,0.6093,3.1494,3.1903
+no MC option-score features,-0.74,-4.09,-3.09,-4.09,0.571,2.6534,3.1903
+no consistency features (perm./self-consistency),-24.82,-7.73,-0.28,-0.53,0.5346,2.2911,3.1903
+single stage (no extra passes),-26.19,-10.67,-2.61,-3.47,0.5052,1.1018,3.1903
+no fast lanes (extra passes for all),0.0,2.39,0.81,1.27,0.6358,4.8766,3.1903
++ RT verification signal as feature,0.37,-0.09,0.01,0.0,0.611,3.1903,3.1903
+B rows kept in training,-0.66,0.54,-0.51,0.58,0.6173,3.1004,3.1903
+grid sized by planned n (no n_eff),0.13,-0.01,0.0,-0.02,0.6118,3.1621,3.1903
+logistic regression risk model,0.52,-2.03,-2.2,0.24,0.5916,2.6855,3.1903

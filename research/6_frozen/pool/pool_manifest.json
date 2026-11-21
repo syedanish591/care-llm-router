@@ -1,0 +1,33 @@
+{
+ "source": {
+  "mmlu_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "gsm8k_commit": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "gsm8k_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "gsm8k_test_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+ },
+ "loaded": {
+  "MMLU": 14042,
+  "GSM8K_train": 7473,
+  "GSM8K_test_unused": 1319,
+  "Arithmetic": 6000
+ },
+ "removed": {
+  "MMLU": {
+   "development_query": 1018
+  },
+  "GSM8K_train": {
+   "answer_type_not_numeric": 10
+  },
+  "GSM8K_test_unused": {
+   "development_query": 1000,
+   "answer_type_not_numeric": 2
+  }
+ },
+ "kept": {
+  "MMLU": 12937,
+  "GSM8K_train": 7463,
+  "Arithmetic": 6000,
+  "GSM8K_test_unused": 317
+ },
+ "pool_raw_sha256": "2be2e15c7ad19490e61cdb5bf21333f9d4da0cea22a1bd7df54cb166cb4edbd7"
+}

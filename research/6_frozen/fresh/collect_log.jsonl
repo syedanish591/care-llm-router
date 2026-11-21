@@ -1,0 +1,4 @@
+{"where": "start", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-21 20:42:30"}
+{"set": "reserved", "todo": 50, "done": 0, "kind": "session_start", "time": "2026-11-21 20:42:30"}
+{"where": "end", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-21 21:01:08"}
+{"set": "reserved", "n": 50, "seconds": 1118.3, "kind": "session_end", "time": "2026-11-21 21:01:08"}

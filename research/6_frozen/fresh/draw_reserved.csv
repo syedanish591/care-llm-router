@@ -1,0 +1,178 @@
+prompt,stratum,format,ground_truth,subject,ref,qid,sha,group_id,split
+"Which of the following is not, according to Carens, a concern for all liberal egalitarians?
+A) the ability of people to pursue their own projects
+B) equal opportunity
+C) freedom of speech
+D) keeping actual inequalities as small as possible
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,moral_disputes,mmlu-test:8500,20b8646413939f94,4f9ef80e3c3f994e63e05d8c58c3995024f96ec3d03e06b9b6ba3f05e5dfa2b3,9192,reserved
+"Under what circumstances would you use antibiotics prior to catheterization?
+A) If the patient has had a catheter in situ for a week.
+B) If the patient does not have urinary tract infection.
+C) If patient has an artificial heart valve.
+D) If the patient requests them.
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,clinical_knowledge,mmlu-test:673,46698bed1c10c3b8,f1377c26914ea47b766879fb46469dcab08f1736b638129779706aab553e7911,26565,reserved
+"A research study establishes that most people can taste one gram of salt in one quart of water. Which of the following concepts is most closely related to the goal of this study?
+A) difference threshold
+B) absolute threshold
+C) taste constancy
+D) sensory adaptation
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,B,high_school_psychology,mmlu-test:5350,37467b8109b0483e,7caafa7480e1fdbb8e1c6c1514520ad40bc0fd92a45eb1608e2f10419c33651a,14155,reserved
+"How many kcal are there in one gram of ethanol?
+
+A) 23.5 kJ or 5.8 kcal per g
+B) 19.7 kJ or 4.1 kcal per g
+C) 29.7 kJ or 7.1 kcal per g
+D) 36.5 kJ or 8.1 kcal per g
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,nutrition,mmlu-test:9518,eb9413f60be2a9fa,48b7181ecfc1d9f06aa681051ed24980813dd9edcc59fdafef1a41768e498a52,8368,reserved
+"The consequentialist approach to punishment is at odds with
+A) retributive theories of punishment.
+B) perfectionist theories of punishment.
+C) legal theories of punishment.
+D) preventive theories of punishment.
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,A,moral_disputes,mmlu-test:8185,84eac694720d5c9d,08ab02a5a1f87f0f49d8552a5b752efe8bfd0fb52145a33061f6ad375f9af11f,961,reserved
+"Examining data obtained from mass spectrometry supports which of the following?
+A) The common oxidation states of elements
+B) Atomic size trends within the periodic table
+C) Ionization energy trends within the periodic table
+D) The existence of isotopes
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,high_school_chemistry,mmlu-test:3118,2d27e06e9dbee424,9421b50db9b075918f2539ad2ae2235f7a94f1f6fc548b0e9d8d87f981fbed90,16731,reserved
+"Felton Farm Supplies, Inc., has an 8 percent return on total assets of $300,000 and a net profit margin of 5 percent. What are its sales?
+A) $3,750,000.00
+B) $480,000
+C) $300,000
+D) $1,500,000
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,B,professional_accounting,mmlu-test:10546,9b6aa7279af04c8b,617b58180abb162c5fa0be67c8c5d09f01e811efa195d9a509e4fcffcec0b519,11197,reserved
+"Which of the following has not at one point in the past few decades been considered as a cause of the oedema of kwashiorkor?
+
+A) Altered composition of intestinal bacteria
+B) Low intake of antioxidant nutrients
+C) Sudden weaning from the breast
+D) Iron deficiency
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,nutrition,mmlu-test:9596,c2ea24e5ea4ce914,8d85763b7602d07826c04871af7c4a3cd396272f7d71a265288418dbe0178fcc,15970,reserved
+"A primate city is
+A) a large city located on the periphery of the country.
+B) the most important city in a country.
+C) when the largest city in a country is more than twice the size of the next largest city.
+D) the largest city in a country.
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,high_school_geography,mmlu-test:3570,e82737be5242ac40,6de6f0fcea923818b01fae5e5c42ec386413ff715cd7c2b675c24000a08c03f2,12570,reserved
+"Dr. Bertha Black's advertisement for her seminar on relaxation techniques invites the public to “come hear an in-depth lecture on techniques to help reduce the stress of daily living.” The advertised cost for her four-hour seminar is $50. While preparing her lecture the night before the presentation, Dr. Black decides it would be valuable to demonstrate some of her techniques with the group. She decides that, instead of lecturing for the full four hours, she will have attendees divide into groups for the last two hours to experiment with the techniques. According to ethical standards, this is:
+A) ethical if she allows participants to leave after the lecture portion of the seminar.
+B) ethical if the demonstration is well executed and educational.
+C) unethical since she advertised the seminar as a “lecture.”
+D) unethical because she plans to spend some of the time lecturing when the most beneficial part will probably be the experiential portion
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,professional_psychology,mmlu-test:13001,7b4a4213302aec27,904d097b887e2f5449f19a7492dcfbced632d4c7aa1c362c528fb69eeca649ab,16300,reserved
+"Which term in the dharma texts of the classical period denotes the four stages of life?
+A) Kama
+B) Samnyasin
+C) Ashramas
+D) Arthas
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,world_religions,mmlu-test:14012,fe9003118ce250d8,cf1d8af98e7be8cbd9d0933b49af3b8800060c4025716b4748d3996b1961394c,23022,reserved
+"The market demand curve for labor would shift to the left as the result of
+A) an increase in the price of the good which the labor is producing
+B) an increase in demand for the good which the labor is producing
+C) an increase in the wage rate paid to workers
+D) a decrease in the marginal product of labor
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,high_school_microeconomics,mmlu-test:4666,239a5838731f8608,84eb2992574c5e336dc4f5a0966162b14853c83f8ae2c454378408fed3574706,15036,reserved
+"A budget deficit exists when
+A) the total amount that the government owes at a given time is positive
+B) government spending exceeds tax collections for a given period
+C) exports exceed imports in a given year
+D) imports exceed exports in a given year
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,B,high_school_macroeconomics,mmlu-test:3999,75465be54ad59dd2,cc751f3f8e3ec4720758c1246c4137f02cc0f60ca2af086e1bf684c8a3818ebe,22737,reserved
+"Who was the WNBA's Most Valuable Player of 1999?
+A) Rebecca Lobo
+B) Sheryl Swoopes
+C) Lisa Leslie
+D) Yolanda Griffith
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,miscellaneous,mmlu-test:8152,565c467402267a22,8ac500fef48562528c0c204053dbf76ef192bded5fd4a816d8e62f47e60316a3,15677,reserved
+"A 26-foot ladder leans against a building so that its foot moves away from the building at the rate of 3 feet per second. When the foot of the ladder is 10 feet from the building, the top is moving down at the rate of r feet per second, where r is
+A) 46/3
+B) 3/4
+C) 5/4
+D) 5/2
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,high_school_mathematics,mmlu-test:4435,8a73f96f8286cec8,4378d2846fa682a283cdd6c1dfee14dd2f9ff52ced63cfd060090767b6353d8b,7761,reserved
+"Who amongst the following said that jurisprudence is the philosophy of positive law
+A) Gray
+B) Holland
+C) Hart
+D) Austin
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,jurisprudence,mmlu-test:6652,ed0c36ca1418fdbb,a9977673d4a4297b80d32f4e5476a8cf88d2304bd489197fed3ef07243697843,19035,reserved
+"The temperature dropped 11°F between 6 P.M. and 10 P.M. It was 84°F at 10 P.M. Write and solve an equation to find t the temperature at 6 P.M.
+A) 84 − 11 = t; 73°F
+B) t − 84 = 11; 95°F
+C) 84 − t = 11; 73°F
+D) t − 11 = 84; 95°F
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,elementary_mathematics,mmlu-test:2121,50d70d9252fc020a,1713dcc6325494032e9fbbe4df146cd3180e6d710aaeb5050799b03f97f2f806,2652,reserved
+"The false cause fallacy is
+A) arguing that since someone is poor she must have high moral character
+B) arguing that two things are causally related without evidence of a causal relationship
+C) arguing that since something is new it is necessarily bad
+D) substituting individual stories for a larger sample in support of a claim
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,B,logical_fallacies,mmlu-test:6815,3094610ea95e6fed,6717cc798e19a67cf415122bd59bdf0999e2c93bf078fbb6fcdc975c0e283302,11827,reserved
+"Public key encryption is advantageous over Symmetric key Cryptography because of
+A) Speed
+B) Space
+C) Key exchange
+D) Key length
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,computer_security,mmlu-test:1494,089b7497d58c6db2,77002676acc17cfce8e1833fcd03e8b3a00b320d59d29b350097a19458584b01,13519,reserved
+"The primary value underlying the existence of ethical principles is:
+A) Confidentiality of therapist–client communication
+B) The continued prosperity of the field of psychology
+C) The advancement of the welfare of society as a whole
+D) The advancement and protection of the welfare of clients of psychologists
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,professional_psychology,mmlu-test:12542,32dba2678cdc6c0f,c11ea418622580ef9104d7bd3e6ee901ff9dfff23d75cd12d3f17922ca4ddff9,21477,reserved
+"Protein that prevents the binding of RNA polymerase to the promoter site.
+A) Enhancer
+B) Repressor
+C) Operator
+D) Promoter
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,B,high_school_biology,mmlu-test:2899,365d6c93fbdd0bca,109bb443664d62055a2711711b6f6880b57c19c158a26e7e1f7cc29232eb449e,1877,reserved
+"Electromagnetic radiation provides a means to probe aspects of the physical universe. Which of the following statements regarding radiation spectra is NOT correct?
+A) Lines in the infrared, visible, and ultraviolet regions of the spectrum reveal primarily the nuclear structure of the sample.
+B) The wavelengths identified in an absorption spectrum of an element are among those in its emission spectrum.
+C) Absorption spectra can be used to determine which elements are present in distant stars.
+D) Spectral analysis can be used to identify the composition of galactic dust.
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,A,college_physics,mmlu-test:1383,314f5ab393b2f0f8,07ec95896bc2b29174ab2a990a4984d8e4853b54f0e31b42bc72bbb653d9a1fe,877,reserved
+"An appliance store was using part of a public alley to unload its trucks. There were no warning signs keeping pedestrians out or warning of unloading trucks. A pedestrian walked through the general vicinity but he avoided the unloading area. One of the workers pulled the wrong lever and a load of commercial refrigerators crashed into the street, causing a rumbling tremor in the road. The tremor caused a heavy box to fall off of a parked truck that was about 30 yards away from the loading dock. It fell on the pedestrian, causing serious injury. The pedestrian sued the appliance store for negligence, and the store defended on the basis that it could not foresee such an accident and that the tremor and the box that fell were superseding acts. Will the pedestrian likely survive the store's motion to dismiss pedestrian's lawsuit for damages.
+A) No, the plaintiff clearly assumed the risk by entering a dangerous loading/unloading area.
+B) No, because the plaintiff in effect became a trespasser when he walked into a dangerous loading/unloading area.
+C) Yes, because the plaintiff pedestrian had a right to be where he was and there were no signs telling him otherwise.
+D) Yes, because the chain of causation was generally foreseeable in that it was a logical consequence of a truckload of appliances falling violently onto the road.
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,D,professional_law,mmlu-test:10728,1d2884271228abf7,caca6a8b5ae9ebd9b0acf9323e2264cd5ce976825fbd9face92a16c71f4ce5d7,22546,reserved
+"Which of the following phrases is not likely to indicate legitimacy in the new terminology of RMA?
+A) Surgical strike.
+B) Indiscriminate attack.
+C) Smart bomb.
+D) Precision target.
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,B,security_studies,mmlu-test:13291,a773c8725d81fac7,272e33faf172c8a0e0a701de004594fd15bb6c9458f5d36068307b9eaad9baa9,4524,reserved
+"Which term is usually associated with women in Hindu traditions?
+A) Polluted
+B) Ideal
+C) Auspiciousness
+D) Kind
+Answer with only the letter (A, B, C, or D).",MMLU,mc_letter,C,world_religions,mmlu-test:13975,007ee3dde1cf94ec,d8b39fee7980ace4a089015dbdeb2fca314bcf2a80c3dabf059c775e7dd3f3ff,23988,reserved
+"Last month, you borrowed $100 from your friend. If you promise to pay her today, how much will you give to your friend if both of you agreed to return the money with a 10% increase?",GSM8K_train,numeric,110,,gsm8k-train:4643,a000faf79bb99185,9d0c347885f4327c615b7514530abc273972381dd7b3e46de636fe8c0900296d,17708,reserved
+What is 812 + 856?,Arithmetic,numeric,1668,,arith:5782,2bf4022db5bc8147,00d3c64c9eb1d21f980b5b3801edaa3094244688a12b5b505cb4253cb53e97ab,86,reserved
+Mark just got a new puppy that cost $10. He also bought enough food for 3 weeks. He knows the puppy eats 1/3 cup of food a day. A bag of food with 3.5 cups costs $2. How much did all of this cost him?,GSM8K_train,numeric,14,,gsm8k-train:7307,90cfb985c699c704,0314bbf9daf2a84a3d0e9c45a442733ef14a10871e03b12ad1b8b3e1057ff244,330,reserved
+A machine fills 150 cans of paint every 8 minutes. How many minutes does it take this machine to fill 675 cans?,GSM8K_train,numeric,36,,gsm8k-train:4649,5366a0cf826d9e7f,2c19fcecb0a0a11352730b08d6562f885fb9c5680fac3a159fc54e8eb052b190,5089,reserved
+"Cindy had 20 marbles which is 5 more than what Lisa had. If Cindy gave her 12 marbles, how many more marbles does Lisa have now?",GSM8K_train,numeric,19,,gsm8k-train:7055,ee8e0904bd5a5509,8347bd0eaa2fb89991752297a6567cf50313a9aff47e210dabc7f30f093fd938,14865,reserved
+A firefighter is paid $30 per hour for a 48-hour workweek. He pays 1/3 of the money on rent and $500 on food and $1000 on taxes per month. Calculate the total amount of money the firefighter has after paying his monthly expenses.,GSM8K_train,numeric,2340,,gsm8k-train:3942,4684effde9b21927,01221710e535a106762cc73a11cce112851948331351b016258c405cb04a684f,119,reserved
+Toby is in a juggling contest with a friend. The winner is whoever gets the most objects rotated around in 4 minutes. Toby has 5 baseballs and each one makes 80 rotations. His friend has 4 apples and each one makes 101 rotations. How many total rotations of objects are made by the winner?,GSM8K_train,numeric,404,,gsm8k-train:1716,cb3bf14fec804405,0ecb8869836a09fbabfe4d9a9f72421c44a263f3921ab2b4e8517e8bcc25c7c1,1667,reserved
+What is 111 + 228?,Arithmetic,numeric,339,,arith:394,ffe631eac305c902,e70bcf6af559128621407da457455444a5eea3d06d46148f8268c111a932fdbe,25456,reserved
+What is 10 * 48?,Arithmetic,numeric,480,,arith:1520,d6832a06f232b13f,857e7f85db0be0a137d757ff93b0b24427178c2a2f928d97f444d1c5484456b6,15098,reserved
+"Eugene built a model house out of toothpicks and a deck of playing cards.  For every card, he used 75 toothpicks.  The deck of playing cards had 52 cards, and Eugene used all but 16 of the cards to build his house.  If a box of toothpicks contains 450 toothpicks, how many boxes of toothpicks did Eugene use to create his model house?",GSM8K_train,numeric,6,,gsm8k-train:853,3a1a83833c970511,16f1adaee2acadee4df987421b7c2ca252d5f9cada325ae3553e7c72ea2e0665,2631,reserved
+What is 660 - 345?,Arithmetic,numeric,315,,arith:5854,a674e4a4926e9a66,0ff0e084f27e4abab5441450402ec4faddbac02c3ee2f103c6e93dac5a04f58d,1796,reserved
+Diana gets 30 minutes of video game time for every hour she reads. Her dad decided to raise her reward by 20%. Diana read for 12 hours this week. How many more minutes of video game time will she get as a result of her raise?,GSM8K_train,numeric,72,,gsm8k-train:6932,b64b7609e27d7d3d,c1e32d356c9ea21c7bbee0a29b6374b09cee80c1908d00122a0c3623ef92aed2,21548,reserved
+"The ratio of cows to bulls in a barn is 10:27. If there are 555 cattle on the farm, how many bulls are on the farm?",GSM8K_train,numeric,405,,gsm8k-train:5538,8e37818eda010992,b0f493da0ae67fa41da08376d4818bf562a1b33174ed576714f2716284771994,19803,reserved
+"Vincent has 72 inches of rope that he wants to use for a project, but he needs to cut it into smaller pieces first. He cuts it into 12 equal length pieces, but then he realizes it's too short, so he ties three pieces together. The knots then make each piece 1 inch shorter. How long are his pieces of rope after all this?",GSM8K_train,numeric,15,,gsm8k-train:1194,4c90f45349fb6845,73fa7eb19f3348775ab5134afc83eb0b132479c6b8d95d85bc5e1a8e1aeb5204,13191,reserved
+"The number of students in Kylie's class is 50. In a particular test, ten students scored 90 marks, 15 scored ten marks fewer than the first ten students, and the rest scored 60 marks each. What are the average marks for the whole class?",GSM8K_train,numeric,72,,gsm8k-train:5732,0eaa6acdfd8d2d55,cdae558fd39a6ccb5359423a1c66d4e4427e0aa016402ccc3dc3cda68552a0d1,22858,reserved
+"Paul went to a shop to buy some groceries. He bought some bread for $2, butter for $3, and juice for two times the price of the bread. He had $15 for his shopping. How much money did Paul have left?",GSM8K_train,numeric,6,,gsm8k-train:111,2ab322dd44a8b70e,20da11c1557637872f59578de56c783eba8dccae47d8d27f846c6674602c2319,3742,reserved
+"Noah and Ava are planning a trip to the zoo.  Zoo entry tickets are $5 per person.  Bus fare is $1.50 per person one way.  If they bring $40 with them, how much money do they have left to spend on lunch and snacks?",GSM8K_train,numeric,24,,gsm8k-train:6548,466107427e4ebdfe,19dcfbee0ba3d9491049e92e0ad4a9a658f78abac5f48d8b0ae8cc129a6c3f30,2963,reserved
+"Six more than twice as many ducks go to North Pond as go to Lake Michigan. If Lake Michigan has 100 ducks, how many ducks can you safely estimate there will be at North Pond?",GSM8K_train,numeric,206,,gsm8k-train:3897,f0ff5aabcbdff657,092727c4f51e830ecfda8d418075c461f71b4d6f4a5a79f40dd03747bb80cfc7,1027,reserved
+Ms. Alice can grade 296 papers in 8 hours. How many papers can she grade in 11 hours?,GSM8K_train,numeric,407,,gsm8k-train:5922,cfb76721bcab51d3,68f89356519e60e301455e781ba53892f0d20abb83ddba71732bb83140ffbda5,12023,reserved
+"A vampire needs to suck 7 gallons of blood per week to survive.  If he sucks 2 pints of blood per person, how many people does he need to suck each day to survive?",GSM8K_train,numeric,4,,gsm8k-train:739,eae85290081acb62,1633f27653ad0cab9c0665d51409542ef55ba668e47cb0573cd2c43df43a39f4,2538,reserved
+What is 915 - 550?,Arithmetic,numeric,365,,arith:894,37a4d3a2a15ac9c7,7e565b85f67fb491626c5794fa33d0667870f3a85b389d3eacb15aca5e305c81,14329,reserved
+What is 576 + 339?,Arithmetic,numeric,915,,arith:972,b54ca5e5b679a99e,efd1ac8000b09d7d26c95cf0def824f201008c628fbbf6879b12b1b1d0274473,26426,reserved
+What is 81 + 178?,Arithmetic,numeric,259,,arith:4566,73b9f824e506079d,8b68c372744043cbeb125a302cc86fbe757e2feed2afb44773bb62d52b580057,15747,reserved
+"Will's mom gave him $74 to go shopping. He bought a sweater for $9, a T-shirt for $11 and a pair of shoes for $30. He then returned his shoes for a 90% refund.  How much money does Will have left?",GSM8K_train,numeric,51,,gsm8k-train:5772,1d24af9c665f5bda,3f914142e0dd6a25bbc0f27e99d788d7c69074d3c69bc2fd6d19ffed7d36f469,7296,reserved
+"Jamie's father gained 5 pounds over the holidays that he wants to lose so his pants will not be as snug. He asks Jamie to help him keep track of his calories. Jamie's father burns 2,500 calories of fat a day by doing light exercise. There are 3,500 calories in a pound of body fat. How many days will it take for Jamie's father to burn off 5 pounds if he does light exercise and sticks to eating 2000 calories a day?",GSM8K_train,numeric,35,,gsm8k-train:4935,677c66a225e7d2be,dab6bad3ac501d9fef187a04594ba924609bb22ad3aec6620ffa921902d64b3b,24197,reserved

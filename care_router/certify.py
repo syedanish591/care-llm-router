@@ -63,11 +63,13 @@ def fixed_sequence(scores, wrong, grid, alpha, dl):
     return best
 
 
-def certify_v5b(cal_scores, cal_wrong, train_scores, train_wrong, alpha, dl):
-    """Certified threshold for one format and target. Calibration data enter ONLY the fixed-sequence test."""
-    n_cal = len(cal_scores)
+def certify_v5b(cal_scores, cal_wrong, train_scores, train_wrong, alpha, dl, n_grid=None):
+    """Certified threshold for one format and target. Calibration data enter ONLY the fixed-sequence test.
+    n_grid: the size used for the grid and the start rule (v5-frozen: n_eff from the PLANNED calibration size and the
+    training B rate, fixed before collection). Default: len(cal_scores), as in P1.3."""
+    n_cal = len(cal_scores) if n_grid is None else int(n_grid)
     levels, grid = grid_pairs(train_scores, n_cal)
-    out = {"procedure": PROCEDURE, "alpha": alpha, "delta": dl, "n_cal": n_cal, "grid": [float(x) for x in grid],
+    out = {"procedure": PROCEDURE, "alpha": alpha, "delta": dl, "n_cal": len(cal_scores), "n_grid": n_cal, "grid": [float(x) for x in grid],
            "grid_levels": [float(x) for x in levels], "start_index": None, "threshold": None, "certified_bound": None,
            "n_kept_cal": 0, "n_wrong_kept_cal": 0}
     j = train_start(train_scores, train_wrong, levels, grid, n_cal, alpha, dl)
@@ -76,6 +78,39 @@ def certify_v5b(cal_scores, cal_wrong, train_scores, train_wrong, alpha, dl):
     j += 1                                     # v5b: one step after the training-predicted first pass (decision D8)
     out["start_index"] = j
     res = fixed_sequence(cal_scores, cal_wrong, grid[j:], alpha, dl)
+    if res is not None:
+        out.update(threshold=res[0], certified_bound=res[1], n_kept_cal=res[2], n_wrong_kept_cal=res[3])
+    return out
+
+
+def n_effective(n_cal_planned, b_rate):
+    """Expected number of non-B calibration rows (decision D-4): floor(planned size x (1 - training B rate))."""
+    return int(np.floor(n_cal_planned * (1.0 - float(b_rate))))
+
+
+def bonferroni(scores, wrong, grid, alpha, dl):
+    """v5c test: every candidate at level dl / G; the largest accepted candidate. Returns (threshold, bound, n, k) or None."""
+    scores = np.asarray(scores, float); wrong = np.asarray(wrong)
+    G = len(grid); best = None
+    for lam in grid:
+        kept = scores <= lam
+        n, k = int(kept.sum()), int(wrong[kept].sum())
+        ub = cp_upper(k, n, dl / G)
+        if ub <= alpha and (best is None or lam > best[0]):
+            best = (float(lam), ub, n, k)
+    return best
+
+
+def certify_v5c(cal_scores, cal_wrong, train_scores, train_wrong, alpha, dl, n_grid=None):
+    """Comparison-only procedure (decision R1): Bonferroni over the same training-derived grid. Never deployed."""
+    n_cal = len(cal_scores) if n_grid is None else int(n_grid)
+    levels, grid = grid_pairs(train_scores, n_cal)
+    out = {"procedure": "v5c", "alpha": alpha, "delta": dl, "n_cal": len(cal_scores), "n_grid": n_cal,
+           "grid": [float(x) for x in grid], "grid_levels": [float(x) for x in levels], "start_index": None,
+           "threshold": None, "certified_bound": None, "n_kept_cal": 0, "n_wrong_kept_cal": 0}
+    if len(grid) == 0:
+        return out
+    res = bonferroni(cal_scores, cal_wrong, grid, alpha, dl)
     if res is not None:
         out.update(threshold=res[0], certified_bound=res[1], n_kept_cal=res[2], n_wrong_kept_cal=res[3])
     return out

@@ -1,0 +1,28 @@
+{
+ "sizes": "planned",
+ "n_cal": {
+  "mc": 2000,
+  "nonmc": 1000
+ },
+ "n_test": {
+  "mc": 1000,
+  "nonmc": 1000
+ },
+ "strata": {
+  "reserved": {
+   "MMLU": 25,
+   "GSM8K_train": 18,
+   "Arithmetic": 7
+  },
+  "calibration": {
+   "MMLU": 2000,
+   "GSM8K_train": 624,
+   "Arithmetic": 376
+  },
+  "test": {
+   "MMLU": 1000,
+   "GSM8K_train": 600,
+   "Arithmetic": 400
+  }
+ }
+}

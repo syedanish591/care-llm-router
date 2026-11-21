@@ -1,0 +1,101 @@
+{
+  "protocol": "CARE frozen certification protocol, revision 2 (21 Nov 2026), decisions D-1..D-12 as adopted",
+  "procedure": "v5b",
+  "comparison_procedure": "v5c",
+  "alphas": [
+    0.1,
+    0.15,
+    0.2
+  ],
+  "modes": [
+    "full",
+    "fast"
+  ],
+  "delta_per_format": 0.05,
+  "min_expected_kept": 30,
+  "levels": "0.05..1.00 step 0.05",
+  "two_stage_alphas": [
+    0.15,
+    0.2
+  ],
+  "a_frac": 0.5,
+  "b_rate": 0.75,
+  "min_lane": 30,
+  "k_nn": 15,
+  "oof_folds": 5,
+  "risk_model": "HistGradientBoostingClassifier(max_iter=60, max_depth=2, learning_rate=0.08, min_samples_leaf=30, random_state=0)",
+  "b_in_training": false,
+  "b_in_knn_index": true,
+  "n_policy": "n_eff = floor(n_planned * (1 - training B rate)); B4 rate taken as 0",
+  "novelty": "training non-B leave-group-out knn_sim_top quantiles; escalation OFF in the certified configuration",
+  "substring_questions": "escalated before the small model (answer_type_of(prompt) == substring); outside P_f",
+  "answer_type_override": "ignored in the certified configuration",
+  "population": {
+    "mc": {
+      "MMLU": 1.0
+    },
+    "nonmc": {
+      "GSM8K_train": 0.604,
+      "Arithmetic": 0.396
+    }
+  },
+  "planned_sizes": {
+    "calibration": {
+      "mc": 2000,
+      "nonmc": 1000
+    },
+    "test": {
+      "mc": 1000,
+      "nonmc": 1000
+    }
+  },
+  "size_fallback": "if the dry run puts collection above 60 h: test 500 per format first, then non-MC calibration 700; MC calibration stays 2000",
+  "dedup": {
+    "tau": {
+      "gsm": 0.4,
+      "mc": 0.5
+    },
+    "rule": "GSM8K: largest 0.05k flagging all development paraphrase pairs (0.40); MMLU: smallest 0.05k with development removal share <= 5% (0.50); D-11 resolution, development only",
+    "vectorizer": "TfidfVectorizer(ngram_range=(1,2), min_df=1, sublinear_tf=True, dtype=float64)",
+    "pool_removal_share": {
+      "MMLU": 0.1019,
+      "GSM8K_train": 0.0185,
+      "Arithmetic": 0.0028
+    }
+  },
+  "seeds": {
+    "greedy": 42,
+    "self_consistency": [
+      1000,
+      1001,
+      1002
+    ],
+    "models": 0,
+    "arithmetic": 26111,
+    "pool_draw": 26112,
+    "stratum_draw": 26113,
+    "cal_test_split": 26114,
+    "audit": 26115,
+    "test_bootstrap": 26116,
+    "processing_order": 26117
+  },
+  "ollama": {
+    "server": "0.40.15",
+    "model": "phi3:mini",
+    "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9"
+  },
+  "b4_flag_threshold": 0.02,
+  "groq_model": "openai/gpt-oss-120b",
+  "model_kind": "hgb_small",
+  "mc_answer": "greedy",
+  "design_selection": {
+    "rule": "research/7_dev_study/ADOPTION_RULE.md (pre-specified, development data only)",
+    "round1_winner": "hgb_small (+2.87 points kept at alpha 0.15; all targets better; passes +6.5%)",
+    "round2": "hgb_small+mc_os0 failed the rule (+0.20 points at 0.15)",
+    "final": "hgb_small"
+  },
+  "sources": {
+    "mmlu_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "gsm8k_commit": "3101c7d5072418e28b9008a6636bde82a006892c"
+  }
+}
