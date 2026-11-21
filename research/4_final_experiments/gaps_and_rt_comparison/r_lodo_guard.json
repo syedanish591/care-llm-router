@@ -1,0 +1,150 @@
+{
+ "MMLU->ARC": {
+  "novel_rate_p01": 0.027,
+  "novel_rate_p05": 0.117,
+  "KS_similarity_shift": 0.275,
+  "KS_risk_shift": 0.353,
+  "KS_risk_no_shift_reference": 0.177,
+  "guard_p01_a0.10": {
+   "kept": 0.036,
+   "kept_err": 0.003,
+   "viol": 0.0
+  },
+  "guard_p01_a0.15": {
+   "kept": 0.574,
+   "kept_err": 0.042,
+   "viol": 0.0
+  },
+  "guard_p01_a0.20": {
+   "kept": 0.801,
+   "kept_err": 0.074,
+   "viol": 0.0
+  },
+  "guard_p05_a0.10": {
+   "kept": 0.033,
+   "kept_err": 0.002,
+   "viol": 0.0
+  },
+  "guard_p05_a0.15": {
+   "kept": 0.523,
+   "kept_err": 0.044,
+   "viol": 0.0
+  },
+  "guard_p05_a0.20": {
+   "kept": 0.728,
+   "kept_err": 0.075,
+   "viol": 0.0
+  }
+ },
+ "ARC->MMLU": {
+  "novel_rate_p01": 0.018,
+  "novel_rate_p05": 0.075,
+  "KS_similarity_shift": 0.192,
+  "KS_risk_shift": 0.3,
+  "KS_risk_no_shift_reference": 0.111,
+  "guard_p01_a0.10": {
+   "kept": 0.038,
+   "kept_err": 0.011,
+   "viol": 0.0
+  },
+  "guard_p01_a0.15": {
+   "kept": 0.315,
+   "kept_err": 0.128,
+   "viol": 0.4
+  },
+  "guard_p01_a0.20": {
+   "kept": 0.874,
+   "kept_err": 0.354,
+   "viol": 0.9
+  },
+  "guard_p05_a0.10": {
+   "kept": 0.036,
+   "kept_err": 0.011,
+   "viol": 0.0
+  },
+  "guard_p05_a0.15": {
+   "kept": 0.296,
+   "kept_err": 0.127,
+   "viol": 0.4
+  },
+  "guard_p05_a0.20": {
+   "kept": 0.823,
+   "kept_err": 0.354,
+   "viol": 0.9
+  }
+ },
+ "Arith+Fact->GSM8K": {
+  "novel_rate_p01": 0.267,
+  "novel_rate_p05": 0.522,
+  "KS_similarity_shift": 0.697,
+  "KS_risk_shift": 0.229,
+  "KS_risk_no_shift_reference": 0.33,
+  "guard_p01_a0.10": {
+   "kept": 0.448,
+   "kept_err": 0.152,
+   "viol": 0.7
+  },
+  "guard_p01_a0.15": {
+   "kept": 0.712,
+   "kept_err": 0.267,
+   "viol": 1.0
+  },
+  "guard_p01_a0.20": {
+   "kept": 0.733,
+   "kept_err": 0.282,
+   "viol": 1.0
+  },
+  "guard_p05_a0.10": {
+   "kept": 0.287,
+   "kept_err": 0.144,
+   "viol": 0.7
+  },
+  "guard_p05_a0.15": {
+   "kept": 0.466,
+   "kept_err": 0.257,
+   "viol": 1.0
+  },
+  "guard_p05_a0.20": {
+   "kept": 0.478,
+   "kept_err": 0.269,
+   "viol": 1.0
+  }
+ },
+ "GSM8K+Fact->Arith": {
+  "novel_rate_p01": 0.0,
+  "novel_rate_p05": 0.0,
+  "KS_similarity_shift": 0.914,
+  "KS_risk_shift": 0.477,
+  "KS_risk_no_shift_reference": 0.164,
+  "guard_p01_a0.10": {
+   "kept": 0.094,
+   "kept_err": 0.009,
+   "viol": 0.0
+  },
+  "guard_p01_a0.15": {
+   "kept": 0.944,
+   "kept_err": 0.089,
+   "viol": 0.0
+  },
+  "guard_p01_a0.20": {
+   "kept": 0.959,
+   "kept_err": 0.098,
+   "viol": 0.0
+  },
+  "guard_p05_a0.10": {
+   "kept": 0.094,
+   "kept_err": 0.009,
+   "viol": 0.0
+  },
+  "guard_p05_a0.15": {
+   "kept": 0.944,
+   "kept_err": 0.089,
+   "viol": 0.0
+  },
+  "guard_p05_a0.20": {
+   "kept": 0.959,
+   "kept_err": 0.098,
+   "viol": 0.0
+  }
+ }
+}

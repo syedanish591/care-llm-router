@@ -1,0 +1,17 @@
+"""Defaults for the router. Override with environment variables or constructor arguments."""
+import os
+
+DEFAULT_TARGET = float(os.environ.get("CARE_TARGET", "0.15"))          # recommended default (see paper)
+from care_collect.paths import ARTIFACT_DIR  # noqa: E402,F401  (project/artifacts unless CARE_ARTIFACTS is set)
+EXTRA_PASSES = 3                                                          # permutations / samples per query
+SC_TEMPERATURE = 0.7                                                      # same as care_selfcons.py
+SC_SEEDS = (1000, 1001, 1002)                                             # same as care_selfcons.py
+SECOND_MODEL = os.environ.get("CARE_SECOND_MODEL", "qwen/qwen3.8-27b")   # warning check (optional)
+SECOND_MODEL_FALLBACK = "openai/gpt-oss-20b"
+SMALL_TIMEOUT_S = 120
+SMALL_RETRIES = 2                                                         # per small-model greedy call
+LARGE_TIMEOUT_S = float(os.environ.get("CARE_LARGE_TIMEOUT", "60"))     # Groq read timeout per attempt
+LARGE_MAX_RATE_WAIT_S = float(os.environ.get("CARE_LARGE_MAX_WAIT", "8"))  # never sleep longer on a 429
+PARALLEL_SMALL_CALLS = int(os.environ.get("CARE_SMALL_WORKERS", "3"))    # set OLLAMA_NUM_PARALLEL to match
+MAX_PROMPT_CHARS = int(os.environ.get("CARE_MAX_PROMPT_CHARS", "12000"))  # Phi-3-mini 4k context; longer -> large model
+ESCALATE_NOVEL = os.environ.get("CARE_ESCALATE_NOVEL", "0") == "1"       # escalate queries unlike any calibration query

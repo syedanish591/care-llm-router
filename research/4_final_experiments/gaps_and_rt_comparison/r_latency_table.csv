@@ -1,0 +1,9 @@
+mode,group,n,median_s,p90_s,max_s,kept_local_%,avg_small_calls
+fast,Arithmetic+Factual,15,3.1,8.3,11.3,100,1.0
+fast,GSM8K,15,9.0,16.8,19.2,93,1.0
+fast,MMLU (MC),20,1.6,7.9,39.9,80,5.2
+normal,Arithmetic+Factual,15,3.2,11.2,17.3,93,1.6
+normal,GSM8K,15,8.1,57.0,87.4,100,2.0
+normal,MMLU (MC),20,2.2,9.3,41.4,80,5.2
+fast,ALL (50),50,4.0,15.4,39.9,90,2.7
+normal,ALL (50),50,4.1,27.0,87.4,90,3.2

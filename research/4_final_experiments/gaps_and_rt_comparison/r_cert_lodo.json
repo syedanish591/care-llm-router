@@ -1,0 +1,295 @@
+{
+ "certainty": {
+  "quantiles mc rt_mc_conf": {
+   "0.5": 0.7367,
+   "0.75": 0.8907,
+   "0.9": 0.936,
+   "0.95": 0.9541,
+   "0.99": 0.9709,
+   "1.0": 0.9881
+  },
+  "mc | rt_mc_conf >= 0.9": {
+   "threshold": 0.9,
+   "rows": 999,
+   "near_certain_share": 0.2202,
+   "error_when_near_certain": 0.1227,
+   "error_overall": 0.3964,
+   "wrong_answers_among_near_certain": 27,
+   "auroc_signal_itself_within_near_certain": 0.5051,
+   "auroc_CARE_risk_within_near_certain": 0.8121,
+   "auroc_perm_agree_within": 0.8069,
+   "auroc_os_top_within": 0.6375,
+   "auroc_knn_wrong_w_within": 0.5519
+  },
+  "mc | rt_mc_conf >= 0.95": {
+   "threshold": 0.95,
+   "rows": 999,
+   "near_certain_share": 0.0631,
+   "error_when_near_certain": 0.0952,
+   "error_overall": 0.3964,
+   "wrong_answers_among_near_certain": 6,
+   "auroc_signal_itself_within_near_certain": 0.6842,
+   "auroc_CARE_risk_within_near_certain": 0.6901,
+   "auroc_perm_agree_within": 0.7237,
+   "auroc_os_top_within": 0.5906,
+   "auroc_knn_wrong_w_within": 0.4211
+  },
+  "mc | rt_mc_conf >= top10%": {
+   "threshold": 0.936,
+   "rows": 999,
+   "near_certain_share": 0.1001,
+   "error_when_near_certain": 0.12,
+   "error_overall": 0.3964,
+   "wrong_answers_among_near_certain": 12,
+   "auroc_signal_itself_within_near_certain": 0.5909,
+   "auroc_CARE_risk_within_near_certain": 0.7718,
+   "auroc_perm_agree_within": 0.7552,
+   "auroc_os_top_within": 0.7225,
+   "auroc_knn_wrong_w_within": 0.4972
+  },
+  "quantiles mc first_top1_prob": {
+   "0.5": 0.7174,
+   "0.75": 0.8786,
+   "0.9": 0.931,
+   "0.95": 0.949,
+   "0.99": 0.9666,
+   "1.0": 0.9779
+  },
+  "mc | first_top1_prob >= 0.9": {
+   "threshold": 0.9,
+   "rows": 999,
+   "near_certain_share": 0.1952,
+   "error_when_near_certain": 0.0974,
+   "error_overall": 0.3964,
+   "wrong_answers_among_near_certain": 19,
+   "auroc_signal_itself_within_near_certain": 0.4498,
+   "auroc_CARE_risk_within_near_certain": 0.7835,
+   "auroc_perm_agree_within": 0.7738,
+   "auroc_os_top_within": 0.7865,
+   "auroc_knn_wrong_w_within": 0.5365
+  },
+  "mc | first_top1_prob >= 0.95": {
+   "threshold": 0.95,
+   "rows": 999,
+   "near_certain_share": 0.047,
+   "error_when_near_certain": 0.0638,
+   "error_overall": 0.3964,
+   "wrong_answers_among_near_certain": 3,
+   "auroc_signal_itself_within_near_certain": 0.553,
+   "auroc_CARE_risk_within_near_certain": 0.5909,
+   "auroc_perm_agree_within": 0.6439,
+   "auroc_os_top_within": 0.6591,
+   "auroc_knn_wrong_w_within": 0.7197
+  },
+  "mc | first_top1_prob >= top10%": {
+   "threshold": 0.931,
+   "rows": 999,
+   "near_certain_share": 0.1001,
+   "error_when_near_certain": 0.12,
+   "error_overall": 0.3964,
+   "wrong_answers_among_near_certain": 12,
+   "auroc_signal_itself_within_near_certain": 0.5852,
+   "auroc_CARE_risk_within_near_certain": 0.7794,
+   "auroc_perm_agree_within": 0.7576,
+   "auroc_os_top_within": 0.7879,
+   "auroc_knn_wrong_w_within": 0.5559
+  },
+  "quantiles nonmc first_top1_prob": {
+   "0.5": 0.4645,
+   "0.75": 0.5715,
+   "0.9": 0.7257,
+   "0.95": 0.8278,
+   "0.99": 0.9675,
+   "1.0": 0.9957
+  },
+  "nonmc | first_top1_prob >= 0.9": {
+   "threshold": 0.9,
+   "rows": 1682,
+   "near_certain_share": 0.0244,
+   "error_when_near_certain": 0.2683,
+   "error_overall": 0.2182,
+   "wrong_answers_among_near_certain": 11,
+   "auroc_signal_itself_within_near_certain": 0.3273,
+   "auroc_CARE_risk_within_near_certain": 0.8939,
+   "auroc_sc_agree_within": 0.4864,
+   "auroc_sc_match_greedy_within": 0.6712,
+   "auroc_knn_wrong_w_within": 0.6939
+  },
+  "nonmc | first_top1_prob >= 0.95": {
+   "threshold": 0.95,
+   "rows": 1682,
+   "near_certain_share": 0.0131,
+   "error_when_near_certain": 0.3636,
+   "error_overall": 0.2182,
+   "wrong_answers_among_near_certain": 8,
+   "auroc_signal_itself_within_near_certain": 0.4018,
+   "auroc_CARE_risk_within_near_certain": 0.875,
+   "auroc_sc_agree_within": 0.4286,
+   "auroc_sc_match_greedy_within": 0.625,
+   "auroc_knn_wrong_w_within": 0.7679
+  },
+  "nonmc | first_top1_prob >= top10%": {
+   "threshold": 0.7257,
+   "rows": 1682,
+   "near_certain_share": 0.1005,
+   "error_when_near_certain": 0.2544,
+   "error_overall": 0.2182,
+   "wrong_answers_among_near_certain": 43,
+   "auroc_signal_itself_within_near_certain": 0.4293,
+   "auroc_CARE_risk_within_near_certain": 0.909,
+   "auroc_sc_agree_within": 0.567,
+   "auroc_sc_match_greedy_within": 0.7925,
+   "auroc_knn_wrong_w_within": 0.6259
+  }
+ },
+ "lodo": {
+  "MC: calibrate on MMLU -> test ARC": {
+   "train_on": [
+    "MMLU"
+   ],
+   "test_on": "ARC",
+   "n_train_pool": 999,
+   "n_test": 298,
+   "test_small_error": 0.1409,
+   "by_target": {
+    "0.1": {
+     "kept_local": 0.0644,
+     "kept_error": 0.0283,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": 0.8318
+    },
+    "0.15": {
+     "kept_local": 0.6003,
+     "kept_error": 0.0458,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": 0.8318
+    },
+    "0.2": {
+     "kept_local": 0.8062,
+     "kept_error": 0.0721,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": 0.8318
+    }
+   }
+  },
+  "MC: calibrate on ARC -> test MMLU": {
+   "train_on": [
+    "ARC"
+   ],
+   "test_on": "MMLU",
+   "n_train_pool": 298,
+   "n_test": 999,
+   "test_small_error": 0.3964,
+   "by_target": {
+    "0.1": {
+     "kept_local": 0.0235,
+     "kept_error": 0.0336,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": 0.7514
+    },
+    "0.15": {
+     "kept_local": 0.3768,
+     "kept_error": 0.2351,
+     "violation_rate": 0.6923,
+     "auroc_on_heldout": 0.7514
+    },
+    "0.2": {
+     "kept_local": 0.9099,
+     "kept_error": 0.365,
+     "violation_rate": 0.95,
+     "auroc_on_heldout": 0.7514
+    }
+   }
+  },
+  "NonMC: calibrate on Arithmetic+Factual -> test GSM8K": {
+   "train_on": [
+    "Arithmetic",
+    "Factual"
+   ],
+   "test_on": "GSM8K",
+   "n_train_pool": 686,
+   "n_test": 987,
+   "test_small_error": 0.2837,
+   "by_target": {
+    "0.1": {
+     "kept_local": 0.738,
+     "kept_error": 0.1906,
+     "violation_rate": 0.8947,
+     "auroc_on_heldout": 0.8254
+    },
+    "0.15": {
+     "kept_local": 0.9705,
+     "kept_error": 0.2665,
+     "violation_rate": 1.0,
+     "auroc_on_heldout": 0.8254
+    },
+    "0.2": {
+     "kept_local": 0.998,
+     "kept_error": 0.2824,
+     "violation_rate": 1.0,
+     "auroc_on_heldout": 0.8254
+    }
+   }
+  },
+  "NonMC: calibrate on GSM8K+Factual -> test Arithmetic": {
+   "train_on": [
+    "GSM8K",
+    "Factual"
+   ],
+   "test_on": "Arithmetic",
+   "n_train_pool": 1027,
+   "n_test": 646,
+   "test_small_error": 0.1331,
+   "by_target": {
+    "0.1": {
+     "kept_local": 0.2164,
+     "kept_error": 0.0603,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": 0.9097
+    },
+    "0.15": {
+     "kept_local": 0.9396,
+     "kept_error": 0.0868,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": 0.9097
+    },
+    "0.2": {
+     "kept_local": 0.9587,
+     "kept_error": 0.0985,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": 0.9097
+    }
+   }
+  },
+  "NonMC: calibrate on GSM8K+Arithmetic -> test Factual (43 rows, indicative)": {
+   "train_on": [
+    "GSM8K",
+    "Arithmetic"
+   ],
+   "test_on": "Factual",
+   "n_train_pool": 1633,
+   "n_test": 40,
+   "test_small_error": 0.0,
+   "by_target": {
+    "0.1": {
+     "kept_local": 0.075,
+     "kept_error": 0.0,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": NaN
+    },
+    "0.15": {
+     "kept_local": 0.2825,
+     "kept_error": 0.0,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": NaN
+    },
+    "0.2": {
+     "kept_local": 0.6137,
+     "kept_error": 0.0,
+     "violation_rate": 0.0,
+     "auroc_on_heldout": NaN
+    }
+   }
+  }
+ }
+}

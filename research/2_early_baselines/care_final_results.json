@@ -1,0 +1,20 @@
+{
+  "selected_operating_point": {
+    "theta_low": 0.4,
+    "theta_high": 0.4
+  },
+  "static_threshold": {
+    "accuracy": 0.8255,
+    "fraction_to_large": 0.7852,
+    "incorrect_downgrades": 0.0667,
+    "unnecessary_escalations": 0.7212
+  },
+  "care_with_abstention": {
+    "accuracy": 0.8255,
+    "fraction_to_large": 0.7852,
+    "latency": 1.923,
+    "cost_reduction_vs_always_large": 0.2148,
+    "incorrect_downgrades": 0.0667,
+    "unnecessary_escalations": 0.7212
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "tfidf_logreg": {
+    "precision": 0.35,
+    "recall": 0.4666666666666667,
+    "f1": 0.4,
+    "auc": 0.6166666666666666,
+    "ece": 0.1641336411653368
+  },
+  "handfeatures_logreg": {
+    "precision": 0.43548387096774194,
+    "recall": 0.6,
+    "f1": 0.5046728971962617,
+    "auc": 0.7091880341880342,
+    "ece": 0.18994266136142704
+  },
+  "distilbert_uncalibrated": {
+    "precision": 0.4430379746835443,
+    "recall": 0.7777777777777778,
+    "f1": 0.564516129032258,
+    "auc": 0.6942307692307692,
+    "ece": 0.18257242491181264,
+    "tuned_threshold": 0.39999999999999997,
+    "precision_at_tuned_threshold": 0.375,
+    "recall_at_tuned_threshold": 0.8666666666666667,
+    "f1_at_tuned_threshold": 0.5234899328859061
+  },
+  "distilbert_calibrated": {
+    "precision": 0.4430379746835443,
+    "recall": 0.7777777777777778,
+    "f1": 0.564516129032258,
+    "auc": 0.6942307692307692,
+    "ece": 0.18529824982553522,
+    "tuned_threshold": 0.39999999999999997,
+    "precision_at_tuned_threshold": 0.358974358974359,
+    "recall_at_tuned_threshold": 0.9333333333333333,
+    "f1_at_tuned_threshold": 0.5185185185185185
+  },
+  "temperature": 1.498060941696167
+}

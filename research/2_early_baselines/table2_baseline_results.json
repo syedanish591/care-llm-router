@@ -1,0 +1,20 @@
+{
+  "Always-Small": {
+    "accuracy": 0.591,
+    "mean_latency_s": 6.63
+  },
+  "Always-Large": {
+    "accuracy": 0.805,
+    "mean_latency_s": 1.01
+  },
+  "Random": {
+    "accuracy": 0.697,
+    "mean_latency_s": 3.81
+  },
+  "Static-Threshold (CARE classifier)": {
+    "accuracy": 0.826,
+    "mean_latency_s": 1.92,
+    "fraction_routed_to_large": 0.785,
+    "cost_reduction_vs_always_large": 0.215
+  }
+}

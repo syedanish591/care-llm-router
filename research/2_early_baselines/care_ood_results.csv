@@ -1,0 +1,340 @@
+query,ground_truth,format,small_answer,small_correct,small_latency,large_answer,large_correct,large_latency,label_needs_large
+"hey quick one, what's 47 plus 68?",115,numeric,The sum of 47 and 68 is 115.,True,8.019934892654419,47 + 68 = 115.,True,2.6081042289733887,0
+can you tell me how many planets are in our solar system,8,substring,"There are eight recognized planets in the Solar System. These include Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. However, this number was reduced to seven after Pluto's reclassification as a dwarf planet by the International Astronomical Union (IAU) in 2degrees
+
+---",False,2.6996898651123047,"There are **eight** recognized planets in our solar system:
+
+1. Mercury  
+2. Venus  
+3. Earth  
+4. Mars  
+5. Jupiter  
+6. Saturn  
+7. Uranus  
+8. Neptune  
+
+(Pluto was reclassified as a dwarf planet in 2006, so it’s no longer counted among the eight major planets.)",True,0.9756669998168945,1
+"if a train leaves at 60mph and travels for 3.5 hours, how far does it go",210,numeric,"To determine the distance traveled by the train, we can use the formula:
+
+distance = speed x time
+
+Here are the given values:
+speed (v) = 60 mph
+time (t) = 3.5 hours
+
+Now plug these values into the equation and calculate the distance (d):
+
+d = v * t
+d = 60 mph * 3.5 hrs
+d = 210 miles
+
+So, a train traveling at 60 mph for 3.5 hours would cover a distance of 210 miles.",True,3.7297449111938477,"The distance traveled is given by **distance = speed × time**.
+
+- Speed = 60 mph  
+- Time = 3.5 hours  
+
+\[
+\text{Distance} = 60 \text{ mph} \times 3.5 \text{ h} = 210 \text{ miles}
+\]
+
+**So the train would travel 210 miles.**",True,0.6019918918609619,0
+"whats the deal with photosynthesis, like what does it actually produce",oxygen,substring,"Photosynthesis is a biochemical process that plants, algae, and some bacteria use to convert light energy from the sun into chemical energy stored in glucose. This happens within specialized structures called chloroplasts using chlorophyll, which captures light energy. During photosynthesis, these organisms take in carbon dioxide (CO2) from the atmosphere and water (H2O) typically absorbed through their roots or surrounding environment.
+
+The process can be summarized by the chemical equation:
+\[ 6CO_2 + 6H_2O + light energy \rightarrow C_6H_{12}O_6 + 6O_2 \]
+Here's what happens in each step of photosynthesis, which occurs mainly in two stages—the light-dependent reactions and the Calvin cycle:
+
+**Light-Dependent Reactions (in the thylakoid membranes):**
+1. Light energy is absorbed by chlorophyll and other pigments to excite electrons within these molecules. The excited electrons are transferred through a series of proteins known as the electron transport chain, which uses this energy to create ATP and NADPH (energy-carrying molecules).
+2. Water molecules are split into oxygen gas, protons, and more electrons in a process called photolysis; these extra electrons replace those lost by chlorophyll. The waste product of water is released as O2 during this stage.
+
+**Calvin Cycle (in the stroma):**
+1. ATP and NADPH produced from light-dependent reactions are used to convert carbon dioxide into glucose through a cyclic series of enzyme-assisted chemical processes called the Calvin cycle or dark reactions, as they do not require direct sunlight.
+2. The key steps involve fixing CO2 by incorporating it into ribulose bisphosphate (RuBP) with an enzyme named Rubisco; then splitting and rearranging these molecules to eventually form a three-carbon compound, glyceraldehyde 3-phosphate (G3P), which can be used to produce glucose.
+
+In essence, photosynthesis transforms light energy into the chemical bond energy of sugars that plants use for growth and development while also producing oxygen as a byproduct, vital for animal life on Earth. Without this process, most ecosystems would not exist in their current form because it provides the base organic matter upon which nearly all food chains are built.",True,15.544190883636475,"**Photosynthesis in a nutshell**
+
+Photosynthesis is the process that plants, algae, and many bacteria use to turn sunlight into usable chemical energy. At its core, it takes three simple raw materials—**light, carbon dioxide (CO₂) and water (H₂O)**—and turns them into two main products:
+
+| Product | What it is | Why it matters |
+|---------|------------|----------------|
+| **Glucose (C₆H₁₂O₆) or other carbohydrates** | A sugar that stores chemical energy in its carbon‑hydrogen bonds. It can be used right away for metabolism, or stored as starch, cellulose, etc. | Provides the energy and building blocks for the plant itself, and ultimately for the animals (including us) that eat the plant. |
+| **Oxygen (O₂)** | A gas released into the atmosphere. | The by‑product that most aerobic life needs for respiration. |
+
+---
+
+### The overall chemical equation
+
+\[
+\underbrace{6\,\text{CO}_2}_{\text{carbon dioxide}} \;+\; \underbrace{6\,\text{H}_2\text{O}_{\text{(liquid)}}}_{\text{water}} \;\xrightarrow{\text{light energy}}\; \underbrace{\text{C}_6\text{H}_{12}\text{O}_6}_{\text{glucose}} \;+\; \underbrace{6\,\text{O}_2}_{\text{oxygen}}
+\]
+
+*Light energy* (usually from the sun) drives the reaction; without it, the conversion would not happen.
+
+---
+
+### How the process works (two big stages)
+
+1. **Light‑dependent reactions** (the “energy‑capture” stage)  
+   * Location: thylakoid membranes of chloroplasts.  
+   * What happens:  
+     * Sunlight excites chlorophyll → electrons flow through an electron‑transport chain.  
+     * Water molecules are split (photolysis) → **O₂** is released.  
+     * The energy from the electron flow makes **ATP** and **NADPH** (energy‑carrier molecules).
+
+2. **Calvin Cycle** (the “carbon‑fixing” stage)  
+   * Location: stroma of chloroplasts.  
+   * What happens:  
+     * **CO₂** is attached to a five‑carbon sugar (RuBP) and, using the ATP and NADPH from the light stage, is reduced to **G3P**, a three‑carbon sugar.  
+     * Some G3P leaves the cycle and is turned into **glucose** (or starch, cellulose, etc.).  
+     * The rest is recycled to keep the cycle turning.
+
+---
+
+### Quick take‑aways
+
+* **Energy input:** Sunlight (photons).  
+* **Key raw materials:** CO₂ (from the air) + H₂O (absorbed by roots).  
+* **Main products:**  
+  * **Glucose** (or other carbohydrates) – the plant’s food and energy storage.  
+  * **O₂** – released into the atmosphere, essential for aerobic life.  
+* **By‑products/secondary outputs:** ATP, NADPH (used internally), and eventually larger carbon molecules like starch, cellulose, lipids, etc.
+
+---
+
+### Why it matters to us
+
+- **Food chain:** All higher organisms (animals, fungi, humans) ultimately rely on the carbohydrates produced by photosynthesis, either directly (eating plants) or indirectly (eating other organisms that ate plants).  
+- **Atmosphere:** The O₂ we breathe is a direct result of billions of years of photosynthetic activity.  
+- **Climate:** Photosynthesis removes CO₂—a major greenhouse gas—from the air, helping to regulate Earth’s temperature.
+
+In short, photosynthesis is nature’s solar‑powered factory, turning light, water, and carbon dioxide into the sugars that fuel life and the oxygen we need to breathe.",True,2.3840410709381104,0
+"my friend has 3 times as many apples as me, i have 14, how many does she have",42,numeric,"If your friend has three times as many apples as you and you have 14, then to find out how many apples they have, multiply the number of apples you have by 3:
+
+14 * 3 = 42
+
+So, your friend has 42 apples.",True,2.5157558917999268,Your friend has \(3 \times 14 = 42\) apples.,True,0.771571159362793,0
+who's the guy that came up with the theory of relativity,einstein,substring,"The person who developed the theory of relativity is Albert Einstein. He published two major papers on special and general relativity in 1905, which revolutionized the field of physics by introducing a new framework for all of modern physics and much of contemporary technology? The concept that stands out here as not just fundamental but transformative to our understanding of time and space is Einstein's theory of General Relativity. Published on November 24, 1915, this monumental work fundamentally altered the landscape of modern physics by providing a comprehensive description of gravitation that deviated from Newtonian mechanics in extraordinary ways:
+
+
+Einstein’s general relativity asserts that what we perceive as the force of gravity arises from the curvature of spacetime caused by mass and energy. Objects with mass cause this curvature, which is felt as gravitational attraction; thus massive objects warp space around them much like a heavy ball placed on a trampoline creates depressions that smaller balls will roll towards. This was not only radical in its idea of gravity but also significant because it unified previously separate concepts into one cohesive theory, linking motion and the geometry of spacetime itself.
+
+
+Einstein’s equations predicted several novel effects: time dilation (moving clocks tick slower), gravitational redshift (light losing energy as it climbs out from a gravity well), and light bending in space (gravitational lens). These predictions have since been confirmed by experiments such as the Pound–Rebka experiment, which tested time dilation using gamma rays; observations of starlight around our Sun during solar eclipses confirming gravitational redshift/blue shift; and various other astrophysical measurements. Moreover, general relativity has become crucial for modern technologies like GPS that rely on precise timing to ensure accuracy in position calculations—without accounting for time dilation effects due to Earth's gravity (and speed), the system would fail entirely!
+
+
+Einstein’s theory of General Relativity is not merely a fundamental pillar upon which much of our modern understanding stands; it represents a paradigm shift. In essence, his work provides us with lenses through which we view reality—not as static entities but dynamic ones intricately interconnected by the curvature and flow of spacetime itself —ushering in an era where questions about time’s nature (and our place within it) are central to scientific inquiry.",True,15.587323904037476,"The theory of relativity was developed by **Albert Einstein**. He introduced the **Special Theory of Relativity** in 1905 and later expanded it to the **General Theory of Relativity** in 1915, fundamentally reshaping our understanding of space, time, and gravity.",True,0.803725004196167,0
+"if i buy 4 shirts at 23 dollars each and a 15% discount, whats the total",78.2,numeric,"Firstly, let's find out how much you would spend without any discount. To do this, we multiply the cost of one shirt by the number of shirts:
+4 * $23 = $92
+
+Next, to calculate a 15% discount on your total bill, convert that percentage into decimal form (by dividing it by 100), and then multiplying this value with the original amount ($92):
+$92 * (15/100) = $13.80
+
+Now subtract this discount from the initial cost to get your final price:
+$92 - $13.80 = $78.20 
+
+Therefore, you would spend a total of $78.20 on buying these shirts with the given discount.",True,5.199682235717773,"Sure!  
+
+- Cost before discount: 4 shirts × $23 = **$92**  
+- Discount amount: 15% of $92 = 0.15 × $92 = **$13.80**  
+- Total after discount: $92 − $13.80 = **$78.20**  
+
+**Your total is $78.20.**",True,0.7931950092315674,0
+quick geography q -- whats the longest river on earth,nile,substring,"The Nile River in Africa is often cited as the world's longest river. Originating from two primary sources, Lake Victoria and rivers that feed into it such as the Ruvyuma, Narwati/Muka, Batura (a tributary of the Speke), and Vermuntis basins; its waters flow northwestward through Uganda and Sudan before finally emptying into the Mediterranean Sea. The Nile's length has been a subject of debate due to varying measurement techniques over time. However, according to geographers using modern methods (including satellite imagery), it is approximately 6,650 kilometers (4,135 miles) long and flows through eleven countries: Tanzania, Burundi, Rwanda, the Democratic Republic of Congo, Kenya, Uganda, Ethiopia, Eritrea, South Sudan, Sudan, Egypt, and sometimes parts of other nations. The Nile's basin covers an area of about 3.4 million square kilometers (1.32 million square miles) across northeastern Africa.",True,6.73807692527771,"The longest river on Earth is generally considered to be the **Nile River** in Africa, which stretches about **6,650 km (4,130 mi)** from its headwaters in Burundi/Rwanda (Lake Bunyonyi and the Kagera River) to its mouth in the Mediterranean Sea.
+
+*Why the Nile and not the Amazon?*  
+- The Amazon carries far more water (by volume) than any other river, but its total length is a bit shorter—roughly 6,400 km (≈ 4,000 mi).  
+- Some recent measurements and satellite data have produced slightly higher Amazon length estimates (up to ~7,000 km), sparking debate, but the Nile remains the most widely accepted record holder for length.
+
+So, if you’re counting sheer distance from source to sea, the **Nile** holds the title.",True,1.1260910034179688,0
+"a recipe needs 2.5 cups of flour for 10 cookies, how much for 25 cookies",6.25,numeric,"The ratio is simple: if you need 2.5 cups of flour to make 10 cookies, then doubling the number of cookies means double the amount of flour as well. Therefore, we will need 5 cups of flour to bake 25 cookies maintaining their original recipe proportions without any waste or shortfall in ingredients.",False,2.465211868286133,"To keep the same proportions, first find the amount of flour needed per cookie:
+
+\[
+\frac{2.5 \text{ cups}}{10 \text{ cookies}} = 0.25 \text{ cup per cookie}
+\]
+
+Then multiply by the desired number of cookies:
+
+\[
+0.25 \text{ cup/cookie} \times 25 \text{ cookies} = 6.25 \text{ cups}
+\]
+
+**So you’ll need 6 ¼ cups of flour for 25 cookies.**",False,0.7211449146270752,0
+"whats the capital city of australia (not sydney, i know its a trick)",canberra,substring,"Canberra. The question is deliberately tricky because Sydney is often perceived as Australia's largest and most famous city due to factors like media portrayal in movies, television shows, and tourism marketing that emphasize iconic landmarks such as the Opera House and Harbour Bridge within its limits. However, since 1948, Canberra has been Australia’ enduringly chosen by Parliament's location after a significant debate regarding which city should hold this role due to concerns of federal politicians wanting more neutral ground between competing state capitals Sydney (New South Wales) and Melbourne (Victoria). As the purposefully crafted question is intended as 'trick', it challenges one’s preconceived notion, compelling them to think beyond popular perception. The capital city of Australia officially has three cities that serve different functions: Canberra for the Parliament House and significant government institutions; Sydney serves largely commercial activities due to its international appeal as a financial center in terms of banking and business services (it's also referred colloquially as 'the economic heartbeat'); Melbourne houses cultural, sporting facilities along with numerous universities contributing significantly towards higher education. Henceforth, Canberra remains the seat of political power for Australia while Sydney embodies both commercial vitality and a multicultural society making it unique in its own right to be recognized as one of only two Australian cities hosting all three major functions: governmental, economic, and cultural activities simultaneously within their respective domains.",True,9.09314513206482,"The capital city of Australia is **Canberra**. It’s located in the Australian Capital Territory (ACT) and serves as the seat of the federal government. (Sydney is a major city, but not the capital.)",True,0.6425960063934326,0
+"if a car depreciates 12% per year from 20000, whats it worth after 2 years",15488,numeric,"To find the value of the car after two years with an annual depreciation rate of 12%, we use the formula for exponential decay: V = P(1 - r)^t where V is the final value, P is the initial amount ($20,000), r is the rate of depreciation (12% or 0.12 as a decimal), and t is time in years (2).
+
+V = $20,000(1 - 0.12)^2
+= $20,000(0.88)^2
+= $20,000 * 0.7744
+= $15,488
+
+So the car would be worth about $15,488 after two years of depreciation at a rate of 12% per year from an initial value of $20,000.",False,5.734049081802368,"The car loses 12 % of its value each year.
+
+1. **First year**  
+   \[
+   20{,}000 \times (1 - 0.12) = 20{,}000 \times 0.88 = 17{,}600
+   \]
+
+2. **Second year** (apply the same 12 % loss to the new value)  
+   \[
+   17{,}600 \times 0.88 = 20{,}000 \times 0.88^2 = 20{,}000 \times 0.7744 = 15{,}488
+   \]
+
+**Worth after 2 years:** **\$15,488**.",True,1.3334300518035889,1
+how many bones does a shark have (trick question maybe?),0,substring,"Sharks do not have bones. Instead, they have a skeleton made entirely of cartilage, which is the same flexible material that makes up human ears and noses. This design helps them to be more buoyant in water as it's lighter than bone, allowing sharks to glide through their aquatic environments with minimal effort. The word ""cartilaginous"" defines a classification of fish like sharks because they have cartilage instead of true bones (osteichthyes). So the answer is zero; sharks do not possess any bones in their bodies.",False,3.76814603805542,"Sharks have **no bones at all**—their entire skeleton is made of cartilage, the same flexible, rubber‑like tissue that makes up our ears and the tip of our nose.  
+
+- **Cartilaginous skeleton:** Sharks belong to the class *Chondrichthyes* (“cartilaginous fishes”), which distinguishes them from bony fishes (class *Osteichthyes*).  
+- **Vertebrae & fin supports:** Even their vertebral column and the supportive “rays” in their fins are cartilage, sometimes heavily calcified to give extra rigidity, but they are never true bone.  
+- **Why it matters:** The cartilaginous skeleton makes sharks lighter and more flexible, helping them maneuver swiftly through water and giving them a buoyancy advantage without a swim bladder.
+
+So, the answer to the trick question is **zero**—sharks have no bones.",False,1.0614261627197266,0
+"a store marks up a 40 dollar item by 25% then discounts 10%, final price?",45,numeric,"The markup of the $40 item would be:
+$40 * 25% = $10
+So, the new selling price after the markup is:
+$40 + $1 end up being $50.
+Next, we apply a discount on this marked-up price (which will result in an effective increase of just over 7%, considering that instead of marking down to exactly half its original cost ($20), it goes back down by almost 8%). The calculation for the final selling price would be:
+$50 * (1 - 10%) = $45. Thus, after a markup and subsequent discount on an item originally worth $40, the store finally prices this product at approximately $45.",True,4.6725897789001465,"The original price is $40.
+
+1. **Mark‑up by 25 %**  
+   \[
+   40 \times (1 + 0.25) = 40 \times 1.25 = \$50
+   \]
+
+2. **Discount by 10 %**  
+   \[
+   50 \times (1 - 0.10) = 50 \times 0.90 = \$45
+   \]
+
+**Final price:** **\$45**.",True,0.8806869983673096,0
+whats the smallest country in the world by area,vatican,substring,"The title of the smallest country by area is Vatican City, officially known as the Holy See. It has an area of approximately 109 acres (43 hectares), which makes it not only the smallest country but also a sovereign city-state and the spiritual center for Catholics worldwide. Situated within Rome in Italy, its population is around 825 residents as per recent estimates, mostly composed of clergy living onsite to serve at St. Peter'gedenchurch Parish Church (basilica). Despite being a city-state with limited land area and no natural resources or territorial waters, Vatican City maintains significant influence in religious affairs globally due to the Roman Catholic Church’th eponymous Pope residing within its territory as well.",True,4.613562822341919,"The smallest sovereign state in the world by land area is **Vatican City**.  
+
+- **Area:** About 44 hectares (≈ 0.44 km² or 0.17 sq mi).  
+- **Location:** An enclave within the city of Rome, Italy.  
+- **Population:** Roughly 800 people, making it also one of the least‑populated countries.  
+
+Vatican City is the spiritual and administrative center of the Roman Catholic Church and is governed as an absolute‑monarchy headed by the Pope.",True,0.5318613052368164,0
+"if 3 workers paint a fence in 8 hours, how long for 1 worker alone",24,numeric,"If it takes three workers to complete the task of painting a fence in eight hours when working together, we can find out how much time one worker would take by dividing the total work into parts relative to their contribution. Since there are three workers sharing the same amount of work equally and taking lesser time as compared with just one person doing it all alone:
+
+1 Worker's Time = 3 (Workers) * Total Hours / Number of Workers
+
+Therefore, if we input our known values into this equation:
+
+One worker’th Time =  3(workers)*8 hours/worker/(3 workers) = 8 hours.
+
+This implies that one worker would take the same amount of time to paint a fence on his own as it takes three workers working together, which is eight hours. This result assumes all else being equal and doesn't account for factors like fatigue or varying levels of efficiency between individuals but gives us a basic idea based solely upon their number in relation to the task completion rate when combined.",False,6.123730897903442,"Assuming each worker works at the same constant rate and their efforts add linearly:
+
+- 3 workers × 8 hours = **24 worker‑hours** of total work needed to paint the fence.
+- With only 1 worker, the same 24 worker‑hours must be supplied by that single person.
+
+\[
+\text{Time for 1 worker} = \frac{24\ \text{worker‑hours}}{1\ \text{worker}} = 24\ \text{hours}
+\]
+
+**So one worker would need about 24 hours to paint the fence** (under the same conditions).",True,0.9370310306549072,1
+who wrote the original harry potter books,rowling,substring,"The Harry Potter series was written by British author J.K. Rowling. Her full name is Joanne Rowlings, and she started writing about her imaginary world of Hogwarts in 1998 with ""Harry Potter and the Sorcerer's Stone."" The first book quickly gained popularity among both children and adults for its compelling storytelling and richly detailed magical universe. The series consists of seven books, concluding with ""Harry Potter and the Deathly Hallows"" in 2007. J.K. Rowling's work has been adapted into successful films directed by Chris Columbus, Alfonso Cuarón, Martin Sherman, David Yates, and Tob eyes-on; it also includes video games, stage plays, theme park attractions, and a website game called MuggleNet created for fans of the series.",True,5.189347982406616,The original *Harry Potter* books were written by **J.K. Rowling** (Joanne Kathleen Rowling). She authored the seven‑book series beginning with *Harry Potter and the Philosopher’s Stone* (published as *Harry Potter and the Sorcerer’s Stone* in the United States) and concluding with *Harry Potter and the Deathly Hallows*.,True,1.1857078075408936,0
+"a tank fills at 5 liters/min and drains at 2 liters/min, time to fill 90L",30,numeric,"To solve this problem, we need to understand that the filling rate is faster than the draining rate. This means while the water flows in, some of it will also flow out simultaneously until they balance each other or one becomes insude due to its own volume constraints (in a real-world scenario). However, since no such constraint has been given here and assuming an ideal situation where capacity does not limit filling/draining rates:
+In every minute, the net fill rate = Filling rate - Draining rate 
+                            = 5 L/min - 2 L/min = 3 L/min. This is how much volume of water would be in our tank after each full round (or complete filling and draining). Now we just need to find out, when will this net fill reach or exceed the total required capacity which equals:
+Time=Total Volume / Net Fill Rate = 90 L/3L per min = 30 minutes. So it takes about 30 minutes for a tank with an initial volume of zero liter (like in our problem), to be filled up given these rates under ideal conditions, without capacity limit interfering the balance between fill and drain rate at any point during this period.",True,7.164628982543945,"The net rate at which the tank’s water level rises is the difference between the inflow and the outflow:
+
+\[
+\text{Net rate} = 5\;\text{L/min} - 2\;\text{L/min} = 3\;\text{L/min}.
+\]
+
+To accumulate a total volume of \(90\) L at this net rate, the required time \(t\) is
+
+\[
+t = \frac{\text{desired volume}}{\text{net rate}} = \frac{90\;\text{L}}{3\;\text{L/min}} = 30\;\text{minutes}.
+\]
+
+**Answer:** It takes **30 minutes** to fill the tank to 90 L.",False,0.6314129829406738,0
+whats the chemical formula for table salt,nacl,substring,"The chemical formula for table salt, which is sodium chloride, is NaCl. Sodium (Na) and chlorine (Cl) combine in a one-toin-one ratio to form this ionic compound that dissolves easily in water and gives the characteristic salty taste we all know.",True,1.9494757652282715,The chemical formula for table salt (sodium chloride) is **NaCl**. It consists of one sodium (Na⁺) ion paired with one chloride (Cl⁻) ion.,True,0.7311651706695557,0
+if a movie is 2h15m and starts at 7:40pm what time does it end,9:55,substring,"The total duration of the movie in hours, minutes, and seconds would be calculated as follows:
+Start Time = 7:40 PM (or 7:00 p.m.) - Movie Start Hour + Duration = 19:40 + 2:15 = 21:55 or 9:55 PM
+End Time = 21:55 + Movement Duration of 2 hours and 15 minutes=  21:55+02:15 = 23:55 (or midnight)
+Therefore, the movie would end at exactly 12 AM or Midnight.",True,4.227296829223633,"The movie runs for **2 hours 15 minutes**.
+
+1. Start time: **7:40 PM**  
+2. Add 2 hours → **9:40 PM**  
+3. Add the remaining 15 minutes → **9:55 PM**
+
+**So the film will end at 9:55 PM.**",True,1.0455529689788818,0
+how many time zones does russia span,11,substring,"Russia spans across eleven different time zones. This vast country stretches from the Ural Mountains in the east to Europe and the Arctic Ocean in the west, which results in a wide range of daylight hours throughout its territory during various times of the year. However, Russia officially uses only one standard time zone known as Moscow Time (MSK) for most regions but maintains multiple regional time offsets where appropriate due to local needs or historical reasons.",False,2.748969078063965,"Russia spans **11 time zones**.  
+
+- Historically, the country covered 11 zones, then briefly reduced the number to 9 in 2010.  
+- In 2014, the government reinstated the original 11‑zone arrangement, which remains in use today.  
+
+So, from its westernmost point (Kaliningrad, UTC +2) to its easternmost point (Kamchatka, UTC +12), Russia stretches across eleven distinct time zones.",True,0.91109299659729,1
+"a ladder 10ft leans against a wall, base is 6ft from wall, how high up the wall",8,numeric,"To find out how high up the wall the ladder reaches, we can use the Pythagorean theorem. The Pythagorean theorem states that in a right-angled triangle, the square of the length of the hypotenuse is equal to the sum of the squares of the other two sides.
+
+Let's label:
+a = 6ft (distance from wall)
+b = height up the wall we want to find out
+c = ladder length = 10ft (hypotenuse in this case, since it leans against the wall forming a right angle with the ground and reaches high on the wall).
+
+The Pythagorean theorem formula is: a^2 + b^2 = c^2. Substituting our known values gives us: 6^2 + b^2 = 10^2 => 36 + b^2 = 100. Solving for 'b' yields the following steps:
+Subtract 36 from both sides of the equation to isolate terms with variable, we get b^2 = 100 - 36 which gives us b^2 = 64. Taking square root on both side then results in sqrt(b^2) = sqrt(64), hence 'b' (the height the ladder reaches up the wall)=8ft. So, the ladder goes 8 feet high up the wall.",True,9.220553159713745,"The ladder, the wall, and the ground form a right‑triangle.
+
+\[
+\text{ladder}^2 = \text{base}^2 + \text{height}^2
+\]
+
+\[
+10^2 = 6^2 + h^2 \;\Longrightarrow\; 100 = 36 + h^2
+\]
+
+\[
+h^2 = 100 - 36 = 64 \quad\Rightarrow\quad h = \sqrt{64}=8
+\]
+
+\[
+\boxed{8\ \text{feet}}
+\]",True,1.1405539512634277,0
+whats the tallest animal in the world,giraffe,substring,"The tallest animal on Earth is generally considered to be the giraffe (Giraffa camelopsoea). Giraffes can reach heights of up to about 18 feet or 5.4 meters when fully grown, with males typically being taller than females. These majestic creatures use their long necks and legs not only for reaching foliage that other herbivores cannot but also as a means of intimidating rivals during mating season. Giraffes are native to the savannas and open woodlands in Sub-Saharan Africa, where they roam freely across vast landscapes with their distinctive spotted coat patterns that help camouflage them within tall grassland environments.
+
+However, on a different note about animal heights if we consider living things of various forms as ""tallest"", then the trees and plants take precedence. A few examples include: 
+- The giant sequoia (Sequoiadendron giganteum), which can grow up to around 30 feet or almost 9 meters in height, with some specimens reaching even greater heights of over 250 feet! These trees are native to California'th Sierra Nevada mountain range and the Klamath Mountains.
+- The redwood (Sequoia sempervirens), which also grows along the Pacific coastline from Oregon to central California, can reach a staggering height of up to about 375 feet or almost 114 meters when fully grown! These trees are considered among Earth's most massive and ancient organisms.
+- The emergent tree species in tropical rainforests like the kapok (Ceiba pentandra) can grow as high as over 200 feet, with a slender trunk that allows them to rise above other vegetation for maximum sunlight access during their growth stage.",True,11.633527040481567,"The tallest animal on Earth is the **giraffe** (*Giraffa camelopardalis*). Adult male giraffes (called bulls) can reach heights of about **5.5 – 6 meters (18–20 feet)** when measured to the top of their horns (called ossicones). Females are a bit shorter, typically ranging from **4.3 – 5 meters (14–16 feet)**. Their extraordinary height helps them browse leaves high up in trees—especially acacia species—that many other herbivores can’t reach.",True,0.851391077041626,0
+"if you invest 1000 at 5% simple interest for 3 years, total amount",1150,numeric,"Simple Interest = Principal * Rate * Time.
+Principal (P) = $1000
+Rate (R) = 5% or 0.05
+Time (T) = 3 years
+
+Interest = P * R * T
+= $1000 * 0 extrinsic factors that might influence an individual's likelihood to engage in charitable giving, such as their personal financial situation and cultural background? And how can a non-profit organization adapt its strategies accordingly? Provide detailed examples.",False,3.4062840938568115,"**Simple‑interest formula**
+
+\[
+\text{Interest}=P \times r \times t
+\]
+
+- \(P = \$1{,}000\) (principal)  
+- \(r = 5\% = 0.05\) (annual rate)  
+- \(t = 3\) years  
+
+\[
+\text{Interest}= 1{,}000 \times 0.05 \times 3 = \$150
+\]
+
+**Total amount after 3 years**
+
+\[
+\text{Amount}= P + \text{Interest}= 1{,}000 + 150 = \boxed{\$1{,}150}
+\]",False,0.6952247619628906,0
+who painted the mona lisa,da vinci,substring,"The Mona Lisa was painted by Leonardo da Vinci. Da Vinci, a true Renaissance man and prolific artist, scientist, and inventor, completed this world-renowned portrait during his time in Florence between 1503 and 1506 before moving to live as an expatriate at the French court of King Francis I, where he continued working until his death.",True,2.528782844543457,The *Mona Lisa* was painted by the Italian Renaissance master **Leonardo da Vinci** between 1503 and 1506 (with some later refinements).,False,0.7681400775909424,0
+"a pizza is cut into 8 slices, 3 people share equally, slices each (round down)",2,numeric,"If a pizza has 8 slices and 3 people are sharing it equally, we can divide the number of slices by the number of people to find out how many slices each person gets. Here'selways doing so:
+
+Total slices = 8  
+Number of people = 3
+
+Slices per person = Total slices / Number of people  
+                         = 8 / 3  
+                         ≈ 2 (rounded down)
+
+So, each person gets approximately 2 whole pizza slices.",True,3.37454891204834,"Each person gets  
+
+\[
+\left\lfloor\frac{8\text{ slices}}{3\text{ people}}\right\rfloor = \left\lfloor 2.\overline{6}\right\rfloor = 2\text{ slices}
+\]
+
+So the three people receive **2 slices each**, leaving 2 slices remaining.",True,0.8371760845184326,0

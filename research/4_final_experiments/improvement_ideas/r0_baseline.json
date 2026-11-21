@@ -1,0 +1,38 @@
+{
+ "0.1": {
+  "kept": 0.4284,
+  "kept_err": 0.0599,
+  "sys_acc": 0.9133,
+  "viol": 0.05,
+  "kept_mc": 0.0259,
+  "viol_mc": 0.03,
+  "kept_nonmc": 0.6701,
+  "viol_nonmc": 0.06,
+  "false_esc_share": 0.5379,
+  "false_esc_of_all": 0.3157
+ },
+ "0.15": {
+  "kept": 0.5612,
+  "kept_err": 0.1077,
+  "sys_acc": 0.886,
+  "viol": 0.05,
+  "kept_mc": 0.1156,
+  "viol_mc": 0.08,
+  "kept_nonmc": 0.8295,
+  "viol_nonmc": 0.05,
+  "false_esc_share": 0.4796,
+  "false_esc_of_all": 0.2157
+ },
+ "0.2": {
+  "kept": 0.7005,
+  "kept_err": 0.153,
+  "sys_acc": 0.8488,
+  "viol": 0.05,
+  "kept_mc": 0.3486,
+  "viol_mc": 0.06,
+  "kept_nonmc": 0.912,
+  "viol_nonmc": 0.06,
+  "false_esc_share": 0.3804,
+  "false_esc_of_all": 0.1226
+ }
+}

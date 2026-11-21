@@ -1,0 +1,209 @@
+[
+  {
+    "band_width": 0.0,
+    "theta_low": 0.4,
+    "theta_high": 0.4,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8446,
+    "val_mean_latency": 1.495,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.05,
+    "theta_low": 0.375,
+    "theta_high": 0.425,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8581,
+    "val_mean_latency": 1.484,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.1,
+    "theta_low": 0.35,
+    "theta_high": 0.45,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8581,
+    "val_mean_latency": 1.484,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.15,
+    "theta_low": 0.325,
+    "theta_high": 0.475,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8649,
+    "val_mean_latency": 1.469,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.2,
+    "theta_low": 0.3,
+    "theta_high": 0.5,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8716,
+    "val_mean_latency": 1.39,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.2,
+    "theta_low": 0.3,
+    "theta_high": 0.5,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8716,
+    "val_mean_latency": 1.39,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.21,
+    "theta_low": 0.295,
+    "theta_high": 0.505,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8716,
+    "val_mean_latency": 1.39,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.22,
+    "theta_low": 0.29,
+    "theta_high": 0.51,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8716,
+    "val_mean_latency": 1.39,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.23,
+    "theta_low": 0.285,
+    "theta_high": 0.515,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8784,
+    "val_mean_latency": 1.351,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.24,
+    "theta_low": 0.28,
+    "theta_high": 0.52,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.8851,
+    "val_mean_latency": 1.342,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.25,
+    "theta_low": 0.275,
+    "theta_high": 0.525,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.9054,
+    "val_mean_latency": 1.265,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.25,
+    "theta_low": 0.275,
+    "theta_high": 0.525,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.9054,
+    "val_mean_latency": 1.265,
+    "val_incorrect_downgrade_rate": 0.0222
+  },
+  {
+    "band_width": 0.26,
+    "theta_low": 0.27,
+    "theta_high": 0.53,
+    "val_accuracy": 0.8784,
+    "val_fraction_routed_large": 0.9122,
+    "val_mean_latency": 1.253,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.27,
+    "theta_low": 0.265,
+    "theta_high": 0.535,
+    "val_accuracy": 0.8784,
+    "val_fraction_routed_large": 0.9257,
+    "val_mean_latency": 1.201,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.28,
+    "theta_low": 0.26,
+    "theta_high": 0.54,
+    "val_accuracy": 0.8784,
+    "val_fraction_routed_large": 0.9595,
+    "val_mean_latency": 1.125,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.29,
+    "theta_low": 0.255,
+    "theta_high": 0.545,
+    "val_accuracy": 0.8716,
+    "val_fraction_routed_large": 0.9662,
+    "val_mean_latency": 1.107,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.3,
+    "theta_low": 0.25,
+    "theta_high": 0.55,
+    "val_accuracy": 0.8649,
+    "val_fraction_routed_large": 0.9932,
+    "val_mean_latency": 1.027,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.35,
+    "theta_low": 0.225,
+    "theta_high": 0.575,
+    "val_accuracy": 0.8649,
+    "val_fraction_routed_large": 1.0,
+    "val_mean_latency": 1.03,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.4,
+    "theta_low": 0.2,
+    "theta_high": 0.6,
+    "val_accuracy": 0.8649,
+    "val_fraction_routed_large": 1.0,
+    "val_mean_latency": 1.03,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.45,
+    "theta_low": 0.175,
+    "theta_high": 0.625,
+    "val_accuracy": 0.8649,
+    "val_fraction_routed_large": 1.0,
+    "val_mean_latency": 1.03,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.5,
+    "theta_low": 0.15,
+    "theta_high": 0.65,
+    "val_accuracy": 0.8649,
+    "val_fraction_routed_large": 1.0,
+    "val_mean_latency": 1.03,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.55,
+    "theta_low": 0.125,
+    "theta_high": 0.675,
+    "val_accuracy": 0.8649,
+    "val_fraction_routed_large": 1.0,
+    "val_mean_latency": 1.03,
+    "val_incorrect_downgrade_rate": 0.0
+  },
+  {
+    "band_width": 0.6,
+    "theta_low": 0.1,
+    "theta_high": 0.7,
+    "val_accuracy": 0.8649,
+    "val_fraction_routed_large": 1.0,
+    "val_mean_latency": 1.03,
+    "val_incorrect_downgrade_rate": 0.0
+  }
+]

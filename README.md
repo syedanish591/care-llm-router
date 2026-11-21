@@ -1,0 +1,56 @@
+# CARE: Calibrated, risk-controlled LLM routing
+
+CARE answers each question with a small local model (Phi-3-mini via Ollama) and escalates to a large model
+(gpt-oss-120b on Groq) only when the local answer is too risky. The keep/escalate threshold carries a
+statistical guarantee: with 90% confidence, the error rate of answers kept local stays at or below the target
+you choose (10%, 15% or 20%), separately for multiple-choice and other questions.
+
+## Quick start (macOS)
+1. Start Ollama with `phi3:mini` pulled.
+2. Double-click **`Start CARE.command`**. Paste a Groq key when asked (typed hidden, never saved), or press Enter
+   to run local-only. The chat page opens at http://127.0.0.1:8000.
+
+First time on a new machine, or after upgrading scikit-learn: double-click **`scripts/Retrain and test.command`**.
+
+## Folder map
+| Path | What it is |
+|---|---|
+| `Start CARE.command` | Starts the service and opens the chat page. |
+| `care_router/` | Router library: features, risk models, Learn-then-Test thresholds, routing rules, training (`train.py`), drift monitoring. |
+| `care_service/` | FastAPI service and chat UI: `/` chat, `/chat`, `/ask` (API), `/health`, `/metrics`, `/monitor`, `/targets`. |
+| `care_collect/` | Model calls, answer parsers and signal collectors shared by data collection and serving. |
+| `artifacts/` | Trained model and certified thresholds (`care_model.joblib`, `care_thresholds.json`, `train_report.json`). |
+| `data/` | All datasets; see `data/README.md`. |
+| `tests/` | 48 unit tests (no Ollama or Groq needed). |
+| `scripts/` | Retrain-and-test, Groq connection check, live check, latency benchmark. |
+| `logs/` | Request log (`care_requests.jsonl`, query text hashed) and optional audit log. |
+| `docs/` | Router guide, project brief, literature analysis, early reports. |
+| `research/` | Experiments behind the paper, by stage; see `research/README.md`. |
+| `archive/` | Superseded material kept instead of deleted; see `archive/README.md`. |
+
+## Commands (run from this folder)
+    python3 -m care_router.train                     # retrain: data/ -> artifacts/
+    python3 -m unittest tests.test_router tests.test_service tests.test_monitor tests.test_collect_common
+    python3 -m uvicorn care_service.app:app --host 127.0.0.1 --port 8000 --workers 1
+    python3 -m scripts.live_check [--large]          # live smoke test (Ollama; Groq with --large)
+    python3 -m scripts.latency_bench                 # latency benchmark
+
+## Configuration (environment variables)
+| Variable | Default | Meaning |
+|---|---|---|
+| `GROQ_API_KEY` | unset | Large-model key; without it escalations fall back to the local answer, flagged uncertain. |
+| `CARE_TARGET` | 0.15 | Default error target (0.10, 0.15 or 0.20). |
+| `CARE_API_KEY` | unset | If set, clients must send header `X-API-Key`. |
+| `CARE_GROQ_DAILY_BUDGET` | 180000 | Tokens per day before CARE stops escalating (Groq free tier is 200K). |
+| `CARE_MAX_CONCURRENT` | 2 | Simultaneous routings (Ollama is the bottleneck on 8 GB). |
+| `CARE_AUDIT_RATE` | 0 | Share of kept answers re-checked by the large model for drift monitoring. |
+| `CARE_LOG_QUERY_TEXT` | 0 | 1 = store query text in the log (default: hash and length only). |
+| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. |
+
+## Operating notes
+- The guarantee holds while traffic resembles the calibration data. Watch `/monitor`; on an alert, label 100-300
+  recent queries and retrain.
+- Artifacts are tied to the scikit-learn version that trained them; the router refuses mismatched files.
+- Secrets: never commit `project-admin_accessKeys.csv` (listed in `.gitignore`); move it out of this folder and
+  rotate any keys it contains. Rotate the Groq key used during development.
+- Decisions use the raw risk score; `risk_calibrated` in each answer is a display-only probability.

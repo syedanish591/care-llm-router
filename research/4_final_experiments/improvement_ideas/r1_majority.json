@@ -1,0 +1,22 @@
+{
+ "mc": {
+  "rows": 999,
+  "acc_original": 0.6036,
+  "majority_differs": 165,
+  "differs_and_original_wrong": 138,
+  "differs_and_original_right": 27,
+  "ties": 318,
+  "best_case_acc": 0.7147,
+  "worst_case_acc": 0.5766
+ },
+ "nonmc": {
+  "rows": 1682,
+  "acc_original": 0.7818,
+  "majority_differs": 303,
+  "differs_and_original_wrong": 204,
+  "differs_and_original_right": 99,
+  "ties": 52,
+  "best_case_acc": 0.8442,
+  "worst_case_acc": 0.7229
+ }
+}

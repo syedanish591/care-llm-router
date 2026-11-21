@@ -1,0 +1,118 @@
+{
+ "Arithmetic n=30": {
+  "n_test": 616,
+  "AUC_RT": 0.0221,
+  "AUC_CARE": 0.0151,
+  "AUC_CARE_fast": 0.0268,
+  "dAUC_CARE_%": -31.6,
+  "p_CARE": 9.8e-17,
+  "CARE_wins": 97,
+  "dAUC_fast_%": 21.13,
+  "p_fast": 4.3e-18,
+  "fast_wins": 1,
+  "ECE_RT": 25.95,
+  "ECE_RT_noTF": 33.22,
+  "ECE_CARE": 18.66,
+  "ECE_CARE_fast": 25.89
+ },
+ "Arithmetic n=300": {
+  "n_test": 346,
+  "AUC_RT": 0.0268,
+  "AUC_CARE": 0.0159,
+  "AUC_CARE_fast": 0.0311,
+  "dAUC_CARE_%": -40.69,
+  "p_CARE": 3.9e-18,
+  "CARE_wins": 100,
+  "dAUC_fast_%": 16.06,
+  "p_fast": 1.5e-16,
+  "fast_wins": 7,
+  "ECE_RT": 4.68,
+  "ECE_RT_noTF": 6.8,
+  "ECE_CARE": 3.89,
+  "ECE_CARE_fast": 6.38
+ },
+ "GSM8K n=30": {
+  "n_test": 957,
+  "AUC_RT": 0.1415,
+  "AUC_CARE": 0.0996,
+  "AUC_CARE_fast": 0.1192,
+  "dAUC_CARE_%": -29.64,
+  "p_CARE": 4.4e-18,
+  "CARE_wins": 98,
+  "dAUC_fast_%": -15.73,
+  "p_fast": 2e-15,
+  "fast_wins": 94,
+  "ECE_RT": 21.39,
+  "ECE_RT_noTF": 22.36,
+  "ECE_CARE": 26.24,
+  "ECE_CARE_fast": 29.44
+ },
+ "GSM8K n=300": {
+  "n_test": 687,
+  "AUC_RT": 0.1382,
+  "AUC_CARE": 0.0927,
+  "AUC_CARE_fast": 0.1154,
+  "dAUC_CARE_%": -32.96,
+  "p_CARE": 3.9e-18,
+  "CARE_wins": 100,
+  "dAUC_fast_%": -16.5,
+  "p_fast": 3.9e-18,
+  "fast_wins": 100,
+  "ECE_RT": 4.55,
+  "ECE_RT_noTF": 6.39,
+  "ECE_CARE": 5.91,
+  "ECE_CARE_fast": 8.03
+ },
+ "MMLU n=30": {
+  "n_test": 969,
+  "AUC_RT": 0.2201,
+  "AUC_CARE": 0.214,
+  "AUC_CARE_fast": 0.2221,
+  "dAUC_CARE_%": -2.76,
+  "p_CARE": 1.1e-07,
+  "CARE_wins": 76,
+  "dAUC_fast_%": 0.88,
+  "p_fast": 0.75,
+  "fast_wins": 55,
+  "ECE_RT": 10.98,
+  "ECE_RT_noTF": 15.51,
+  "ECE_CARE": 22.11,
+  "ECE_CARE_fast": 23.89
+ },
+ "MMLU n=300": {
+  "n_test": 699,
+  "AUC_RT": 0.221,
+  "AUC_CARE": 0.2057,
+  "AUC_CARE_fast": 0.2129,
+  "dAUC_CARE_%": -6.94,
+  "p_CARE": 3.9e-18,
+  "CARE_wins": 100,
+  "dAUC_fast_%": -3.65,
+  "p_fast": 8e-18,
+  "fast_wins": 96,
+  "ECE_RT": 5.89,
+  "ECE_RT_noTF": 9.44,
+  "ECE_CARE": 7.92,
+  "ECE_CARE_fast": 9.29
+ },
+ "table1": {
+  "MMLU": {
+   "Phi-3-mini %Corr": 60.4,
+   "gpt-oss-120b %Corr": 87.2,
+   "Phi-3-mini %Cert (raw conf >= 0.999)": 0.0,
+   "n": 999
+  },
+  "GSM8K": {
+   "Phi-3-mini %Corr": 71.6,
+   "gpt-oss-120b %Corr": 95.3,
+   "Phi-3-mini %Cert (raw conf >= 0.999)": 0.0,
+   "n": 987
+  },
+  "Arithmetic": {
+   "Phi-3-mini %Corr": 86.7,
+   "gpt-oss-120b %Corr": 100.0,
+   "Phi-3-mini %Cert (raw conf >= 0.999)": 0.0,
+   "n": 646
+  }
+ }
+}

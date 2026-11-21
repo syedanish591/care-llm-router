@@ -1,0 +1,97 @@
+{
+ "held-out in-distribution (MC)": {
+  "window": 206,
+  "formats": {
+   "mc": {
+    "requests": 206,
+    "psi_risk": 0.039,
+    "psi_similarity": 0.211,
+    "novel_rate": 0.0,
+    "escalation_rate": 0.0,
+    "status": "ok"
+   },
+   "nonmc": {
+    "requests": 0,
+    "status": "insufficient data"
+   }
+  },
+  "status": "ok",
+  "advice": "Traffic matches the calibration data."
+ },
+ "held-out in-distribution (non-MC)": {
+  "window": 331,
+  "formats": {
+   "mc": {
+    "requests": 0,
+    "status": "insufficient data"
+   },
+   "nonmc": {
+    "requests": 331,
+    "psi_risk": 0.012,
+    "psi_similarity": 0.186,
+    "novel_rate": 0.0,
+    "escalation_rate": 0.0,
+    "status": "ok"
+   }
+  },
+  "status": "ok",
+  "advice": "Traffic matches the calibration data."
+ },
+ "ARC (new dataset)": {
+  "window": 298,
+  "formats": {
+   "mc": {
+    "requests": 298,
+    "psi_risk": 0.849,
+    "psi_similarity": 0.331,
+    "novel_rate": 0.0,
+    "escalation_rate": 0.0,
+    "status": "alert"
+   },
+   "nonmc": {
+    "requests": 0,
+    "status": "insufficient data"
+   }
+  },
+  "status": "alert",
+  "advice": "Traffic differs strongly from the calibration data: the error guarantee may not hold. Audit, then recalibrate with labelled queries from the new traffic (100-300 per format restored it in our tests)."
+ },
+ "GSM8K-only traffic (held-out)": {
+  "window": 198,
+  "formats": {
+   "mc": {
+    "requests": 0,
+    "status": "insufficient data"
+   },
+   "nonmc": {
+    "requests": 198,
+    "psi_risk": 0.296,
+    "psi_similarity": 2.54,
+    "novel_rate": 0.0,
+    "escalation_rate": 0.0,
+    "status": "alert"
+   }
+  },
+  "status": "alert",
+  "advice": "Traffic differs strongly from the calibration data: the error guarantee may not hold. Audit, then recalibrate with labelled queries from the new traffic (100-300 per format restored it in our tests)."
+ },
+ "Arithmetic-only traffic (held-out)": {
+  "window": 125,
+  "formats": {
+   "mc": {
+    "requests": 0,
+    "status": "insufficient data"
+   },
+   "nonmc": {
+    "requests": 125,
+    "psi_risk": 0.438,
+    "psi_similarity": 4.214,
+    "novel_rate": 0.0,
+    "escalation_rate": 0.0,
+    "status": "alert"
+   }
+  },
+  "status": "alert",
+  "advice": "Traffic differs strongly from the calibration data: the error guarantee may not hold. Audit, then recalibrate with labelled queries from the new traffic (100-300 per format restored it in our tests)."
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "0.1": {
+  "fast(1 pass)": {
+   "kept": 0.3048,
+   "kept_err": 0.0492,
+   "sys_acc": 0.9555,
+   "viol": 0.1
+  },
+  "full(4 passes)": {
+   "kept": 0.686,
+   "kept_err": 0.0609,
+   "sys_acc": 0.9396,
+   "viol": 0.03
+  }
+ },
+ "0.15": {
+  "fast(1 pass)": {
+   "kept": 0.6694,
+   "kept_err": 0.1132,
+   "sys_acc": 0.9055,
+   "viol": 0.1
+  },
+  "full(4 passes)": {
+   "kept": 0.8221,
+   "kept_err": 0.1064,
+   "sys_acc": 0.9014,
+   "viol": 0.03
+  }
+ },
+ "0.2": {
+  "fast(1 pass)": {
+   "kept": 0.8994,
+   "kept_err": 0.1603,
+   "sys_acc": 0.8501,
+   "viol": 0.06
+  },
+  "full(4 passes)": {
+   "kept": 0.9103,
+   "kept_err": 0.1545,
+   "sys_acc": 0.8546,
+   "viol": 0.05
+  }
+ }
+}

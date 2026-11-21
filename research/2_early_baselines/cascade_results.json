@@ -1,0 +1,10 @@
+{
+  "verifier_val_auc": 0.658,
+  "selected_threshold": 0.2,
+  "test_accuracy": 0.8054,
+  "test_fraction_escalated": 0.9463,
+  "test_cost_reduction": 0.0537,
+  "test_mean_latency": 7.603,
+  "test_incorrect_downgrades": 0.0222,
+  "test_unnecessary_escalations": 0.9327
+}

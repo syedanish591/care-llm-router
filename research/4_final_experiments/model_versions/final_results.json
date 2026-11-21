@@ -1,0 +1,77 @@
+{
+ "n_in": 2681,
+ "n_ood": 298,
+ "split_alpha_0.1": {
+  "cov": 0.4284,
+  "risk": 0.0599,
+  "sys_acc": 0.9133,
+  "viol_overall": 0.05,
+  "viol_mc": 0.03,
+  "viol_nonmc": 0.06,
+  "cov_mc": 0.0259,
+  "cov_nonmc": 0.6701,
+  "ood_cov": 0.0507,
+  "ood_risk": 0.0051,
+  "ood_sys": 0.9789
+ },
+ "split_alpha_0.15": {
+  "cov": 0.5612,
+  "risk": 0.1077,
+  "sys_acc": 0.886,
+  "viol_overall": 0.05,
+  "viol_mc": 0.08,
+  "viol_nonmc": 0.05,
+  "cov_mc": 0.1156,
+  "cov_nonmc": 0.8295,
+  "ood_cov": 0.193,
+  "ood_risk": 0.0176,
+  "ood_sys": 0.973
+ },
+ "split_alpha_0.2": {
+  "cov": 0.7005,
+  "risk": 0.153,
+  "sys_acc": 0.8488,
+  "viol_overall": 0.05,
+  "viol_mc": 0.06,
+  "viol_nonmc": 0.06,
+  "cov_mc": 0.3486,
+  "cov_nonmc": 0.912,
+  "ood_cov": 0.5517,
+  "ood_risk": 0.0493,
+  "ood_sys": 0.9538
+ },
+ "oof_auc_by_format": {
+  "mc": 0.8439,
+  "nonmc": 0.9079
+ },
+ "oof_auc_overall_pooled": 0.892,
+ "artifact_thresholds_oof": {
+  "0.1": {
+   "share_escalated": 0.4983,
+   "kept_error": 0.0832,
+   "system_acc": 0.9038,
+   "random_router_acc_same_escalation": 0.8247,
+   "kept_error_mc": NaN,
+   "kept_error_nonmc": 0.0832
+  },
+  "0.15": {
+   "share_escalated": 0.2993,
+   "kept_error": 0.116,
+   "system_acc": 0.8748,
+   "random_router_acc_same_escalation": 0.781,
+   "kept_error_mc": 0.1156,
+   "kept_error_nonmc": 0.1161
+  },
+  "0.2": {
+   "share_escalated": 0.1998,
+   "kept_error": 0.1742,
+   "system_acc": 0.8233,
+   "random_router_acc_same_escalation": 0.7592,
+   "kept_error_mc": 0.1621,
+   "kept_error_nonmc": 0.1783
+  }
+ },
+ "always_small_acc": 0.7154,
+ "always_large_acc": 0.9347,
+ "loop_rows_forced_escalated": 2
+}

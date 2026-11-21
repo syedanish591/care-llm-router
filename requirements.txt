@@ -1,0 +1,13 @@
+# Tested on macOS (Apple M3, 8 GB), Python 3.8.2. Pin these: the trained artifacts are tied to the scikit-learn version.
+fastapi==0.124.2
+uvicorn==0.33.0
+pydantic==2.10.6
+starlette==0.44.0
+httpx==0.28.1          # FastAPI TestClient (tests)
+requests==2.32.4
+numpy==1.24.4
+pandas==2.0.3
+scipy==1.10.1
+scikit-learn==1.3.2
+joblib==1.4.2
+# External services: Ollama with phi3:mini (local small model); a Groq API key for the large model (optional).

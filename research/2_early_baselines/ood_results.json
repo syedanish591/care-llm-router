@@ -1,0 +1,6 @@
+{
+  "ood_accuracy": 0.76,
+  "ood_auc": 0.6071,
+  "ood_incorrect_downgrades": 0.25,
+  "ood_fraction_large": 0.76
+}

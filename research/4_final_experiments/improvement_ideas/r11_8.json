@@ -1,0 +1,196 @@
+{
+ "oof_auc": {
+  "query_only_tfidf_lr": 0.6596,
+  "knn_history_alone": 0.6166,
+  "pooled": {
+   "baseline": 0.8928,
+   "with_knn": 0.896
+  },
+  "mc": {
+   "baseline": 0.8367,
+   "with_knn": 0.8406,
+   "query_only": 0.5877,
+   "knn_alone": 0.5804
+  },
+  "nonmc": {
+   "baseline": 0.9134,
+   "with_knn": 0.917,
+   "query_only": 0.6292,
+   "knn_alone": 0.5768
+  }
+ },
+ "0.1": {
+  "baseline": {
+   "kept": 0.4284,
+   "kept_err": 0.0599,
+   "sys_acc": 0.9133,
+   "viol": 0.05,
+   "kept_mc": 0.0259,
+   "viol_mc": 0.03,
+   "kept_nonmc": 0.6701,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.5379,
+   "false_esc_of_all": 0.3157,
+   "gated_share": 0.0,
+   "gated_but_small_right": 0.0
+  },
+  "idea8 +kNN history": {
+   "kept": 0.4421,
+   "kept_err": 0.0614,
+   "sys_acc": 0.9123,
+   "viol": 0.03,
+   "kept_mc": 0.0371,
+   "viol_mc": 0.04,
+   "kept_nonmc": 0.686,
+   "viol_nonmc": 0.03,
+   "false_esc_share": 0.5301,
+   "false_esc_of_all": 0.3028,
+   "gated_share": 0.0,
+   "gated_but_small_right": 0.0
+  },
+  "idea11 gate >=85% wrong": {
+   "kept": 0.4283,
+   "kept_err": 0.0598,
+   "sys_acc": 0.9133,
+   "viol": 0.05,
+   "kept_mc": 0.0257,
+   "viol_mc": 0.02,
+   "kept_nonmc": 0.6701,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.5379,
+   "false_esc_of_all": 0.3158,
+   "gated_share": 0.0002,
+   "gated_but_small_right": 0.0001
+  },
+  "idea11 gate >=75% wrong": {
+   "kept": 0.4289,
+   "kept_err": 0.0597,
+   "sys_acc": 0.9133,
+   "viol": 0.05,
+   "kept_mc": 0.0273,
+   "viol_mc": 0.02,
+   "kept_nonmc": 0.67,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.5373,
+   "false_esc_of_all": 0.3152,
+   "gated_share": 0.0026,
+   "gated_but_small_right": 0.0012
+  }
+ },
+ "0.15": {
+  "baseline": {
+   "kept": 0.5612,
+   "kept_err": 0.1077,
+   "sys_acc": 0.886,
+   "viol": 0.05,
+   "kept_mc": 0.1156,
+   "viol_mc": 0.08,
+   "kept_nonmc": 0.8295,
+   "viol_nonmc": 0.05,
+   "false_esc_share": 0.4796,
+   "false_esc_of_all": 0.2157,
+   "gated_share": 0.0,
+   "gated_but_small_right": 0.0
+  },
+  "idea8 +kNN history": {
+   "kept": 0.5776,
+   "kept_err": 0.107,
+   "sys_acc": 0.8854,
+   "viol": 0.04,
+   "kept_mc": 0.1718,
+   "viol_mc": 0.06,
+   "kept_nonmc": 0.8221,
+   "viol_nonmc": 0.03,
+   "false_esc_share": 0.459,
+   "false_esc_of_all": 0.2,
+   "gated_share": 0.0,
+   "gated_but_small_right": 0.0
+  },
+  "idea11 gate >=85% wrong": {
+   "kept": 0.561,
+   "kept_err": 0.1076,
+   "sys_acc": 0.8861,
+   "viol": 0.05,
+   "kept_mc": 0.115,
+   "viol_mc": 0.08,
+   "kept_nonmc": 0.8295,
+   "viol_nonmc": 0.05,
+   "false_esc_share": 0.4798,
+   "false_esc_of_all": 0.2158,
+   "gated_share": 0.0002,
+   "gated_but_small_right": 0.0001
+  },
+  "idea11 gate >=75% wrong": {
+   "kept": 0.5629,
+   "kept_err": 0.1072,
+   "sys_acc": 0.8861,
+   "viol": 0.05,
+   "kept_mc": 0.121,
+   "viol_mc": 0.08,
+   "kept_nonmc": 0.8289,
+   "viol_nonmc": 0.05,
+   "false_esc_share": 0.4773,
+   "false_esc_of_all": 0.214,
+   "gated_share": 0.0026,
+   "gated_but_small_right": 0.0012
+  }
+ },
+ "0.2": {
+  "baseline": {
+   "kept": 0.7005,
+   "kept_err": 0.153,
+   "sys_acc": 0.8488,
+   "viol": 0.05,
+   "kept_mc": 0.3486,
+   "viol_mc": 0.06,
+   "kept_nonmc": 0.912,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.3804,
+   "false_esc_of_all": 0.1226,
+   "gated_share": 0.0,
+   "gated_but_small_right": 0.0
+  },
+  "idea8 +kNN history": {
+   "kept": 0.7073,
+   "kept_err": 0.1515,
+   "sys_acc": 0.8484,
+   "viol": 0.03,
+   "kept_mc": 0.3703,
+   "viol_mc": 0.05,
+   "kept_nonmc": 0.9103,
+   "viol_nonmc": 0.05,
+   "false_esc_share": 0.3707,
+   "false_esc_of_all": 0.1159,
+   "gated_share": 0.0,
+   "gated_but_small_right": 0.0
+  },
+  "idea11 gate >=85% wrong": {
+   "kept": 0.7004,
+   "kept_err": 0.153,
+   "sys_acc": 0.8489,
+   "viol": 0.05,
+   "kept_mc": 0.3483,
+   "viol_mc": 0.06,
+   "kept_nonmc": 0.912,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.3805,
+   "false_esc_of_all": 0.1227,
+   "gated_share": 0.0002,
+   "gated_but_small_right": 0.0001
+  },
+  "idea11 gate >=75% wrong": {
+   "kept": 0.6999,
+   "kept_err": 0.1527,
+   "sys_acc": 0.849,
+   "viol": 0.04,
+   "kept_mc": 0.3472,
+   "viol_mc": 0.04,
+   "kept_nonmc": 0.9119,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.3808,
+   "false_esc_of_all": 0.1229,
+   "gated_share": 0.0026,
+   "gated_but_small_right": 0.0012
+  }
+ }
+}

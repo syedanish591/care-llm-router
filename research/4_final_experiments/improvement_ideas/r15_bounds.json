@@ -1,0 +1,254 @@
+{
+ "bound_table_n_k_CP_HB_Hoeffding_delta0.05": [
+  [
+   100,
+   6,
+   0.115,
+   0.1307,
+   0.1824
+  ],
+  [
+   200,
+   12,
+   0.0954,
+   0.1054,
+   0.1465
+  ],
+  [
+   400,
+   24,
+   0.0833,
+   0.0899,
+   0.1212
+  ],
+  [
+   800,
+   48,
+   0.0757,
+   0.08,
+   0.1033
+  ]
+ ],
+ "0.1": {
+  "baseline (CP, delta/2 per format, 20-step grid)": {
+   "kept": 0.4284,
+   "kept_err": 0.0599,
+   "sys_acc": 0.9133,
+   "viol": 0.05,
+   "kept_mc": 0.0259,
+   "viol_mc": 0.03,
+   "kept_nonmc": 0.6701,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.5379,
+   "false_esc_of_all": 0.3157
+  },
+  "Hoeffding-Bentkus bound (LTT default)": {
+   "kept": 0.4161,
+   "kept_err": 0.0556,
+   "sys_acc": 0.9153,
+   "viol": 0.03,
+   "kept_mc": 0.0155,
+   "viol_mc": 0.02,
+   "kept_nonmc": 0.6565,
+   "viol_nonmc": 0.04,
+   "false_esc_share": 0.544,
+   "false_esc_of_all": 0.3253
+  },
+  "finer grid (100 steps)": {
+   "kept": 0.4157,
+   "kept_err": 0.0653,
+   "sys_acc": 0.9106,
+   "viol": 0.13,
+   "kept_mc": 0.0261,
+   "viol_mc": 0.05,
+   "kept_nonmc": 0.6496,
+   "viol_nonmc": 0.12,
+   "false_esc_share": 0.546,
+   "false_esc_of_all": 0.331
+  },
+  "per-format delta 0.10 (weaker claim: each format separately)": {
+   "kept": 0.4596,
+   "kept_err": 0.0681,
+   "sys_acc": 0.9095,
+   "viol": 0.06,
+   "kept_mc": 0.0408,
+   "viol_mc": 0.06,
+   "kept_nonmc": 0.7114,
+   "viol_nonmc": 0.07,
+   "false_esc_share": 0.524,
+   "false_esc_of_all": 0.289
+  },
+  "finer grid + per-format delta": {
+   "kept": 0.452,
+   "kept_err": 0.0725,
+   "sys_acc": 0.9068,
+   "viol": 0.14,
+   "kept_mc": 0.0403,
+   "viol_mc": 0.05,
+   "kept_nonmc": 0.6997,
+   "viol_nonmc": 0.16,
+   "false_esc_share": 0.5287,
+   "false_esc_of_all": 0.2996
+  },
+  "CRC plug-in (expected-risk claim only)": {
+   "kept": 0.629,
+   "kept_err": 0.0991,
+   "sys_acc": 0.8869,
+   "viol": 0.49,
+   "kept_mc": 0.3253,
+   "viol_mc": 0.45,
+   "kept_nonmc": 0.8111,
+   "viol_nonmc": 0.49,
+   "false_esc_share": 0.3949,
+   "false_esc_of_all": 0.1495
+  }
+ },
+ "0.15": {
+  "baseline (CP, delta/2 per format, 20-step grid)": {
+   "kept": 0.5612,
+   "kept_err": 0.1077,
+   "sys_acc": 0.886,
+   "viol": 0.05,
+   "kept_mc": 0.1156,
+   "viol_mc": 0.08,
+   "kept_nonmc": 0.8295,
+   "viol_nonmc": 0.05,
+   "false_esc_share": 0.4796,
+   "false_esc_of_all": 0.2157
+  },
+  "Hoeffding-Bentkus bound (LTT default)": {
+   "kept": 0.509,
+   "kept_err": 0.0985,
+   "sys_acc": 0.8923,
+   "viol": 0.04,
+   "kept_mc": 0.0608,
+   "viol_mc": 0.03,
+   "kept_nonmc": 0.7786,
+   "viol_nonmc": 0.04,
+   "false_esc_share": 0.5125,
+   "false_esc_of_all": 0.2595
+  },
+  "finer grid (100 steps)": {
+   "kept": 0.5679,
+   "kept_err": 0.1191,
+   "sys_acc": 0.8794,
+   "viol": 0.1,
+   "kept_mc": 0.0966,
+   "viol_mc": 0.08,
+   "kept_nonmc": 0.8514,
+   "viol_nonmc": 0.12,
+   "false_esc_share": 0.4897,
+   "false_esc_of_all": 0.2157
+  },
+  "per-format delta 0.10 (weaker claim: each format separately)": {
+   "kept": 0.6099,
+   "kept_err": 0.1141,
+   "sys_acc": 0.8792,
+   "viol": 0.09,
+   "kept_mc": 0.2242,
+   "viol_mc": 0.13,
+   "kept_nonmc": 0.842,
+   "viol_nonmc": 0.08,
+   "false_esc_share": 0.4347,
+   "false_esc_of_all": 0.1761
+  },
+  "finer grid + per-format delta": {
+   "kept": 0.5897,
+   "kept_err": 0.1234,
+   "sys_acc": 0.8756,
+   "viol": 0.16,
+   "kept_mc": 0.1409,
+   "viol_mc": 0.11,
+   "kept_nonmc": 0.8597,
+   "viol_nonmc": 0.17,
+   "false_esc_share": 0.4715,
+   "false_esc_of_all": 0.199
+  },
+  "CRC plug-in (expected-risk claim only)": {
+   "kept": 0.7491,
+   "kept_err": 0.1463,
+   "sys_acc": 0.8495,
+   "viol": 0.48,
+   "kept_mc": 0.5012,
+   "viol_mc": 0.41,
+   "kept_nonmc": 0.8981,
+   "viol_nonmc": 0.43,
+   "false_esc_share": 0.3031,
+   "false_esc_of_all": 0.0765
+  }
+ },
+ "0.2": {
+  "baseline (CP, delta/2 per format, 20-step grid)": {
+   "kept": 0.7005,
+   "kept_err": 0.153,
+   "sys_acc": 0.8488,
+   "viol": 0.05,
+   "kept_mc": 0.3486,
+   "viol_mc": 0.06,
+   "kept_nonmc": 0.912,
+   "viol_nonmc": 0.06,
+   "false_esc_share": 0.3804,
+   "false_esc_of_all": 0.1226
+  },
+  "Hoeffding-Bentkus bound (LTT default)": {
+   "kept": 0.6491,
+   "kept_err": 0.1448,
+   "sys_acc": 0.8583,
+   "viol": 0.01,
+   "kept_mc": 0.2375,
+   "viol_mc": 0.02,
+   "kept_nonmc": 0.8975,
+   "viol_nonmc": 0.02,
+   "false_esc_share": 0.4319,
+   "false_esc_of_all": 0.161
+  },
+  "finer grid (100 steps)": {
+   "kept": 0.7044,
+   "kept_err": 0.1658,
+   "sys_acc": 0.8394,
+   "viol": 0.08,
+   "kept_mc": 0.3246,
+   "viol_mc": 0.09,
+   "kept_nonmc": 0.9328,
+   "viol_nonmc": 0.12,
+   "false_esc_share": 0.397,
+   "false_esc_of_all": 0.1282
+  },
+  "per-format delta 0.10 (weaker claim: each format separately)": {
+   "kept": 0.7399,
+   "kept_err": 0.1572,
+   "sys_acc": 0.8419,
+   "viol": 0.05,
+   "kept_mc": 0.4384,
+   "viol_mc": 0.08,
+   "kept_nonmc": 0.9206,
+   "viol_nonmc": 0.07,
+   "false_esc_share": 0.3346,
+   "false_esc_of_all": 0.0926
+  },
+  "finer grid + per-format delta": {
+   "kept": 0.748,
+   "kept_err": 0.1698,
+   "sys_acc": 0.8322,
+   "viol": 0.13,
+   "kept_mc": 0.4261,
+   "viol_mc": 0.13,
+   "kept_nonmc": 0.9411,
+   "viol_nonmc": 0.18,
+   "false_esc_share": 0.3462,
+   "false_esc_of_all": 0.0951
+  },
+  "CRC plug-in (expected-risk claim only)": {
+   "kept": 0.8299,
+   "kept_err": 0.1953,
+   "sys_acc": 0.8051,
+   "viol": 0.44,
+   "kept_mc": 0.5935,
+   "viol_mc": 0.43,
+   "kept_nonmc": 0.9719,
+   "viol_nonmc": 0.46,
+   "false_esc_share": 0.2804,
+   "false_esc_of_all": 0.048
+  }
+ }
+}
