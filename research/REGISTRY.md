@@ -166,3 +166,24 @@ Every frozen-protocol run appends an entry (Protocol revision 2, section 10).
 - output: `research/9_text/pool/pool_summary.json` sha256 `155307bc7c971c067a1694985b668fd462b46dd2c50151bf01a5bd3d454b74f3`
 - output: `research/9_text/dev/dev_questions.csv` sha256 `0f2c49a426428cca12a31ff1428d9ebca07532d67c30d1f81704bea5b7cd8c20`
 - note: {"train": {"questions": 76523, "text_share": 0.6925}, "validation": {"questions": 9961, "text_share": 0.6965}, "dedup": {"pool": 6938, "removed_dev_overlap": 7, "removed_within": 9, "kept": 6922}, "drawn": {"reserved": 30, "calibration": 1000, "test": 1000, "dev": 1200}}
+
+### A7 collect_text --set dev (session)  (2026-11-24 20:42:09)
+- commit: `42a06a61901c611d310caeaa66c793bd701674a5`
+- command: `python3 research/9_text/collect_text.py --set dev`
+- output: `research/9_text/dev/dev_rows.jsonl` sha256 `183fb7cc424ffe9f4196d70869f8aa3ac7a78fd94927604dfdd618240b5c427b`
+- output: `research/9_text/dev/collect_log.jsonl` sha256 `e60232673b2a9b94ed25e54416992b79b75d7287ee1498c084f7653a2fc80658`
+- note: 1200 questions this session
+
+### A7 dev_text_study  (2026-11-24 21:47:54)
+- commit: `42a06a61901c611d310caeaa66c793bd701674a5` (working tree modified)
+- command: `python3 research/9_text/dev_text_study.py --splits 100`
+- output: `research/9_text/results/dev_text_study.csv` sha256 `f7cd3785de18561feaa4f3f968b48256e90457905c9239f3581d04ac87c8b77a`
+- output: `research/9_text/results/dev_text_study.json` sha256 `235ae7ad9dfdd8faf75f765da7bdd301459bbdd0e3bf8d089315796b7069dd0b`
+- note: final variant: base
+
+### A7 dev_text_study  (2026-11-24 22:26:49)
+- commit: `0fa092f5d8002587095bf3973e962d35835e08cd` (working tree modified)
+- command: `python3 research/9_text/dev_text_study.py --splits 100`
+- output: `research/9_text/results/dev_text_study.csv` sha256 `596d1245acfbfe6d66bc35030bd443dbb5d1e35fb976c3dbc50a9b2167e327e9`
+- output: `research/9_text/results/dev_text_study.json` sha256 `43d4846c60c7ebcc7c2fab4b58f0be47d127101bf4b24717b9e71424f3a62502`
+- note: final variant: base
