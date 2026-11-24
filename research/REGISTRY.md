@@ -73,3 +73,63 @@ Every frozen-protocol run appends an entry (Protocol revision 2, section 10).
 - command: `python3 research/6_frozen/freeze_check.py`
 - output: `research/6_frozen/logs/freeze_check_20261121_211910.json` sha256 `11e2fd07324e11a4d3b1431b5e63180407e6873bf606371d679d8424750fe557`
 - note: ok=True
+
+### FREEZE: tag v5-frozen  (2026-11-21 21:19:32)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f`
+- command: `git tag v5-frozen`
+- input: `artifacts_v5f/pipeline_bundle.joblib` sha256 `6a153a4fbddba1412f6d4a98f6b60bb2b15624c4de5918c8f76b72bf89c6c36e`
+- input: `artifacts_v5f/care_model_pre.joblib` sha256 `f9850b41cacefe5d33812713312b084d637c97875507872f1a0fb84f783c7648`
+- input: `artifacts_v5f/care_thresholds_pre.json` sha256 `8286d3dbcafd1c53fc4eee3db8a41fc55dec9d90615c04170e3c97eef2c5172c`
+- input: `research/6_frozen/frozen_config.json` sha256 `6ea1e816be0332e7ceafddf8aa25dad2d354405840d319d85b82e7553e97a5d1`
+- input: `research/6_frozen/fresh/draw_calibration.csv` sha256 `fce9d7175308b1dc8534b79eb20638089c6f780539eeb31855ef25788c2b2301`
+- input: `research/6_frozen/fresh/draw_test.csv` sha256 `c6a80e570f81ad6784c55165ce9dc0521f989c83c697e75624a1aee7c0a5ff6a`
+- input: `research/6_frozen/fresh/processing_order.csv` sha256 `b63b6c0cd01eb21c83a87629884e6d32dc9f2b9335fd6efe038c0056ff0be2c4`
+- note: no fresh labels exist at freeze time
+
+### freeze_check (probe only)  (2026-11-21 21:23:25)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f` (working tree modified)
+- command: `python3 research/6_frozen/freeze_check.py`
+- output: `research/6_frozen/logs/freeze_check_20261121_212325.json` sha256 `f88d68e34dd46eba64ac986daf03d888c18b5af0ca041ee2c798b3c5d6e75d90`
+- note: ok=True
+
+### freeze_check (probe only)  (2026-11-21 22:41:41)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f` (working tree modified)
+- command: `python3 research/6_frozen/freeze_check.py`
+- output: `research/6_frozen/logs/freeze_check_20261121_224141.json` sha256 `e10d507f4c26101d7df4a48001b3e7d55895f043659ed72927106c7a9768ebe6`
+- note: ok=True
+
+### freeze_check (probe only)  (2026-11-22 00:28:35)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f` (working tree modified)
+- command: `python3 research/6_frozen/freeze_check.py`
+- output: `research/6_frozen/logs/freeze_check_20261122_002835.json` sha256 `1a6af90fdc781a36068dbedd38da5e23fcce6f150be2f7ad10558301e44591ff`
+- note: ok=True
+
+### freeze_check (probe only)  (2026-11-23 10:04:42)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f` (working tree modified)
+- command: `python3 research/6_frozen/freeze_check.py`
+- output: `research/6_frozen/logs/freeze_check_20261123_100442.json` sha256 `2d3960e593c4346332d93e1cb8eb30cd7b998379da0117b7b69b34087aa5db4b`
+- note: ok=True
+
+### freeze_check (probe only)  (2026-11-24 09:53:02)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f` (working tree modified)
+- command: `python3 research/6_frozen/freeze_check.py`
+- output: `research/6_frozen/logs/freeze_check_20261124_095302.json` sha256 `28ce710ddd4a7f437d13f2e94b4fd9ab9b9632fca9bd7bfe31d5b04637beb757`
+- note: ok=True
+
+### collect_fresh (session)  (2026-11-24 11:56:07)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f` (working tree modified)
+- command: `python3 research/6_frozen/collect_fresh.py --set main`
+- output: `research/6_frozen/fresh/rows.jsonl` sha256 `d9499e31bf11fb3ea3b56cf265d18b130f062ccea7e2478e8120f3b071772941`
+- output: `research/6_frozen/fresh/labels_sealed.jsonl` sha256 `bd5ef36875124ebef4364495cae72dbdf320a2ca52d7412d4c65593c4cd0afe9`
+- output: `research/6_frozen/fresh/collect_log.jsonl` sha256 `a23a3ea9a19e39ab5ccb42d1178b5fcffa8bec9a259c86ce4a4f7c42cee32d08`
+- note: 582 questions this session
+
+### certify_fresh (single run)  (2026-11-24 11:56:35)
+- commit: `ddead1ba978ffed1a29ac100feb7f68a4cca0e5f` (working tree modified)
+- command: `python3 research/6_frozen/certify_fresh.py`
+- input: `artifacts_v5f/pipeline_bundle.joblib` sha256 `6a153a4fbddba1412f6d4a98f6b60bb2b15624c4de5918c8f76b72bf89c6c36e`
+- input: `research/6_frozen/fresh/rows.jsonl` sha256 `d9499e31bf11fb3ea3b56cf265d18b130f062ccea7e2478e8120f3b071772941`
+- input: `research/6_frozen/fresh/labels_sealed.jsonl` sha256 `bd5ef36875124ebef4364495cae72dbdf320a2ca52d7412d4c65593c4cd0afe9`
+- output: `artifacts_v5f/care_thresholds.json` sha256 `356eee156e1040bf22fd65c22e73929eed6e0a3b45aef8c60768d51122045a90`
+- output: `artifacts_v5f/care_model.joblib` sha256 `61a5c6a0c088fb0133450fd37dca20e0b9c878977d36c56b9c0f323788f8c29b`
+- output: `research/6_frozen/results/T1_certificates.csv` sha256 `2aac5a32ae7da1e966ce88b1fa047f227bbb19a99c135eca577e6c129affeea9`

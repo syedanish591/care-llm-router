@@ -1,0 +1,7 @@
+{
+ "n_calibration": 3000,
+ "B_rows": 14,
+ "fail_stage1": 0,
+ "fail_stage2": 0,
+ "bundle_sha256": "6a153a4fbddba1412f6d4a98f6b60bb2b15624c4de5918c8f76b72bf89c6c36e"
+}
