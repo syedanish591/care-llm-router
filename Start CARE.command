@@ -5,8 +5,8 @@ PY=/usr/local/bin/python3
 PORT="${CARE_PORT:-8000}"
 URL="http://127.0.0.1:$PORT/"
 LOG="logs/service_console.log"
-# Model files: the certified v5 router (artifacts_v5f). To run the old v4 router instead: CARE_ARTIFACTS=artifacts
-export CARE_ARTIFACTS="${CARE_ARTIFACTS:-artifacts_v5f}"
+# Model files: v4 router (artifacts/) until text answers are certified; the certified v5 router: CARE_ARTIFACTS=artifacts_v5f
+export CARE_ARTIFACTS="${CARE_ARTIFACTS:-artifacts}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 mkdir -p logs
 echo "=============================================="
