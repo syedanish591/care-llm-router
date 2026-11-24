@@ -54,7 +54,7 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 | `CARE_MAX_CONCURRENT` | 2 | Simultaneous routings (Ollama is the bottleneck on 8 GB). |
 | `CARE_AUDIT_RATE` | 0 | Share of kept answers re-checked by the large model for drift monitoring. |
 | `CARE_LOG_QUERY_TEXT` | 0 | 1 = store query text in the log (default: hash and length only). |
-| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. |
+| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. `Start CARE.command` sets `CARE_ARTIFACTS=artifacts_v5f` (the certified v5 router) unless you set it yourself; `artifacts/` holds the previous v4 router. |
 
 ## Operating notes
 - The guarantee holds while traffic resembles the calibration data. Watch `/monitor`; on an alert, label 100-300

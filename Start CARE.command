@@ -5,6 +5,9 @@ PY=/usr/local/bin/python3
 PORT="${CARE_PORT:-8000}"
 URL="http://127.0.0.1:$PORT/"
 LOG="logs/service_console.log"
+# Model files: the certified v5 router (artifacts_v5f). To run the old v4 router instead: CARE_ARTIFACTS=artifacts
+export CARE_ARTIFACTS="${CARE_ARTIFACTS:-artifacts_v5f}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 mkdir -p logs
 echo "=============================================="
 echo "  CARE  -  local-first LLM router"
@@ -30,6 +33,7 @@ if ! curl -s -m 2 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
   fi
 fi
 echo "Ollama: OK"
+echo "Router: $CARE_ARTIFACTS"
 
 # 3. Groq key (optional).
 if [ -z "$GROQ_API_KEY" ]; then
