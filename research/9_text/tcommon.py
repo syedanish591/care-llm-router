@@ -25,16 +25,8 @@ DEDUP_TAU = 0.80
 DELTA_TEXT = 1.0 / 30
 ALPHAS = (0.10, 0.15, 0.20)
 
-_ARTICLES = re.compile(r"\b(a|an|the)\b")
-_PUNCT = set(string.punctuation + "‘’´`“”–—")
-
-
-def normalize(s):
-    """TriviaQA's answer normalisation: lower case, no punctuation, no articles, single spaces."""
-    s = str(s).lower()
-    s = "".join(ch for ch in s if ch not in _PUNCT)
-    s = _ARTICLES.sub(" ", s)
-    return " ".join(s.split())
+sys.path.insert(0, ROOT)
+from care_router.features import text_normalize as normalize  # noqa: E402  (same function the router uses for B3)
 
 
 def grade(answer_text, aliases):

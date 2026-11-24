@@ -34,7 +34,7 @@ from . import config
 from .clients import LargeModelClient, LargeModelUnavailable, SmallModelClient, SmallModelError
 from .features import (CONF, KN, LET, MC_PAT, STAGE1, STAGE2, answer_type_of, build_prompt, composite, display_text,
                        embed, format_of, knn_features, normalize_prompt, orig_index, os_features, perm_features,
-                       sc_features)
+                       sc_features, text_agree_features, text_normalize, text_stage1_features)
 
 ANSWER_TYPES = ("numeric", "substring")
 
@@ -49,7 +49,7 @@ class ArtifactError(RuntimeError):
 
 
 class CareRouter(object):
-    def __init__(self, artifact, thresholds, small=None, large=None, workers=None):
+    def __init__(self, artifact, thresholds, small=None, large=None, workers=None, text=None):
         self._check_artifacts(artifact, thresholds)
         self.art = artifact
         self.th = thresholds
@@ -63,6 +63,12 @@ class CareRouter(object):
         self.certified = artifact.get("certified_configuration") or {}
         if self.certified and config.ESCALATE_NOVEL and not self.certified.get("escalate_novel"):
             raise ArtifactError("novelty escalation (CARE_ESCALATE_NOVEL=1) is not covered by this artifact's certificate")
+        # Certified text answers (amendment A7): {"bundle": text bundle, "th": served text thresholds}. Only used with a
+        # certified v5 artifact; without it, text questions keep escalating as before.
+        self.text = text if self.certified else None
+        if self.text is not None:
+            self._text_emb = np.asarray(self.text["bundle"]["knn"]["train_emb"])
+            self._text_wrong = np.asarray(self.text["bundle"]["knn"]["train_wrong"])
 
     @staticmethod
     def _check_artifacts(art, th):
@@ -87,16 +93,40 @@ class CareRouter(object):
         art = joblib.load(os.path.join(d, "care_model.joblib"))
         with open(os.path.join(d, "care_thresholds.json")) as fh:
             th = json.load(fh)
+        if "text" not in kw and art.get("certified_configuration"):
+            kw["text"] = cls.load_text(kw.pop("text_dir", None))
+        kw.pop("text_dir", None)
         return cls(art, th, **kw)
+
+    @staticmethod
+    def load_text(text_dir=None):
+        """Certified text component (A7) or None when it has not been certified yet."""
+        td = text_dir or config.TEXT_ARTIFACT_DIR
+        pb, pt = os.path.join(td, "text_bundle.joblib"), os.path.join(td, "text_thresholds.json")
+        if not (os.path.exists(pb) and os.path.exists(pt)):
+            return None
+        B = joblib.load(pb)
+        import sklearn
+        if B.get("sklearn_version") and B["sklearn_version"] != sklearn.__version__:
+            raise ArtifactError("text artifacts were trained with scikit-learn %s but %s is installed" % (B["sklearn_version"], sklearn.__version__))
+        with open(pt) as fh:
+            th = json.load(fh)
+        return {"bundle": B["bundle"], "th": th}
 
     # ------------------------------------------------------------------ helpers
     def targets(self):
         return sorted(float(a) for a in self.th["thresholds"])
 
+    def text_certified(self):
+        return self.text is not None
+
     def _rule(self, target, fmtk, fast=False):
         key = min(self.th["thresholds"], key=lambda a: abs(float(a) - target))
         if abs(float(key) - target) > 1e-9:
             raise ValueError("target %s is not calibrated; choose one of %s" % (target, self.targets()))
+        if fmtk == "text":                                    # full-mode rule in both modes (A7 section 1)
+            tk = min(self.text["th"]["thresholds"], key=lambda a: abs(float(a) - target))
+            return dict(self.text["th"]["thresholds"][tk]["text"])
         if fast and fmtk == "nonmc" and "thresholds_fast" in self.th:
             r = dict(self.th["thresholds_fast"][key]["nonmc"])
             r["fast_mode"] = True
@@ -104,6 +134,10 @@ class CareRouter(object):
         return self.th["thresholds"][key][fmtk]
 
     def _risk(self, stage, fmtk, feats):
+        if fmtk == "text":
+            b = self.text["bundle"]; cols = b["cfg"][stage]
+            X = pd.DataFrame([{c: feats.get(c, np.nan) for c in cols}])[cols].astype(float)
+            return float(b["models"][stage].predict_proba(X)[:, 1][0])
         cols = self.art["%s_features" % stage][fmtk]
         X = pd.DataFrame([{c: feats.get(c, np.nan) for c in cols}])[cols].astype(float)
         return float(self.art["models"][fmtk][stage].predict_proba(X)[:, 1][0])
@@ -116,7 +150,11 @@ class CareRouter(object):
         p = min(max(r, 1e-6), 1 - 1e-6)
         return 1.0 / (1.0 + math.exp(-(cal["a"] * math.log(p / (1 - p)) + cal["b"])))
 
-    def _knn(self, prompt):
+    def _knn(self, prompt, fmtk=None):
+        if fmtk == "text":
+            kn = self.text["bundle"]["knn"]
+            v = knn_features(embed(kn, [prompt]), self._text_emb, self._text_wrong, k=kn["k"])[0]
+            return dict(zip(KN, [float(x) for x in v]))
         E = embed(self.art["knn"], [prompt])
         v = knn_features(E, self._train_emb, self._train_wrong, k=self.art["knn"]["k"])[0]
         return dict(zip(KN, [float(x) for x in v]))
@@ -160,8 +198,10 @@ class CareRouter(object):
         st = {"prompt": prompt, "fmtk": fmtk, "small_text": None,
               "fmt": "mc_letter" if fmtk == "mc" else (answer_type or answer_type_of(prompt))}
         if self.certified.get("escalate_substring") and fmtk == "nonmc" and st["fmt"] == "substring":
-            res["lane"] = "skip_small (text-answer question: outside the certified population)"
-            return self._escalate(res, st, use_large, second_opinion, t_start)
+            if self.text is None:
+                res["lane"] = "skip_small (text-answer question: outside the certified population)"
+                return self._escalate(res, st, use_large, second_opinion, t_start)
+            fmtk = st["fmtk"] = res["format"] = "text"       # certified text answers (A7)
 
         if fmtk == "unsupported":
             res["lane"] = "skip_small (multiple choice not in the calibrated 4-option template)"
@@ -196,15 +236,17 @@ class CareRouter(object):
             res["lane"] = "escalate (small model looped / empty answer)"
             return self._escalate(res, st, use_large, second_opinion, t_start)
         gkey = self.small.key(text, fmt)
-        if gkey is None:
+        if gkey is None or (fmtk == "text" and not text_normalize(text)):
             res["lane"] = "escalate (unparseable small answer)"
             return self._escalate(res, st, use_large, second_opinion, t_start)
 
         feats = {c: ex.get(c, np.nan) for c in CONF}
         feats["ans_len"] = len(str(text))
-        feats.update(self._knn(prompt))
+        feats.update(self._knn(prompt, fmtk))
         res["similarity"] = round(float(feats["knn_sim_top"]), 4)
-        nov = self.art.get("novelty") or {}
+        nov = (self.text["bundle"].get("novelty") if fmtk == "text" else self.art.get("novelty")) or {}
+        if fmtk == "text":
+            feats.update(text_stage1_features(prompt, text))
         if nov.get("knn_sim_top_p01") is not None:
             res["novel_query"] = bool(feats["knn_sim_top"] < nov["knn_sim_top_p01"])
         oi = -1
@@ -283,6 +325,8 @@ class CareRouter(object):
             else:
                 outs = [f.result() for f in [pool.submit(self.small.sample, prompt, s) for s in config.SC_SEEDS]]
                 feats.update(sc_features([self.small.key(o, fmt) for o in outs], gkey))
+                if fmtk == "text":
+                    feats.update(text_agree_features(text, outs))
 
     def _fallback_answer(self, st):
         """Best small-model answer when the large model cannot be reached -> (answer, shown_text) or (None, None)."""

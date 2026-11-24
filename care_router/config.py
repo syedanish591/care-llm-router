@@ -15,3 +15,4 @@ LARGE_MAX_RATE_WAIT_S = float(os.environ.get("CARE_LARGE_MAX_WAIT", "8"))  # nev
 PARALLEL_SMALL_CALLS = int(os.environ.get("CARE_SMALL_WORKERS", "3"))    # set OLLAMA_NUM_PARALLEL to match
 MAX_PROMPT_CHARS = int(os.environ.get("CARE_MAX_PROMPT_CHARS", "12000"))  # Phi-3-mini 4k context; longer -> large model
 ESCALATE_NOVEL = os.environ.get("CARE_ESCALATE_NOVEL", "0") == "1"       # escalate queries unlike any calibration query
+TEXT_ARTIFACT_DIR = os.environ.get("CARE_TEXT_ARTIFACTS", os.path.join(os.path.dirname(ARTIFACT_DIR), "artifacts_v5t"))  # certified text answers (A7)

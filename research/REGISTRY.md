@@ -153,3 +153,16 @@ Every frozen-protocol run appends an entry (Protocol revision 2, section 10).
 - commit: `a82334d9197701cc0574356772835d9689c695b0` (working tree modified)
 - command: `research/6_frozen/groq_test_answers.py (key typed hidden)`
 - output: `research/6_frozen/fresh/large_answers.jsonl` sha256 `9287b5d7bc13bfc56cf5cc92dad300944302c765d76e32ec37fd7cdaacee46f5`
+
+### A7 build_text_pool  (2026-11-24 16:05:14)
+- commit: `6201a7e02ffe9edfa4fc665c6d3ead12d5067384`
+- command: `python3 research/9_text/build_text_pool.py`
+- input: `research/9_text/pool/triviaqa_train.parquet` sha256 `8895e26e36926be0dd89505ccb52a30d62ebac4cf9b6774655b72a3308d936e5`
+- input: `research/9_text/pool/triviaqa_validation.parquet` sha256 `01679d7024e430b0288b330d27e8eaa966e982593b4e933c7eac702463933625`
+- output: `research/9_text/fresh/draw_reserved.csv` sha256 `a689f06ff45ddf63b08bfee076183d96bebccd67c39a189cba26af30f241884f`
+- output: `research/9_text/fresh/draw_calibration.csv` sha256 `d2dce412a7de2707f998d15be39af118fe07f8f22ee61775f31644c023939388`
+- output: `research/9_text/fresh/draw_test.csv` sha256 `ccdd27e8dad156440ddeb9a560ff72e98cc41889d589b1525e67a067bf55a17c`
+- output: `research/9_text/fresh/processing_order.csv` sha256 `312ab0a6a45ecfc8297178dd0993513fd1584e0eebe332a20b0e0470277a0f7f`
+- output: `research/9_text/pool/pool_summary.json` sha256 `155307bc7c971c067a1694985b668fd462b46dd2c50151bf01a5bd3d454b74f3`
+- output: `research/9_text/dev/dev_questions.csv` sha256 `0f2c49a426428cca12a31ff1428d9ebca07532d67c30d1f81704bea5b7cd8c20`
+- note: {"train": {"questions": 76523, "text_share": 0.6925}, "validation": {"questions": 9961, "text_share": 0.6965}, "dedup": {"pool": 6938, "removed_dev_overlap": 7, "removed_within": 9, "kept": 6922}, "drawn": {"reserved": 30, "calibration": 1000, "test": 1000, "dev": 1200}}

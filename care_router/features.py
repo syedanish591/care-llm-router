@@ -16,6 +16,11 @@ OS1 = ["os0_top", "os0_margin", "os0_entropy", "os0_mass", "os0_orig_prob"]
 OS2 = OS1 + ["os_top", "os_margin", "os_entropy", "os_mass_mean", "os_top_std", "os_orig_prob", "os_argmax_is_orig", "os_argmax_agree"]
 STAGE1 = {"mc": CONF + KN + OS1, "nonmc": CONF + KN}
 STAGE2 = {"mc": CONF + PERM + KN + OS2, "nonmc": CONF + SC + KN}
+# Text answers (amendment A7): kept separate from STAGE1/STAGE2 so that the certified MC/numeric artifacts are untouched.
+TXT1 = ["txt_new_tokens", "txt_q_overlap"]
+TXT2 = ["txt_jacc_mean", "txt_jacc_min", "txt_cover_mean"]
+STAGE1_TEXT = {"base": CONF + KN, "txt": CONF + KN + TXT1}
+STAGE2_TEXT = {"base": CONF + SC + KN, "txt": CONF + SC + KN + TXT1 + TXT2}
 
 MC_PAT = re.compile(r"^(.*?)\nA\) (.*)\nB\) (.*)\nC\) (.*)\nD\) (.*)\n(Answer with only the letter.*)$", re.S)
 MC_TAIL = "Answer with only the letter (A, B, C, or D)."
@@ -201,3 +206,58 @@ def parse_free_text(text):
             return q + "\n" + "\n".join("%s) %s" % (LET[i] if i < 4 else chr(65 + i), p) for i, p in enumerate(parts)), "unsupported_mc", q, None
     kind = "numeric" if answer_type_of(body) == "numeric" else "text"
     return body, kind, body, None
+
+
+# ---------------- text answers (amendment A7, research/9_text/TEXT_PROTOCOL.md section 9) ----------------
+_STOP = set("a an the of in on at to for from by with and or but is are was were be been being it its this that these those "
+            "as which who whom whose what when where why how i you he she they we his her their our your my me him them "
+            "there here not no yes so than then also known called named one".split())
+
+
+def _norm_words(s):
+    s = re.sub(r"[^0-9a-z ]+", " ", str(s).lower())
+    return s.split()
+
+
+def _first_sentence(text):
+    t = display_text(text).strip()
+    return re.split(r"(?<=[.!?])\s", t, maxsplit=1)[0] if t else ""
+
+
+def _content(words):
+    return set(w for w in words if w not in _STOP)
+
+
+def text_stage1_features(question, greedy_text):
+    """No extra model call: how much the answer's first sentence adds beyond the question."""
+    fs = _content(_norm_words(_first_sentence(greedy_text)))
+    q = _content(_norm_words(question))
+    new = fs - q
+    return {"txt_new_tokens": float(len(new)), "txt_q_overlap": float(len(fs & q) / len(fs)) if fs else 1.0}
+
+
+def text_agree_features(greedy_text, sample_texts):
+    """Word-overlap agreement between the greedy answer and the samples (first-sentence content words)."""
+    g = _content(_norm_words(_first_sentence(greedy_text)))
+    jac, cov = [], []
+    for s in sample_texts:
+        f = _content(_norm_words(_first_sentence(s)))
+        allw = set(_norm_words(s))
+        u = g | f
+        jac.append(len(g & f) / len(u) if u else 0.0)
+        cov.append(len(g & allw) / len(g) if g else 0.0)
+    if not jac:
+        return {"txt_jacc_mean": 0.0, "txt_jacc_min": 0.0, "txt_cover_mean": 0.0}
+    return {"txt_jacc_mean": float(np.mean(jac)), "txt_jacc_min": float(np.min(jac)), "txt_cover_mean": float(np.mean(cov))}
+
+
+_ARTICLES = re.compile(r"\b(a|an|the)\b")
+_PUNCT = set("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~" + "\u2018\u2019\u00b4`\u201c\u201d\u2013\u2014")
+
+
+def text_normalize(s):
+    """TriviaQA answer normalisation (A7 grader and text B3 rule): lower case, no punctuation, no articles, single spaces."""
+    s = str(s).lower()
+    s = "".join(ch for ch in s if ch not in _PUNCT)
+    s = _ARTICLES.sub(" ", s)
+    return " ".join(s.split())
