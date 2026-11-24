@@ -57,15 +57,16 @@ def main():
     a = ap.parse_args()
     _init()
     with Pool(a.workers, initializer=_init) as p:
-        df = pd.DataFrame(p.map(one, [(v, s) for v in ("base", "txt") for s in range(a.splits)]))
+        df = pd.DataFrame(p.map(one, [(v, s) for v in ("base", "txt", "short") for s in range(a.splits)]))
     p_csv = os.path.join(RESULTS_DIR, "dev_text_study.csv"); df.to_csv(p_csv, index=False)
     m = df.groupby("variant").mean(numeric_only=True)
-    d = {al: 100 * (m.loc["txt", "kept_%.2f" % al] - m.loc["base", "kept_%.2f" % al]) for al in T.ALPHAS}
-    adopt = d[0.15] >= 1.0 and min(d.values()) >= -1.0
+    dd = {v: {al: 100 * (m.loc[v, "kept_%.2f" % al] - m.loc["base", "kept_%.2f" % al]) for al in T.ALPHAS} for v in ("txt", "short")}
+    ok = [v for v in ("txt", "short") if dd[v][0.15] >= 1.0 and min(dd[v].values()) >= -1.0]      # A7 sec. 9 rule, A9 extension
+    best = max(ok, key=lambda v: dd[v][0.15]) if ok else "base"
+    d = dd["txt"]; adopt = best == "txt"
     S = {"n_dev": int(len(D)), "B_rate": float(D.B.mean()), "small_accuracy_nonB": float(1 - D[~D.B].wrong.mean()),
-         "means": m.round(4).to_dict(orient="index"), "delta_points_txt_vs_base": {str(k): round(v, 2) for k, v in d.items()},
-         "rule": "adopt txt iff delta at 0.15 >= +1.0 and no target < -1.0", "adopt_txt": bool(adopt),
-         "final_variant": "txt" if adopt else "base"}
+         "means": m.round(4).to_dict(orient="index"), "delta_points_vs_base": {v: {str(k): round(x, 2) for k, x in dd[v].items()} for v in dd},
+         "rule": "adopt the variant (txt or short) with the larger delta at 0.15 among those with delta >= +1.0 at 0.15 and no target < -1.0; else base", "final_variant": best}
     p_js = os.path.join(RESULTS_DIR, "dev_text_study.json"); json.dump(S, open(p_js, "w"), indent=1)
     register("A7 dev_text_study", "python3 research/9_text/dev_text_study.py --splits %d" % a.splits, outputs=[p_csv, p_js],
              note="final variant: %s" % S["final_variant"])

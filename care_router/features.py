@@ -19,8 +19,9 @@ STAGE2 = {"mc": CONF + PERM + KN + OS2, "nonmc": CONF + SC + KN}
 # Text answers (amendment A7): kept separate from STAGE1/STAGE2 so that the certified MC/numeric artifacts are untouched.
 TXT1 = ["txt_new_tokens", "txt_q_overlap"]
 TXT2 = ["txt_jacc_mean", "txt_jacc_min", "txt_cover_mean"]
-STAGE1_TEXT = {"base": CONF + KN, "txt": CONF + KN + TXT1}
-STAGE2_TEXT = {"base": CONF + SC + KN, "txt": CONF + SC + KN + TXT1 + TXT2}
+SHORT2 = ["sh_match", "sh_top", "sh_nuniq", "sh_in_verbose"]                     # A9: short-answer agreement (stage 2)
+STAGE1_TEXT = {"base": CONF + KN, "txt": CONF + KN + TXT1, "short": CONF + KN}
+STAGE2_TEXT = {"base": CONF + SC + KN, "txt": CONF + SC + KN + TXT1 + TXT2, "short": CONF + SC + KN + SHORT2}
 
 MC_PAT = re.compile(r"^(.*?)\nA\) (.*)\nB\) (.*)\nC\) (.*)\nD\) (.*)\n(Answer with only the letter.*)$", re.S)
 MC_TAIL = "Answer with only the letter (A, B, C, or D)."
@@ -249,6 +250,20 @@ def text_agree_features(greedy_text, sample_texts):
     if not jac:
         return {"txt_jacc_mean": 0.0, "txt_jacc_min": 0.0, "txt_cover_mean": 0.0}
     return {"txt_jacc_mean": float(np.mean(jac)), "txt_jacc_min": float(np.min(jac)), "txt_cover_mean": float(np.mean(cov))}
+
+
+def short_agree_features(short_greedy, short_samples, verbose_answer):
+    """A9. Agreement among short answers ("name or a few words" prompt) and with the full answer that is served.
+    sh_match: share of samples equal to the short greedy answer (normalised); sh_top: share of the most common short
+    answer; sh_nuniq: number of distinct short answers; sh_in_verbose: 1 if the short greedy answer occurs in the full answer."""
+    g = text_normalize(short_greedy or "")
+    s = [text_normalize(x or "") for x in (short_samples or [])]
+    if not g or not s:
+        return {"sh_match": 0.0, "sh_top": 0.0, "sh_nuniq": float(len(set(s + [g]))), "sh_in_verbose": 0.0}
+    c = Counter(s + [g])
+    inv = (" %s " % g) in (" %s " % text_normalize(verbose_answer or ""))
+    return {"sh_match": float(np.mean([x == g for x in s])), "sh_top": float(c.most_common(1)[0][1] / (len(s) + 1)),
+            "sh_nuniq": float(len(c)), "sh_in_verbose": float(inv)}
 
 
 _ARTICLES = re.compile(r"\b(a|an|the)\b")

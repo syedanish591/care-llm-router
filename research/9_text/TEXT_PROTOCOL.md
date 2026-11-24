@@ -133,3 +133,31 @@ run at once; the log (`dev/collect_log.jsonl`) records both the start check on 0
 - If Ollama changes version again, the run stops and a new amendment is needed.
 - The all-formats confidence statement (at least 86.7 percent) is unchanged in form but now spans two server versions.
 
+
+## 12. Amendment A9: short-answer agreement as a third candidate design (24 Nov 2026, 22:10 IST)
+
+**Why.** The first pre-registered comparison (sections 9 and 10) gave no usable text lane on development data: Base and "txt"
+kept 0.0% at 10% and 15% and about 0.5% at 20% (small-model accuracy 58.2%, AUROC about 0.74 to 0.77). The wrong answers
+are fluent hallucinations (checked by reading 12 at random), not grader misses, so the lane needs a better uncertainty
+signal. Only development data exists; no fresh text question has been answered.
+
+**Exploratory pilot (development data only, looked at before this amendment was written).** On the first 200 development
+questions we asked the same model for a short answer ("Answer with just the name or a few words, no explanation.", 16 tokens),
+once greedily and five times sampled (temperature 0.7, seeds 1000 to 1004). Findings: the short answers are *less* accurate
+(error 63.0% against 41.5% for the full answer), so they are used only as a signal and never served. The agreement among them
+is about as informative as the existing signals on its own (AUROC 0.75), and where all five samples matched the greedy
+short answer 51.5% of the questions were kept with 22% error of the served full answer (no confidence bound, n = 200).
+
+**Candidate "short".** Stage 1 as Base. Stage 2 = Base stage 2 plus four features (`care_router/features.py: SHORT2`,
+`short_agree_features`): `sh_match`, `sh_top`, `sh_nuniq` (agreement among the six short answers) and `sh_in_verbose`
+(the short greedy answer occurs in the served full answer). It costs six extra short generations per question that reaches
+stage 2 (about 1.2 s on the Mac). Prompt suffix, token cap and seeds are fixed in `care_router/config.py`.
+
+**Rule (extends section 9).** Variants "txt" and "short" are each compared with Base on development data (100 random splits,
+as section 9). A variant qualifies if its mean kept share at 15% rises by at least 1.0 point and no target falls by more than
+1.0 point. If both qualify the one with the larger gain at 15% is adopted; if none qualifies, Base. The result is reported
+whatever it is.
+
+**Fresh data.** The fresh collection stores the short answers with each row (the development ones come from
+`dev/pilot_short.jsonl`, collected by `pilot_short.py` on all 1,200 development questions). The freeze (`v5t-frozen`) still
+precedes any fresh label. Nothing in sections 1 to 11 changes.

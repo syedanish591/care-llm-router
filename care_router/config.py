@@ -16,4 +16,7 @@ PARALLEL_SMALL_CALLS = int(os.environ.get("CARE_SMALL_WORKERS", "3"))    # set O
 MAX_PROMPT_CHARS = int(os.environ.get("CARE_MAX_PROMPT_CHARS", "12000"))  # Phi-3-mini 4k context; longer -> large model
 ESCALATE_NOVEL = os.environ.get("CARE_ESCALATE_NOVEL", "0") == "1"       # escalate queries unlike any calibration query
 TEXT_ARTIFACT_DIR = os.environ.get("CARE_TEXT_ARTIFACTS", os.path.join(os.path.dirname(ARTIFACT_DIR), "artifacts_v5t"))  # certified text answers (A7)
+SHORT_SUFFIX = "\n\nAnswer with just the name or a few words, no explanation."          # A9
+SHORT_TOKENS = 16
+SHORT_SEEDS = (1000, 1001, 1002, 1003, 1004)
 TEXT_SAMPLE_TOKENS = 64                                                   # text answers: length cap of the 3 samples (A7.1)

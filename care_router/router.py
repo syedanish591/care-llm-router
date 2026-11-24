@@ -34,7 +34,7 @@ from . import config
 from .clients import LargeModelClient, LargeModelUnavailable, SmallModelClient, SmallModelError
 from .features import (CONF, KN, LET, MC_PAT, STAGE1, STAGE2, answer_type_of, build_prompt, composite, display_text,
                        embed, format_of, knn_features, normalize_prompt, orig_index, os_features, perm_features,
-                       sc_features, text_agree_features, text_normalize, text_stage1_features)
+                       sc_features, text_agree_features, short_agree_features, text_normalize, text_stage1_features)
 
 ANSWER_TYPES = ("numeric", "substring")
 
@@ -331,6 +331,10 @@ class CareRouter(object):
                 feats.update(sc_features([self.small.key(o, fmt) for o in outs], gkey))
                 if fmtk == "text":
                     feats.update(text_agree_features(text, outs))
+                    if self.text and "sh_match" in self.text["bundle"]["cfg"]["stage2"]:            # A9
+                        sg = self.small.short(prompt)
+                        ss = [f.result() for f in [pool.submit(self.small.short, prompt, s) for s in config.SHORT_SEEDS]]
+                        feats.update(short_agree_features(sg, ss, text))
 
     def _fallback_answer(self, st):
         """Best small-model answer when the large model cannot be reached -> (answer, shown_text) or (None, None)."""

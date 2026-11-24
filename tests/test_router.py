@@ -32,6 +32,12 @@ class FakeSmall(object):
             raise SmallModelError("ConnectionError")
         return self.text, 0.1, dict(self.extras)
 
+    def short(self, prompt, seed=None):
+        self.calls.append("short")
+        if self.down or self.fail_extra:
+            raise SmallModelError("short answer failed")
+        return "Paris"
+
     def letter_probs(self, prompt, shift):
         self.calls.append("os%d" % shift)
         if self.down:

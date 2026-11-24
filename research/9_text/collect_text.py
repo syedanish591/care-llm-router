@@ -29,6 +29,7 @@ FMT = "substring"
 EVENTS = {"dev": os.path.join(DEV_DIR, "collect_log.jsonl"), "reserved": os.path.join(LOG_DIR, "dry_run_log.jsonl"),
           "main": os.path.join(FRESH_DIR, "collect_log.jsonl")}
 _EV = [None]
+SHORT_PASS = [False]
 
 
 def event(kind, **kw):
@@ -66,6 +67,12 @@ def attempt(client, r):
         return rec, ("stage2", str(e)[:120])
     rec["samples"] = outs
     rec.update(sc_features([client.key(o, FMT) for o in outs], gkey))
+    if SHORT_PASS[0]:                                               # A9: short-answer agreement pass
+        try:
+            rec["short_g"] = client.short(r["prompt"])
+            rec["short_s"] = [client.short(r["prompt"], s) for s in config.SHORT_SEEDS]
+        except SmallModelError as e:
+            return rec, ("stage2", str(e)[:120])
     ans = short_answer(text, FMT)
     if ans:
         res = p_yes("%s\n\nProposed answer: %s\nIs the proposed answer %s true? Answer only Y or N." % (r["prompt"], ans, ans))
@@ -105,6 +112,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     _EV[0] = EVENTS[a.set]
+    SHORT_PASS[0] = a.set in ("reserved", "main")      # A9 (development short answers: pilot_short.py)
     client = SmallModelClient()
     check_identity("start")
     labels_path = None

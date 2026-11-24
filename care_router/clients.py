@@ -56,6 +56,19 @@ class SmallModelClient(object):
         except Exception as e:
             raise SmallModelError("sample failed: %s" % type(e).__name__)
 
+    def short(self, prompt, seed=None):
+        """A9: one short answer (temperature 0 when seed is None, else sampled at SC_TEMPERATURE)."""
+        o = {"temperature": 0.0 if seed is None else config.SC_TEMPERATURE, "num_predict": config.SHORT_TOKENS}
+        if seed is not None:
+            o["seed"] = seed
+        try:
+            r = requests.post(cc.OLLAMA_URL, json={"model": cc.OLLAMA_MODEL, "prompt": prompt + config.SHORT_SUFFIX, "stream": False,
+                                                   "options": o}, timeout=config.SMALL_TIMEOUT_S)
+            r.raise_for_status()
+            return r.json().get("response", "").strip()
+        except Exception as e:
+            raise SmallModelError("short answer failed: %s" % type(e).__name__)
+
     def shifted_answer(self, prompt, shift):
         """Greedy answer with options cyclically shifted -> (raw text, order, original options)."""
         stem, opts, tail = parse_q(prompt)

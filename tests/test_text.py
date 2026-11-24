@@ -9,7 +9,7 @@ import pandas as pd
 from care_collect.paths import ROOT
 from care_router import text_pipeline as T
 from care_router.certify import cp_upper
-from care_router.features import CONF, SC, STAGE2_TEXT, TXT1, TXT2, text_agree_features, text_normalize, text_stage1_features
+from care_router.features import CONF, SC, SHORT2, STAGE2_TEXT, TXT1, TXT2, short_agree_features, text_agree_features, text_normalize, text_stage1_features
 
 sys.path.insert(0, os.path.join(ROOT, "research", "9_text"))
 
@@ -23,7 +23,7 @@ def synthetic(n, seed):
     risk = r.rand(n)
     d = pd.DataFrame({"query": q, "wrong": (r.rand(n) < 0.15 + 0.7 * risk).astype(int), "B": r.rand(n) < 0.03,
                       "fail_stage1": 0, "fail_stage2": 0, "small_loop": 0})
-    for c in CONF + SC + TXT1 + TXT2:
+    for c in CONF + SC + TXT1 + TXT2 + SHORT2:
         d[c] = risk + 0.3 * r.randn(n)
     return d
 
@@ -157,3 +157,33 @@ class TestTextSampleCap(unittest.TestCase):
         r.route("What is the capital of France?", target=0.15)
         self.assertEqual(seen, [config.TEXT_SAMPLE_TOKENS] * 3)
         self.assertEqual(config.TEXT_SAMPLE_TOKENS, 64)
+
+
+class TestShortAnswers(unittest.TestCase):
+    """Amendment A9: short-answer agreement features and their use in the router."""
+
+    def test_features(self):
+        f = short_agree_features("Ottawa", ["Ottawa.", "ottawa", "Toronto", "Ottawa", "Ottawa"], "The capital is Ottawa, in Ontario.")
+        self.assertEqual(f["sh_match"], 0.8); self.assertEqual(f["sh_nuniq"], 2.0); self.assertEqual(f["sh_in_verbose"], 1.0)
+        self.assertAlmostEqual(f["sh_top"], 5 / 6.0)
+        z = short_agree_features("", ["a"], "x")
+        self.assertEqual(z["sh_match"], 0.0)
+        miss = short_agree_features("Rouen", ["Rouen"] * 5, "The tallest tower is in Paris.")
+        self.assertEqual(miss["sh_in_verbose"], 0.0)
+
+    def test_router_makes_short_calls_only_for_short_variant(self):
+        from care_router import config
+        from care_router.router import CareRouter
+        from tests.test_router import FakeLarge, FakeSmall
+        t = TestRouterText(); TestRouterText.setUpClass()
+        cfg = T.default_cfg("short"); cfg["stage2"] = list(STAGE2_TEXT["short"])
+        comp = t.text_component(10.0); comp["bundle"] = T.fit(synthetic(1200, 0), cfg)
+        art = dict(t.art); art["certified_configuration"] = {"escalate_substring": True, "ignore_answer_type_override": True, "escalate_novel": False}
+        small = FakeSmall(text="The capital of France is Paris.")
+        out = CareRouter(art, t.th, small=small, large=FakeLarge(answer="Paris"), text=comp).route("What is the capital of France?", target=0.15)
+        self.assertEqual(out["format"], "text")
+        self.assertEqual(small.calls.count("short"), 1 + len(config.SHORT_SEEDS))
+        base = FakeSmall(text="The capital of France is Paris.")
+        CareRouter(art, t.th, small=base, large=FakeLarge(answer="Paris"), text=t.text_component(10.0)).route("What is the capital of France?", target=0.15)
+        self.assertEqual(base.calls.count("short"), 0)
+
