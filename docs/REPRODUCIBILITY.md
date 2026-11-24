@@ -8,7 +8,7 @@ This guide reproduces every number in the paper from the files in this repositor
 | --- | --- |
 | Machine | MacBook Air M3, 8 GB, macOS 15.6.1 |
 | Python | 3.8.2 (`/usr/local/bin/python3`), scikit-learn 1.3.2, NumPy 1.24.4, SciPy 1.10.1, pandas 2.0.3 |
-| Ollama | server 0.40.15; model `phi3:mini`, digest `4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9` (Q4_0) |
+| Ollama | server 0.40.15 (multiple-choice and numeric certificates; the text certificate uses 0.40.18, amendment A8); model `phi3:mini`, digest `4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9` (Q4_0) |
 | Large model | Groq `openai/gpt-oss-120b` (test-set system accuracy only) |
 
 Serialized models are tied to scikit-learn 1.3.2: the router refuses an artifact trained with another version. Always set `OMP_NUM_THREADS=1` for the studies. Without it, parallel workers oversubscribe the cores and run up to 40 times slower.

@@ -114,3 +114,22 @@ short, so the start is unchanged. `txt_cover_mean` is now measured within the fi
 and answer lengths were looked at; no label, feature distribution or model result was examined. Those 111 rows are
 kept for the record (`dev/superseded_uncapped_dev_rows.jsonl`) and not used; development collection restarted from the
 beginning with the capped samples. Nothing else in sections 1–9 changes.
+
+## 11. Amendment A8: Ollama version for the text component (24 Nov 2026, 17:25 IST)
+
+**Fact.** Between 17:09 and 17:17 IST Ollama updated itself from 0.40.15 to 0.40.18 on the Mac. The model file is unchanged
+(`phi3:mini`, Q4_0, digest `4f222292...c47e9`). The collector's identity check, which pins the server version, stopped the
+run at once; the log (`dev/collect_log.jsonl`) records both the start check on 0.40.15 and the two refused starts on 0.40.18.
+
+**Decision (owner, 17:21 IST).** Do not reinstall 0.40.15. The text component is certified on **Ollama 0.40.18**.
+
+**Consequences, stated in advance.**
+- The nine multiple-choice and numeric certificates (`v5-certified`) remain certified on 0.40.15 and are not changed. The
+  text certificate applies only to 0.40.18. The paper and docs state two versions, not one. Nothing is claimed about
+  multiple choice or numeric answers on 0.40.18: they were not re-run there.
+- The pin for text lives in `research/9_text/tcommon.py` (`TEXT_OLLAMA_SERVER`); `research/6_frozen/frozen_config.json` is untouched.
+- All text development, calibration and test answers must be produced on 0.40.18. The 37 development rows collected on
+  0.40.15 are set aside (`dev/superseded_0.40.15_dev_rows.jsonl`), unused and unexamined, and development restarts from the beginning.
+- If Ollama changes version again, the run stops and a new amendment is needed.
+- The all-formats confidence statement (at least 86.7 percent) is unchanged in form but now spans two server versions.
+

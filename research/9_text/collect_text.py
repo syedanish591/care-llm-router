@@ -17,7 +17,7 @@ import time
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tcommon import DEV_DIR, FRESH_DIR, LOG_DIR, SEALED_LABELS, grade, normalize, register  # noqa: E402
+from tcommon import TEXT_OLLAMA_SERVER, DEV_DIR, FRESH_DIR, LOG_DIR, SEALED_LABELS, grade, normalize, register  # noqa: E402
 from collect_fresh import healthy, ollama_identity, wait_for_recovery  # noqa: E402  (research/6_frozen)
 from common import CONFIG  # noqa: E402  (research/6_frozen: pinned Ollama version and digest)
 from care_collect.rtsignal import p_yes, short_answer  # noqa: E402
@@ -39,10 +39,10 @@ def event(kind, **kw):
 
 def check_identity(where):
     v, d = ollama_identity()
-    ok = (v == CONFIG["ollama"]["server"] and d == CONFIG["ollama"]["digest"])
+    ok = (v == TEXT_OLLAMA_SERVER and d == CONFIG["ollama"]["digest"])   # A8
     event("identity_check", where=where, version=v, digest=d, ok=ok)
     if not ok:
-        raise SystemExit("STOP: Ollama version/digest changed (%s, %s)." % (v, d))
+        raise SystemExit("STOP: Ollama version/digest changed (%s, %s); text is pinned to %s (A8)." % (v, d, TEXT_OLLAMA_SERVER))
 
 
 def attempt(client, r):

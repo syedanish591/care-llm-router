@@ -22,6 +22,8 @@ TRIVIAQA = {"repo": "mandarjoshi/trivia_qa", "config": "rc.nocontext", "revision
 SEEDS = {"dev_draw": 27111, "fresh_draw": 27112, "cal_test_split": 27114, "audit": 27115, "processing_order": 27117}
 SIZES = {"dev": 1200, "calibration": 1000, "test": 1000, "reserved": 30, "test_fallback": 600}
 DEDUP_TAU = 0.80
+# A8: the text component is certified on Ollama 0.40.18 (multiple choice and numeric: 0.40.15, frozen_config.json). Same model digest.
+TEXT_OLLAMA_SERVER = "0.40.18"
 DELTA_TEXT = 1.0 / 30
 ALPHAS = (0.10, 0.15, 0.20)
 
