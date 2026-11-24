@@ -1,0 +1,84 @@
+# Amendment A7: certifying text answers (pre-registered)
+
+Written 24 Nov 2026, before any small-model answer to a TriviaQA question exists. It extends the CARE frozen
+certification protocol (revision 2, amendments A1–A6) with a third answer format, **text**. Nothing in this amendment
+changes the nine certificates already issued for multiple choice and numeric answers (tag `v5-certified`), their
+artifacts in `artifacts_v5f/`, or their test results.
+
+## 1. Population and claim
+
+- **Population P_text.** Questions from TriviaQA (`mandarjoshi/trivia_qa`, configuration `rc.nocontext`, Hugging Face
+  revision `0f7faf33a3908546c6fd5b73a660e0f8ff173c2f`, validation split) that the served router classifies as text
+  questions: `format_of(q) == "nonmc"` and `answer_type_of(q) == "substring"`. TriviaQA questions the router would
+  classify as numeric or multiple choice are not in P_text; their share is reported.
+- **Prompt.** The question text exactly as TriviaQA gives it, stripped of surrounding whitespace, sent as the whole
+  prompt (what a user would type). Decoding is the frozen small-model process (greedy, seed 42; samples at temperature
+  0.7, seeds 1000–1002).
+- **Claim.** For each target α ∈ {10%, 15%, 20%}: with probability at least 1 − δ_text, the error rate among kept text
+  answers on P_text is at most α, where "error" is defined by the grader in section 2.
+- **Confidence.** δ_text = 1/30 per certificate. Per operating point: text alone ≥ 96.7%; multiple choice + numeric
+  stays ≥ 90% (unchanged); all three formats together ≥ 1 − 0.05 − 0.05 − 1/30 = 86.7%. The paper states these exactly.
+- **Mode.** Full mode only. In Fast mode, text questions use the same certified full-mode policy (as multiple choice does).
+
+## 2. Grader (fixed now; its accuracy is audited, never tuned)
+
+- Normalisation (TriviaQA's own): lower case; remove punctuation; remove the articles a, an, the; collapse whitespace.
+- A text answer is **correct** if any of TriviaQA's `normalized_aliases` for the question occurs in the normalised
+  greedy answer as a whole-word sequence. Otherwise it is wrong (Y = 1).
+- **Audit.** 100 fresh test answers drawn with seed 27115, hand-graded blind by the owner (and the guide if available),
+  after the test evaluation. We report the agreement between grader and humans and the human-graded kept error. The
+  certificate is stated with respect to the grader; the audit says how far that is from human judgement.
+
+## 3. B cases
+
+As protocol revision 2: B1 repetition loop, B2 empty answer, B3 unparseable (for text: an answer that normalises to
+an empty string), B4 technical failure of a call the served policy makes (the stage-2 failure counts only for rows in
+the band at a two-stage target). B rows are never kept and are excluded from calibration counts, with
+n_eff = floor(n_planned × (1 − training B rate)).
+
+## 4. Data and separation
+
+- **Development (training) data:** 1,200 text questions drawn with seed 27111 from the TriviaQA **train** split. Used
+  for all design work, the risk model, kNN index, lanes, grid and start index. The 43 hand-written text questions
+  already in `data/` are a different, much easier population; they are used only for deduplication.
+- **Fresh data:** from the **validation** split only, drawn with seed 27112 after deduplication: calibration 1,000,
+  test 1,000, reserved timing slice 30 (no labels written). Calibration/test assignment with seed 27114; processing
+  order interleaved with seed 27117.
+- **Deduplication** (fixed, not tuned): normalised exact duplicates, and TF-IDF (word 1–2-grams) cosine ≥ 0.80, both
+  within the fresh pool and against every development question (all 2,681 original questions, the 43 text questions and
+  the 1,200 new ones). One question per duplicate group is kept (smallest SHA-256 of the normalised text); a group
+  containing any development question is removed entirely.
+- **Sizes fallback.** If the timing dry run puts the fresh collection above 40 h, the test set drops to 600 first;
+  calibration stays 1,000.
+
+## 5. Method (fixed before freezing; chosen on development data only)
+
+- Features: stage 1 = confidence (13) + kNN (4); stage 2 = stage 1 + self-consistency (4), i.e. the numeric-format
+  feature sets. Risk model: the frozen `hgb_small` model class. Lanes: the frozen rule (A_FRAC 0.5, B_RATE 0.75, ≥ 30
+  per lane) at α ∈ {15%, 20%}; stage 2 for all at 10%. kNN index over text development questions only.
+- Certification: v5b exactly as in revision 2 (training-derived grid and start index, fixed-sequence Clopper–Pearson
+  test at δ_text). v5c is computed for comparison only.
+- Development-only design changes are allowed before the freeze, under the existing adoption rule
+  (`research/7_dev_study/ADOPTION_RULE.md`); any change is recorded with its development result.
+
+## 6. Order of operations and single runs
+
+1. Commit this amendment. 2. Build and deduplicate pools. 3. Collect development answers. 4. Train, run development
+checks, write `frozen_config_text.json`. 5. Timing dry run on the reserved slice. 6. Freeze: git tag `v5t-frozen`,
+before any fresh text label exists. 7. Collect fresh answers (labels sealed). 8. Certify once (tag `v5t-certified`).
+9. Evaluate the test set once. 10. Audit. No top-up, no seed changes, no repeated certification; all results reported,
+including failures.
+
+## 7. Serving
+
+The certified text thresholds are stored separately (`artifacts_v5t/`). The router uses them for text questions only
+when they exist; otherwise text questions escalate, as now. Multiple-choice and numeric behaviour is unchanged.
+The v4 router stays the default until the owner approves switching.
+
+## 8. Known limits, stated in advance
+
+- TriviaQA questions are short factual questions. The certificate does not cover explanations, advice, summaries or
+  other long-form answers, which have no automatic grader.
+- Phi-3-mini's training data may include TriviaQA; the Phi-3 report lists TriviaQA among its evaluations.
+- The grader can mark a verbose answer correct when it mentions the right entity among others, or wrong when the
+  answer uses a form missing from the aliases. The audit measures both.

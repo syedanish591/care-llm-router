@@ -23,3 +23,6 @@ research/6_frozen/fresh/large_answers.jsonl
 research/6_frozen/pool/pool_raw.csv
 research/6_frozen/pool/pool_dedup.csv
 research/7_dev_study/results/*.csv
+research/9_text/pool/
+research/9_text/fresh/labels_sealed.jsonl
+research/9_text/fresh/rows.jsonl
