@@ -142,3 +142,14 @@ Every frozen-protocol run appends an entry (Protocol revision 2, section 10).
 - output: `research/6_frozen/results/T5_baselines.csv` sha256 `42b8e450e0bba5287fdb598f2984041658bbd0d4eef521e96fe5acd548a673e6`
 - output: `research/6_frozen/results/T6_v5c_comparison.csv` sha256 `e91ab99be47833533c76e2f0d83a20b20ea34a2fcefa42df57244b283f30c00d`
 - output: `research/6_frozen/results/T7_process.json` sha256 `40e71deade80e3298716f273b916f5f77e520122a68d24df32dfa69d3bdd50ac`
+
+### freeze_check (probe only)  (2026-11-24 12:04:04)
+- commit: `a82334d9197701cc0574356772835d9689c695b0` (working tree modified)
+- command: `python3 research/6_frozen/freeze_check.py`
+- output: `research/6_frozen/logs/freeze_check_20261124_120403.json` sha256 `1925d5a970a93187dec190ac2aee86b4174cf8a2f626fd59cb6884f2c90d2c99`
+- note: ok=True
+
+### groq_test_answers  (2026-11-24 12:31:35)
+- commit: `a82334d9197701cc0574356772835d9689c695b0` (working tree modified)
+- command: `research/6_frozen/groq_test_answers.py (key typed hidden)`
+- output: `research/6_frozen/fresh/large_answers.jsonl` sha256 `9287b5d7bc13bfc56cf5cc92dad300944302c765d76e32ec37fd7cdaacee46f5`

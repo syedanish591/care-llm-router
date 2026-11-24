@@ -2,3 +2,63 @@
 {"set": "reserved", "todo": 50, "done": 0, "kind": "session_start", "time": "2026-11-21 20:42:30"}
 {"where": "end", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-21 21:01:08"}
 {"set": "reserved", "n": 50, "seconds": 1118.3, "kind": "session_end", "time": "2026-11-21 21:01:08"}
+{"where": "start", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-21 21:23:27"}
+{"set": "main", "todo": 5000, "done": 0, "kind": "session_start", "time": "2026-11-21 21:23:27"}
+{"where": "start", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-21 22:41:44"}
+{"set": "main", "todo": 4930, "done": 70, "kind": "session_start", "time": "2026-11-21 22:41:44"}
+{"where": "start", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 00:28:37"}
+{"set": "main", "todo": 4919, "done": 81, "kind": "session_start", "time": "2026-11-22 00:28:37"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 00:57:04"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 01:24:59"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 01:54:37"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 02:18:01"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 02:39:08"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 02:57:17"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 03:23:14"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-22 03:42:10"}
+{"where": "start", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 10:04:44"}
+{"set": "main", "todo": 4100, "done": 900, "kind": "session_start", "time": "2026-11-23 10:04:44"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 10:34:39"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 10:54:57"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 11:19:14"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 11:48:35"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 12:16:06"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 12:42:17"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 13:04:26"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 14:29:09"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 14:50:14"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 15:13:20"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 15:39:23"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 16:01:06"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 16:24:24"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 16:46:43"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 17:09:30"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 17:33:13"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 17:59:05"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 18:24:35"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 18:47:22"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 19:10:19"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 19:27:53"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 19:45:10"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 20:13:01"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 20:31:41"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 21:02:27"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 21:36:13"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 21:59:01"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 22:29:30"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 22:53:19"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 23:18:09"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-23 23:50:33"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 00:26:22"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 00:47:30"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 01:16:41"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 01:43:03"}
+{"where": "start", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 09:53:04"}
+{"set": "main", "todo": 582, "done": 4418, "kind": "session_start", "time": "2026-11-24 09:53:04"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 10:11:19"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 10:29:44"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 10:51:00"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 11:11:44"}
+{"where": "every_100", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 11:33:38"}
+{"where": "end", "version": "0.40.15", "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9", "ok": true, "kind": "identity_check", "time": "2026-11-24 11:56:07"}
+{"set": "main", "n": 582, "seconds": 7383.5, "kind": "session_end", "time": "2026-11-24 11:56:07"}
