@@ -98,3 +98,19 @@ rarely share even when they agree. One alternative is compared on development da
   0–99), kept share under v5b with δ = 1/30 at α = 10, 15, 20%.
 - **Rule** (`research/7_dev_study/ADOPTION_RULE.md`, no extra serving call): adopt "txt" if the mean kept share at
   α = 15% rises by at least 1.0 point and no target falls by more than 1.0 point. Otherwise keep Base.
+
+## 10. Amendment A7.1: shorter text samples (24 Nov 2026, 17:10 IST)
+
+**Change.** The three stage-2 samples for text questions are generated with `num_predict = 64` tokens
+(`care_router/config.py: TEXT_SAMPLE_TOKENS`) instead of 768, in collection and in the served router alike. The greedy
+answer (the one served and graded), the RT verification call and every multiple-choice and numeric call are unchanged.
+
+**Why.** Phi-3-mini answers trivia questions at length (about 500–600 characters), so four long generations made each
+question take about 29 s on the Mac. The samples are used only for agreement features, which compare their beginnings
+(the first-sentence and first-60-character keys); with the same seed a capped sample is the same token sequence cut
+short, so the start is unchanged. `txt_cover_mean` is now measured within the first 64 tokens of each sample.
+
+**What was known when deciding.** 111 development questions had been collected with uncapped samples. Only their timing
+and answer lengths were looked at; no label, feature distribution or model result was examined. Those 111 rows are
+kept for the record (`dev/superseded_uncapped_dev_rows.jsonl`) and not used; development collection restarted from the
+beginning with the capped samples. Nothing else in sections 1–9 changes.

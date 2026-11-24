@@ -52,7 +52,7 @@ class FakeSmall(object):
             return "unsure", order, opts
         return LET[order.index(opts.index(want))], order, opts
 
-    def sample(self, prompt, seed):
+    def sample(self, prompt, seed, num_predict=768):
         self.calls.append("sample")
         if self.fail_extra:
             raise SmallModelError("sample failed")

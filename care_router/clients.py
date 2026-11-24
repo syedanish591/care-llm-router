@@ -43,9 +43,10 @@ class SmallModelClient(object):
             raise SmallModelError(err[:200])
         return text, lat, ex
 
-    def sample(self, prompt, seed):
+    def sample(self, prompt, seed, num_predict=768):
+        """One sampled answer. num_predict: 768 for numeric answers; config.TEXT_SAMPLE_TOKENS for text (A7.1)."""
         payload = {"model": cc.OLLAMA_MODEL, "prompt": prompt, "stream": False,
-                   "options": {"temperature": config.SC_TEMPERATURE, "seed": seed, "num_predict": 768}}
+                   "options": {"temperature": config.SC_TEMPERATURE, "seed": seed, "num_predict": int(num_predict)}}
         try:
             r = requests.post(cc.OLLAMA_URL, json=payload, timeout=config.SMALL_TIMEOUT_S)
             if r.status_code >= 400 and "repeat limit" in r.text:

@@ -323,7 +323,11 @@ class CareRouter(object):
                 st["os_argmax_letter"] = osf.pop("os_argmax_letter", None)
                 feats.update(osf)
             else:
-                outs = [f.result() for f in [pool.submit(self.small.sample, prompt, s) for s in config.SC_SEEDS]]
+                if fmtk == "text":                                 # A7.1: text samples are capped (agreement uses their start)
+                    outs = [f.result() for f in [pool.submit(self.small.sample, prompt, s, config.TEXT_SAMPLE_TOKENS)
+                                                 for s in config.SC_SEEDS]]
+                else:
+                    outs = [f.result() for f in [pool.submit(self.small.sample, prompt, s) for s in config.SC_SEEDS]]
                 feats.update(sc_features([self.small.key(o, fmt) for o in outs], gkey))
                 if fmtk == "text":
                     feats.update(text_agree_features(text, outs))

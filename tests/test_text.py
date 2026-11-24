@@ -137,3 +137,23 @@ class TestRouterText(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTextSampleCap(unittest.TestCase):
+    def test_text_samples_capped_numeric_not(self):
+        from care_router import config
+        from tests.test_router import FakeSmall
+        seen = []
+
+        class Rec(FakeSmall):
+            def sample(self, prompt, seed, num_predict=768):
+                seen.append(num_predict)
+                return FakeSmall.sample(self, prompt, seed, num_predict)
+        t = TestRouterText(); TestRouterText.setUpClass()
+        from care_router.router import CareRouter
+        from tests.test_router import FakeLarge
+        art = dict(t.art); art["certified_configuration"] = {"escalate_substring": True, "ignore_answer_type_override": True, "escalate_novel": False}
+        r = CareRouter(art, t.th, small=Rec(text="The capital of France is Paris."), large=FakeLarge(answer="Paris"), text=t.text_component(10.0))
+        r.route("What is the capital of France?", target=0.15)
+        self.assertEqual(seen, [config.TEXT_SAMPLE_TOKENS] * 3)
+        self.assertEqual(config.TEXT_SAMPLE_TOKENS, 64)

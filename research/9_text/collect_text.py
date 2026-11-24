@@ -61,7 +61,7 @@ def attempt(client, r):
         rec["seconds"] = round(time.time() - t0, 2)
         return rec, None
     try:
-        outs = [client.sample(r["prompt"], s) for s in config.SC_SEEDS]
+        outs = [client.sample(r["prompt"], s, config.TEXT_SAMPLE_TOKENS) for s in config.SC_SEEDS]   # A7.1
     except SmallModelError as e:
         return rec, ("stage2", str(e)[:120])
     rec["samples"] = outs
