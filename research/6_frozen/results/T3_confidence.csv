@@ -1,0 +1,5 @@
+claim,certificates,confidence
+one operating point,2,0.9
+full and Fast at one target,3,0.85
+"all three targets, one mode",6,0.7
+all six operating points,9,0.55

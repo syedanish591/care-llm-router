@@ -1,0 +1,27 @@
+{
+ "test_rows": 2000,
+ "B1_loop": 2,
+ "B_total": 7,
+ "fail_stage1": 0,
+ "fail_stage2": 0,
+ "fail_rt": 0,
+ "outages": 0,
+ "identity_checks": 56,
+ "identity_failures": 0,
+ "large_answers_available": false,
+ "certificate_commit": "2ea6d1206ea8569c4d0b40f3220343cab3a26924",
+ "quality": {
+  "mc": {
+   "auroc_s1": 0.7997712391811443,
+   "auroc_s2": 0.829077841722731,
+   "auroc_RT": 0.7748925802879291,
+   "auroc_logprob": 0.7252393432583105
+  },
+  "nonmc": {
+   "auroc_s1": 0.7988679742003422,
+   "auroc_s2": 0.909442049493221,
+   "auroc_RT": 0.713151572989338,
+   "auroc_logprob": 0.7141799394497829
+  }
+ }
+}
