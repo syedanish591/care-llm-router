@@ -82,3 +82,19 @@ The v4 router stays the default until the owner approves switching.
 - Phi-3-mini's training data may include TriviaQA; the Phi-3 report lists TriviaQA among its evaluations.
 - The grader can mark a verbose answer correct when it mentions the right entity among others, or wrong when the
   answer uses a form missing from the aliases. The audit measures both.
+
+## 9. Pre-registered design comparison (added 24 Nov 2026, while development answers were being collected and before any were looked at)
+
+The existing self-consistency key compares the first 60 normalised characters of each answer, which long text answers
+rarely share even when they agree. One alternative is compared on development data only:
+
+- **Base:** stage 1 = CONF + KN; stage 2 = CONF + SC + KN.
+- **Variant "txt":** adds word-overlap features (`care_router/features.py`, `text_stage1_features`, `text_agree_features`).
+  Stage 1 (no extra call): `txt_new_tokens` (content words in the answer's first sentence that are not in the
+  question), `txt_q_overlap` (share of those first-sentence content words that are in the question). Stage 2: also
+  `txt_jacc_mean`, `txt_jacc_min` (Jaccard overlap of first-sentence content words between the greedy answer and each
+  sample), `txt_cover_mean` (share of the greedy first-sentence content words found anywhere in each sample, averaged).
+- **Protocol:** 100 random splits of the non-B development rows (45% train / 35% calibration / 20% evaluation, seeds
+  0–99), kept share under v5b with δ = 1/30 at α = 10, 15, 20%.
+- **Rule** (`research/7_dev_study/ADOPTION_RULE.md`, no extra serving call): adopt "txt" if the mean kept share at
+  α = 15% rises by at least 1.0 point and no target falls by more than 1.0 point. Otherwise keep Base.
