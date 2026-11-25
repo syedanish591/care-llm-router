@@ -161,3 +161,39 @@ whatever it is.
 **Fresh data.** The fresh collection stores the short answers with each row (the development ones come from
 `dev/pilot_short.jsonl`, collected by `pilot_short.py` on all 1,200 development questions). The freeze (`v5t-frozen`) still
 precedes any fresh label. Nothing in sections 1 to 11 changes.
+
+## 13. Amendment A10: final text design and text-only targets (25 Nov 2026, 09:55 IST)
+
+Written before any fresh text question has been answered. It supersedes sections 1 (targets), 9 and 12 (design choice) where they differ.
+
+**What the development evidence said (all on the 1,200 development questions; no fresh data).**
+- The pre-registered rule of sections 9 and 12 picked Base, which keeps 0% at 10% and 15% and about 0.5% at 20%. The variant
+  "short" (A9) raised stage-2 AUROC from 0.740 to 0.803 and the 20% lane from 0.5% to 17.6%, but its gain at 15% was +0.62
+  points, below the rule's +1.0, so the rule did **not** select it. This is a departure from the pre-registered rule, made
+  openly (owner's decision, 25 Nov 2026) because the rule judged the designs at a target no design reaches.
+- Exploration after A9 (`explore_dev.py`, 40 random splits; `dev_explore.csv`): short+Q (question features), short+A (answer
+  features), short+ENT (entity agreement) and all three combined, AUROC 0.809 to 0.817. **Seven designs in total were examined on
+  development data** (base, txt, short, short+A, short+Q, short+ENT, short+Q+A+ENT); development numbers for the chosen
+  one are therefore somewhat optimistic. The certificate does not depend on them: it is computed on fresh data only.
+- Learning curve (`explore_alphas.py`): training on 360, 540 or 720 of the 1,200 development rows changed the 20% lane
+  little (6%, 20%, 21%); more development data is not the limit. Reading the model's hidden state was tried and is not
+  possible with the pinned Ollama (embeddings unsupported, also on a separate server); it is not used.
+- Realistic lanes on development data (540 train, 360 calibration rows; fresh calibration has 1,000): 20% error target about
+  20% of questions answered locally, 25% about 37%, 30% about 52%, 35% about 66%. At 10% and 15% the lane is 0% and about 2%.
+
+**Decisions.**
+1. **Design "final"** = stage 1: CONF + KN + question features (TQ1); stage 2: CONF + SC + KN + short-answer agreement (SHORT2) +
+   TQ1 + answer features (TA1) + entity agreement (TENT), risk model `hgb_small`. Defined in `care_router/features.py`.
+2. **Text targets** are **20%, 25% and 30%** (text only), each at δ_text = 1/30, procedure v5b, stage 2 for every question,
+   n_planned 1,000 (calibration). Each target is its own certificate with its own confidence of at least 96.7%.
+3. **10% and 15% are not certified for text.** The service escalates a text question at those targets; it never uses a
+   looser text threshold. This is stated in the paper together with the reason (small-model accuracy 58.2% on the development questions).
+4. The multiple-choice and numeric certificates and targets (10/15/20%) are unchanged. A text-only target (25%, 30%) is
+   accepted by the router only for text questions.
+5. Serving cost for text at stage 2: greedy answer, three 64-token samples, six short answers (about 16 tokens each) and
+   the verification call. The fresh collection stores the short answers with each row.
+6. The v4 router stays the default; nothing here switches it.
+
+**Order of operations (unchanged from section 6).** Commit this amendment; timing dry run on the 30 reserved questions; train on
+all 1,200 development rows with variant "final"; write `frozen_config_text.json`; create `FROZEN` and tag `v5t-frozen` before any
+fresh label exists; collect fresh (calibration 1,000, test 1,000); certify once (`v5t-certified`); evaluate once; audit.

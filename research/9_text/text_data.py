@@ -9,7 +9,8 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tcommon import DEV_DIR, FRESH_DIR, SEALED_LABELS  # noqa: E402
-from care_router.features import short_agree_features, text_agree_features, text_stage1_features  # noqa: E402
+from care_router.features import (short_agree_features, text_agree_features, text_entity_features,  # noqa: E402
+                                  text_question_answer_features, text_stage1_features)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "7_dev_study"))
 from devdata import rt_xi  # noqa: E402
@@ -29,6 +30,8 @@ def _frame(rows, questions, short=None):
     parts = [d, pd.DataFrame(t1), pd.DataFrame(t2)]
     if "short_g" in d.columns:                                           # A9
         parts.append(pd.DataFrame([short_agree_features(g, s if isinstance(s, list) else [], a or "") for g, s, a in zip(d.short_g, d.short_s, d.small_answer_g)]))
+        parts.append(pd.DataFrame([text_entity_features(q, a or "", sm, g, s) for q, a, sm, g, s in zip(d["query"], d.small_answer_g, d["samples"], d.short_g, d.short_s)]))
+    parts.append(pd.DataFrame([text_question_answer_features(q, a) for q, a in zip(d["query"], d.small_answer_g)]))
     d = pd.concat(parts, axis=1)
     d["rt_xi"] = rt_xi(d.get("rt_pY", pd.Series(np.zeros(len(d)))).fillna(0.0).values, np.zeros(len(d), bool))
     return d

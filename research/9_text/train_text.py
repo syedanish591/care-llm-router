@@ -1,6 +1,6 @@
 """A7 step 4: final text training on all development rows (before any fresh text label exists).
 
-    OMP_NUM_THREADS=1 python3 research/9_text/train_text.py
+    OMP_NUM_THREADS=1 python3 research/9_text/train_text.py [variant]     (A10: variant "final")
 
 Reads the variant chosen by dev_text_study (results/dev_text_study.json). Writes artifacts_v5t/text_bundle.joblib
 (models, kNN index, lanes, grid and start index for n_planned = 1,000), artifacts_v5t/train_report.json and
@@ -24,7 +24,7 @@ def main():
     if os.path.exists(SEALED_LABELS) and os.path.getsize(SEALED_LABELS) > 0:
         sys.exit("REFUSED: fresh text labels exist; training must precede them (A7 section 6).")
     study = json.load(open(os.path.join(RESULTS_DIR, "dev_text_study.json")))
-    variant = study["final_variant"]
+    variant = sys.argv[1] if len(sys.argv) > 1 else study["final_variant"]      # A10: "final" is chosen by amendment A10, not by the A7/A9 rule
     d = load_dev()
     cfg = T.default_cfg(variant)
     b = T.fit(d, cfg)
@@ -42,8 +42,8 @@ def main():
     fc = {"amendment": "A7 (research/9_text/TEXT_PROTOCOL.md)", "procedure": "v5b", "comparison_procedure": "v5c",
           "delta_text": DELTA_TEXT, "alphas": list(T.ALPHAS), "mode": "full only", "variant": variant,
           "features": {"stage1": cfg["stage1"], "stage2": cfg["stage2"]}, "risk_model": "hgb_small",
-          "lanes": {"a_frac": 0.5, "b_rate": 0.75, "min_lane": 30, "two_stage_alphas": [0.15, 0.20]},
-          "n_planned_calibration": SIZES["calibration"], "n_eff": pre[0.15]["n_eff"], "triviaqa": TRIVIAQA,
+          "lanes": {"a_frac": 0.5, "b_rate": 0.75, "min_lane": 30, "two_stage_alphas": list(T.ALPHAS)},
+          "n_planned_calibration": SIZES["calibration"], "n_eff": pre[T.ALPHAS[0]]["n_eff"], "triviaqa": TRIVIAQA,
           "seeds": SEEDS, "dedup_tau": DEDUP_TAU, "grader": "normalised alias whole-word match (tcommon.grade)"}
     pf = os.path.join(HERE, "frozen_config_text.json"); json.dump(fc, open(pf, "w"), indent=1)
     register("A7 train_text", "python3 research/9_text/train_text.py", outputs=[pb, pr, pf], note="variant %s" % variant)

@@ -9,7 +9,7 @@ import pandas as pd
 from care_collect.paths import ROOT
 from care_router import text_pipeline as T
 from care_router.certify import cp_upper
-from care_router.features import CONF, SC, SHORT2, STAGE2_TEXT, TXT1, TXT2, short_agree_features, text_agree_features, text_normalize, text_stage1_features
+from care_router.features import CONF, SC, SHORT2, TA1, TENT, TQ1, text_entity_features, text_question_answer_features, STAGE2_TEXT, TXT1, TXT2, short_agree_features, text_agree_features, text_normalize, text_stage1_features
 
 sys.path.insert(0, os.path.join(ROOT, "research", "9_text"))
 
@@ -23,7 +23,7 @@ def synthetic(n, seed):
     risk = r.rand(n)
     d = pd.DataFrame({"query": q, "wrong": (r.rand(n) < 0.15 + 0.7 * risk).astype(int), "B": r.rand(n) < 0.03,
                       "fail_stage1": 0, "fail_stage2": 0, "small_loop": 0})
-    for c in CONF + SC + TXT1 + TXT2 + SHORT2:
+    for c in CONF + SC + TXT1 + TXT2 + SHORT2 + TQ1 + TA1 + TENT:
         d[c] = risk + 0.3 * r.randn(n)
     return d
 
@@ -186,4 +186,30 @@ class TestShortAnswers(unittest.TestCase):
         base = FakeSmall(text="The capital of France is Paris.")
         CareRouter(art, t.th, small=base, large=FakeLarge(answer="Paris"), text=t.text_component(10.0)).route("What is the capital of France?", target=0.15)
         self.assertEqual(base.calls.count("short"), 0)
+
+
+class TestA10(unittest.TestCase):
+    """Amendment A10: text-only targets 20/25/30%, extra signals, no looser-threshold substitution."""
+
+    def test_alphas(self):
+        self.assertEqual(T.ALPHAS, (0.20, 0.25, 0.30))
+
+    def test_features(self):
+        f = text_question_answer_features("Who wrote Hamlet in 1600?", "I'm not sure, but it could be Shakespeare in 1601.")
+        self.assertEqual(f["q_digit"], 1.0); self.assertEqual(f["a_hedge"], 2.0); self.assertEqual(f["q_wh0"], 1.0)
+        e = text_entity_features("Who wrote Hamlet?", "The author was William Shakespeare.", ["William Shakespeare did.", "Marlowe."], "William Shakespeare", ["William Shakespeare"] * 5)
+        self.assertEqual(e["ent_n"], 1.0); self.assertEqual(e["ent_cover_samples"], 0.5); self.assertEqual(e["ent_in_short"], 1.0)
+        self.assertEqual(text_entity_features("q", "no entities here", [], "", [])["ent_n"], 0.0)
+
+    def test_router_target_rules(self):
+        t = TestRouterText(); TestRouterText.setUpClass()
+        comp = t.text_component(10.0)
+        comp["th"]["thresholds"] = {k: v for k, v in comp["th"]["thresholds"].items() if k != "0.1"}
+        comp["th"]["thresholds"]["0.25"] = dict(comp["th"]["thresholds"]["0.2"])
+        r = t.router(comp)
+        self.assertEqual(r.route("What is the capital of France?", target=0.25)["decision"], "keep_small")      # text-only target
+        out = r.route("What is the capital of France?", target=0.10)                                            # not certified for text
+        self.assertEqual(out["small_calls"], 0); self.assertIn("not certifiable", out["lane"])
+        with self.assertRaises(ValueError):
+            r.route("What is 17 + 25?", target=0.25)                                                              # other formats: not calibrated
 

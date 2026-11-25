@@ -34,7 +34,7 @@ from . import config
 from .clients import LargeModelClient, LargeModelUnavailable, SmallModelClient, SmallModelError
 from .features import (CONF, KN, LET, MC_PAT, STAGE1, STAGE2, answer_type_of, build_prompt, composite, display_text,
                        embed, format_of, knn_features, normalize_prompt, orig_index, os_features, perm_features,
-                       sc_features, text_agree_features, short_agree_features, text_normalize, text_stage1_features)
+                       sc_features, text_agree_features, short_agree_features, text_entity_features, text_question_answer_features, text_normalize, text_stage1_features)
 
 ANSWER_TYPES = ("numeric", "substring")
 
@@ -120,13 +120,18 @@ class CareRouter(object):
     def text_certified(self):
         return self.text is not None
 
+    def text_targets(self):
+        return sorted(float(a) for a in self.text["th"]["thresholds"]) if self.text is not None else []
+
     def _rule(self, target, fmtk, fast=False):
+        if fmtk == "text":                                    # full-mode rule in both modes (A7 section 1; A10 text-only targets)
+            for tk, v in self.text["th"]["thresholds"].items():
+                if abs(float(tk) - target) <= 1e-9:
+                    return dict(v["text"])
+            return {"skip_small_model": True, "threshold": None}     # not certified at this target: no guarantee, so escalate
         key = min(self.th["thresholds"], key=lambda a: abs(float(a) - target))
         if abs(float(key) - target) > 1e-9:
-            raise ValueError("target %s is not calibrated; choose one of %s" % (target, self.targets()))
-        if fmtk == "text":                                    # full-mode rule in both modes (A7 section 1)
-            tk = min(self.text["th"]["thresholds"], key=lambda a: abs(float(a) - target))
-            return dict(self.text["th"]["thresholds"][tk]["text"])
+            raise ValueError("target %s is not calibrated for this format; choose one of %s" % (target, self.targets()))
         if fast and fmtk == "nonmc" and "thresholds_fast" in self.th:
             r = dict(self.th["thresholds_fast"][key]["nonmc"])
             r["fast_mode"] = True
@@ -187,7 +192,8 @@ class CareRouter(object):
         if not prompt:
             raise ValueError("empty query")
         target = config.DEFAULT_TARGET if target is None else float(target)
-        self._rule(target, "nonmc")                       # validates the target
+        if not any(abs(target - a) <= 1e-9 for a in self.targets() + self.text_targets()):       # validates the target
+            raise ValueError("target %s is not calibrated; choose one of %s (text answers also: %s)" % (target, self.targets(), self.text_targets()))
         fmtk = format_of(prompt)
         res = RouteResult(format=fmtk, target=target, router_version=self.version, small_calls=0,
                           risk_stage1=None, risk_stage2=None, risk_calibrated=None, composite=None, threshold=None, lane=None,
@@ -247,6 +253,7 @@ class CareRouter(object):
         nov = (self.text["bundle"].get("novelty") if fmtk == "text" else self.art.get("novelty")) or {}
         if fmtk == "text":
             feats.update(text_stage1_features(prompt, text))
+            feats.update(text_question_answer_features(prompt, text))                      # A10
         if nov.get("knn_sim_top_p01") is not None:
             res["novel_query"] = bool(feats["knn_sim_top"] < nov["knn_sim_top_p01"])
         oi = -1
@@ -335,6 +342,7 @@ class CareRouter(object):
                         sg = self.small.short(prompt)
                         ss = [f.result() for f in [pool.submit(self.small.short, prompt, s) for s in config.SHORT_SEEDS]]
                         feats.update(short_agree_features(sg, ss, text))
+                        feats.update(text_entity_features(prompt, text, outs, sg, ss))               # A10
 
     def _fallback_answer(self, st):
         """Best small-model answer when the large model cannot be reached -> (answer, shown_text) or (None, None)."""

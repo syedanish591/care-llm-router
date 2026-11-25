@@ -10,13 +10,13 @@ from .certify import certify_v5b, certify_v5c, grid_pairs, n_effective, train_st
 from .features import KN, STAGE1_TEXT, STAGE2_TEXT
 from .pipeline import b_operating, build_knn, choose_ab, composite, knn_block, make_model
 
-ALPHAS = (0.10, 0.15, 0.20)
+ALPHAS = (0.20, 0.25, 0.30)                                  # A10: text-only targets
 DELTA_TEXT = 1.0 / 30
 
 
 def default_cfg(variant="base"):
     return {"model": "hgb_small", "variant": variant, "stage1": list(STAGE1_TEXT[variant]), "stage2": list(STAGE2_TEXT[variant]),
-            "two_stage_alphas": [0.15, 0.20], "a_frac": 0.5, "b_rate": 0.75, "min_lane": 30, "k_nn": 15, "oof_folds": 5,
+            "two_stage_alphas": [0.20, 0.25, 0.30], "a_frac": 0.5, "b_rate": 0.75, "min_lane": 30, "k_nn": 15, "oof_folds": 5,
             "delta": DELTA_TEXT}
 
 

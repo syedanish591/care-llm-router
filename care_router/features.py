@@ -20,8 +20,13 @@ STAGE2 = {"mc": CONF + PERM + KN + OS2, "nonmc": CONF + SC + KN}
 TXT1 = ["txt_new_tokens", "txt_q_overlap"]
 TXT2 = ["txt_jacc_mean", "txt_jacc_min", "txt_cover_mean"]
 SHORT2 = ["sh_match", "sh_top", "sh_nuniq", "sh_in_verbose"]                     # A9: short-answer agreement (stage 2)
-STAGE1_TEXT = {"base": CONF + KN, "txt": CONF + KN + TXT1, "short": CONF + KN}
-STAGE2_TEXT = {"base": CONF + SC + KN, "txt": CONF + SC + KN + TXT1 + TXT2, "short": CONF + SC + KN + SHORT2}
+_WH = ["who", "what", "which", "where", "when", "how", "why", "in which", "name"]
+TQ1 = ["q_words", "q_caps", "q_digit", "q_len_chars"] + ["q_wh%d" % i for i in range(len(_WH))]   # A10: question-only
+TA1 = ["a_hedge", "a_len_words", "a_caps", "a_digits"]                                          # A10: from the greedy answer
+TENT = ["ent_n", "ent_cover_samples", "ent_in_short"]                                           # A10: entity agreement
+STAGE1_TEXT = {"base": CONF + KN, "txt": CONF + KN + TXT1, "short": CONF + KN, "final": CONF + KN + TQ1}
+STAGE2_TEXT = {"base": CONF + SC + KN, "txt": CONF + SC + KN + TXT1 + TXT2, "short": CONF + SC + KN + SHORT2,
+               "final": CONF + SC + KN + SHORT2 + TQ1 + TA1 + TENT}
 
 MC_PAT = re.compile(r"^(.*?)\nA\) (.*)\nB\) (.*)\nC\) (.*)\nD\) (.*)\n(Answer with only the letter.*)$", re.S)
 MC_TAIL = "Answer with only the letter (A, B, C, or D)."
@@ -235,6 +240,46 @@ def text_stage1_features(question, greedy_text):
     q = _content(_norm_words(question))
     new = fs - q
     return {"txt_new_tokens": float(len(new)), "txt_q_overlap": float(len(fs & q) / len(fs)) if fs else 1.0}
+
+
+_HEDGE = re.compile(r"(not sure|no (specific )?information|cannot|can't|unclear|fictional|there is no|may refer|could be|depends|as an ai|"
+                    r"not aware|no record|unable|hypothetical|commonly|often associated|various)", re.I)
+_CAPS = re.compile(r"\b([A-Z][\w'\u2019\-]+(?:\s+(?:of|de|the|and|von|van|la|le)?\s*[A-Z][\w'\u2019\-]+)*)")
+
+
+def text_question_answer_features(question, greedy_text):
+    """A10, no extra model call: question-only features (TQ1) and features of the greedy answer (TA1)."""
+    q = str(question); a = str(greedy_text or "")
+    out = {"q_words": float(len(q.split())), "q_caps": float(len(re.findall(r"\b[A-Z][a-z]+", q))),
+           "q_digit": float(bool(re.search(r"\d", q))), "q_len_chars": float(len(q))}
+    for i, w in enumerate(_WH):
+        out["q_wh%d" % i] = float(bool(re.search(r"\b%s\b" % w, q.lower())))
+    out.update({"a_hedge": float(len(_HEDGE.findall(a))), "a_len_words": float(len(a.split())),
+                "a_caps": float(len(re.findall(r"\b[A-Z][a-z]+", a))), "a_digits": float(len(re.findall(r"\d+", a)))})
+    return out
+
+
+def _entities(text, question):
+    first = re.split(r"(?<=[.!?])\s", (text or "").strip())[0]
+    qn = set(text_normalize(question).split())
+    found = _CAPS.findall(first)[1:] if first[:1].isupper() else _CAPS.findall(first)
+    out = set()
+    for m in found:
+        n = text_normalize(m)
+        if n and not set(n.split()) <= qn:
+            out.add(n)
+    return out
+
+
+def text_entity_features(question, greedy_text, samples, short_greedy, short_samples):
+    """A10: do the named entities of the greedy answer's first sentence reappear in the samples and in the short answers?"""
+    E = _entities(greedy_text, question)
+    if not E:
+        return {"ent_n": 0.0, "ent_cover_samples": 0.0, "ent_in_short": 0.0}
+    sam = [" %s " % text_normalize(x) for x in (samples if isinstance(samples, list) else [])]
+    cov = float(np.mean([any((" %s " % e) in x for e in E) for x in sam])) if sam else 0.0
+    shs = [" %s " % text_normalize(x) for x in (short_samples if isinstance(short_samples, list) else [])] + [" %s " % text_normalize(short_greedy or "")]
+    return {"ent_n": float(len(E)), "ent_cover_samples": cov, "ent_in_short": float(np.mean([any((" %s " % e) in x for e in E) for x in shs]))}
 
 
 def text_agree_features(greedy_text, sample_texts):

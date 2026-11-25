@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/../.." || exit 1
 export OMP_NUM_THREADS=1
 PY=/usr/local/bin/python3
-ATTR="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+ATTR="Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015u4uXBZouGGXcqva6bx3mv"
 [ -f research/9_text/FROZEN ] || { echo "STOP: not frozen"; exit 1; }
 echo "== $(date) fresh text collection"
