@@ -187,3 +187,11 @@ Every frozen-protocol run appends an entry (Protocol revision 2, section 10).
 - output: `research/9_text/results/dev_text_study.csv` sha256 `596d1245acfbfe6d66bc35030bd443dbb5d1e35fb976c3dbc50a9b2167e327e9`
 - output: `research/9_text/results/dev_text_study.json` sha256 `43d4846c60c7ebcc7c2fab4b58f0be47d127101bf4b24717b9e71424f3a62502`
 - note: final variant: base
+
+### A7 train_text  (2026-11-25 09:47:02)
+- commit: `b944873d5f3f8a638fb26530860fe10ffee43ec9`
+- command: `python3 research/9_text/train_text.py`
+- output: `artifacts_v5t/text_bundle.joblib` sha256 `b6de46c14e8c73c2e0a47efe52b7d516a93b1e77589cac9905e3620082fe567e`
+- output: `artifacts_v5t/train_report.json` sha256 `926ea604d60c5c3cfddf5b9d0d8d81f488d3666a4a663ea5aae19e82f50c57f0`
+- output: `research/9_text/frozen_config_text.json` sha256 `ee12ecd35f59adf80844a234221415136c452bea4ebc4e85a45a25c1e31a8a46`
+- note: variant final
