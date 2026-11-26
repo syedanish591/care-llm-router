@@ -195,3 +195,18 @@ Every frozen-protocol run appends an entry (Protocol revision 2, section 10).
 - output: `artifacts_v5t/train_report.json` sha256 `926ea604d60c5c3cfddf5b9d0d8d81f488d3666a4a663ea5aae19e82f50c57f0`
 - output: `research/9_text/frozen_config_text.json` sha256 `ee12ecd35f59adf80844a234221415136c452bea4ebc4e85a45a25c1e31a8a46`
 - note: variant final
+
+### A7 collect_text --set main (session)  (2026-11-26 11:24:39)
+- commit: `0c3e308c68f943d697460e6c5673c85989490c5a` (working tree modified)
+- command: `python3 research/9_text/collect_text.py --set main`
+- output: `research/9_text/fresh/rows.jsonl` sha256 `6b3c6137174cd41ce4cf5fdc694c3edf8038c3de13fdf06dfd190ef3de22d144`
+- output: `research/9_text/fresh/labels_sealed.jsonl` sha256 `474b0e8226395ed1d2d8277a35ed332c414114b44edcf8b93cd3063300bbbab5`
+- output: `research/9_text/fresh/collect_log.jsonl` sha256 `4505b46a7dad1e13d0298b957b1cb2f5cc20a8ff784e92a434c37d04237a35ff`
+- note: 619 questions this session
+
+### A7 certify_text (single run)  (2026-11-26 11:31:05)
+- commit: `2744df30ed31b34f9a164c670cb8e9e34f35ad4b` (working tree modified)
+- command: `python3 research/9_text/certify_text.py`
+- output: `artifacts_v5t/text_certificates.joblib` sha256 `fdd5c2648cef088f3dc9d14f0472da8f3980753659951fddb198fdbdf37fc4ac`
+- output: `artifacts_v5t/text_thresholds.json` sha256 `f704b4cacfe5d3229109947987f4043b0b760b34a8d479ff649373c425656dd3`
+- output: `research/9_text/results/T1_text_certificates.csv` sha256 `781176a37ae028c91a06cc20f7ff1a7e1dc935d54e38d423972e0f9c8bcc0784`
