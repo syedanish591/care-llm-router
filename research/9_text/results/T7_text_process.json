@@ -1,0 +1,19 @@
+{
+ "test_rows": 1000,
+ "B_total": 0,
+ "B1_loop": 0,
+ "fail_stage1": 0,
+ "fail_stage2": 0,
+ "fail_rt": 0,
+ "outages": 1,
+ "identity_checks": 25,
+ "identity_failures": 0,
+ "small_accuracy_nonB": 0.595,
+ "certificate_commit": "4350d477da923fb1cfa3fb2570a404abee8a41d3",
+ "quality": {
+  "auroc_s1": 0.7415209046581596,
+  "auroc_s2": 0.8018549642079055,
+  "auroc_RT": 0.6875816993464052,
+  "auroc_logprob": 0.6850710654632224
+ }
+}

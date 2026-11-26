@@ -210,3 +210,13 @@ Every frozen-protocol run appends an entry (Protocol revision 2, section 10).
 - output: `artifacts_v5t/text_certificates.joblib` sha256 `fdd5c2648cef088f3dc9d14f0472da8f3980753659951fddb198fdbdf37fc4ac`
 - output: `artifacts_v5t/text_thresholds.json` sha256 `f704b4cacfe5d3229109947987f4043b0b760b34a8d479ff649373c425656dd3`
 - output: `research/9_text/results/T1_text_certificates.csv` sha256 `781176a37ae028c91a06cc20f7ff1a7e1dc935d54e38d423972e0f9c8bcc0784`
+
+### A7 evaluate_text (single run)  (2026-11-26 11:31:11)
+- commit: `4350d477da923fb1cfa3fb2570a404abee8a41d3` (working tree modified)
+- command: `python3 research/9_text/evaluate_text.py --certificate-commit 4350d477da923fb1cfa3fb2570a404abee8a41d3`
+- output: `research/9_text/results/T2_text_main.csv` sha256 `c0df1fe5964dae4301d65f0e263dc8aec977b9254855626c42a7887596a58f30`
+- output: `research/9_text/results/T5_text_baselines.csv` sha256 `14c9a8ca4b7f9025a9c5fc33dad738ad744111db0965a922e763a75c41cc6ac3`
+- output: `research/9_text/results/T6_text_v5c.csv` sha256 `4b91a93a74fc5dec9f76fb110c6a3e036e574f35b86c4086f12fc3d5d85b1e34`
+- output: `research/9_text/results/T7_text_process.json` sha256 `9e8c07363ba2121c50aa12668bb9612dbcb251a90ed6deb4ad1dc10b44f1dede`
+- output: `research/9_text/results/test_scores_text.csv` sha256 `c49857b06b1fd9ae42351dfb6e4ae34f0f6567fc4fac612f84bdd2de119e1499`
+- output: `research/9_text/results/audit_sheet.csv` sha256 `c622c9a286db26d6ce9e564ba9b1019675a278e27a6fa1825a9bcebcfc5c1719`
