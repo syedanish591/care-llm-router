@@ -203,3 +203,8 @@ fresh label exists; collect fresh (calibration 1,000, test 1,000); certify once 
 question text was attached to the development-only branch). No certificate, threshold or label was produced or read; the
 fix (`text_data._frame` merges the question text for every set) is a bug fix, not a repeated certification. The frozen design,
 data and seeds are unchanged; the single certification runs once after the fix.
+
+**Erratum 2 (26 Nov 2026).** Item 2 of A10 says "stage 2 for every question". The implemented and certified policy is the one
+in `care_router/text_pipeline.py`: fast lanes are used at all three text targets (`two_stage_alphas` = 0.20, 0.25, 0.30), so only
+questions in the stage-1 band get the extra passes (mean 3.22, 3.09 and 2.79 small passes per question at 20%, 25%, 30% in the
+test run). Nothing was run differently from the frozen configuration; the sentence in A10 was imprecise.
