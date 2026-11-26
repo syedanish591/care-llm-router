@@ -197,3 +197,9 @@ Written before any fresh text question has been answered. It supersedes sections
 **Order of operations (unchanged from section 6).** Commit this amendment; timing dry run on the 30 reserved questions; train on
 all 1,200 development rows with variant "final"; write `frozen_config_text.json`; create `FROZEN` and tag `v5t-frozen` before any
 fresh label exists; collect fresh (calibration 1,000, test 1,000); certify once (`v5t-certified`); evaluate once; audit.
+
+**Erratum (26 Nov 2026, 11:40 IST).** The first certification attempt (11:24 IST) stopped with `KeyError: 'prompt'` inside
+`text_data.load_fresh`, before the label file was opened. Cause: a code error of ours introduced with A9 (the merge of the
+question text was attached to the development-only branch). No certificate, threshold or label was produced or read; the
+fix (`text_data._frame` merges the question text for every set) is a bug fix, not a repeated certification. The frozen design,
+data and seeds are unchanged; the single certification runs once after the fix.

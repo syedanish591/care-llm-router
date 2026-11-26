@@ -18,8 +18,9 @@ from devdata import rt_xi  # noqa: E402
 
 def _frame(rows, questions, short=None):
     d = pd.DataFrame(rows)
-    if short is not None:
-        d = d.merge(pd.DataFrame(short)[["qid", "short_g", "short_s"]], on="qid", how="inner").merge(questions[["qid", "prompt", "aliases"]], on="qid", how="left")
+    if short is not None:                                               # development: short answers kept in a separate file (A9)
+        d = d.merge(pd.DataFrame(short)[["qid", "short_g", "short_s"]], on="qid", how="inner")
+    d = d.merge(questions[["qid", "prompt", "aliases"]], on="qid", how="left")
     d["query"] = d["prompt"]; d["fmtk"] = "text"; d["format"] = "substring"
     d["B"] = d["B"].fillna(0).astype(int).astype(bool)
     for c in ("fail_stage1", "fail_stage2", "fail_rt", "small_loop"):
