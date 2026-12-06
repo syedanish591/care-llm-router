@@ -68,6 +68,17 @@ class TestRouterFilter(unittest.TestCase):
         self.assertTrue(small.calls)                               # v4 still answers locally (its own, uncertified rules)
 
 
+class TestUnavailableMessage(unittest.TestCase):
+    def test_large_only_question_without_key_does_not_blame_ollama(self):
+        from care_service.chat import chat_view
+        v = chat_view({"decision": "unavailable", "answered_by": None, "large_error": "GROQ_API_KEY not set",
+                       "lane": "skip_small (multiple choice not in the calibrated 4-option template)"}, "unsupported_mc",
+                      ["Shark", "Dolphin", "Trout"], question="Which is a mammal?")
+        self.assertIn("needs the large model", v["reply"])
+        self.assertIn("Groq key", v["reply"])
+        self.assertNotIn("Ollama", v["reply"])
+
+
 class TestNumericDisplay(unittest.TestCase):
     def test_conflicting_final_numbers_show_no_headline(self):
         from care_service.chat import chat_view

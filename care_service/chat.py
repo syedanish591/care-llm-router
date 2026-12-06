@@ -151,7 +151,11 @@ def chat_view(out, kind, opts, question=None):
     dec = out.get("decision")
     ans = out.get("answer")
     full = out.get("answer_text") or ""
-    if dec == "unavailable":
+    if dec == "unavailable" and str(out.get("lane") or "").startswith("skip_small"):
+        reply = ("This question needs the large model (CARE does not answer it on your computer), and the large model is "
+                 "not available right now. %s" % ("Start CARE with a Groq key to use it." if "not set" in str(out.get("large_error") or "")
+                                                 else "Please try again in a minute."))
+    elif dec == "unavailable":
         reply = "Sorry, neither the local model nor the large model is available right now. Please check that Ollama is running and try again."
     elif kind == "mc" and opts and ans in LET:
         reply = "%s) %s" % (ans, opts[LET.index(ans)])

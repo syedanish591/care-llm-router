@@ -6,7 +6,7 @@ import time
 import unittest
 
 LOG = os.path.join(tempfile.mkdtemp(), "req.jsonl")
-os.environ.update({"CARE_LOG": LOG, "CARE_REQUEST_TIMEOUT": "1.5", "CARE_MAX_CONCURRENT": "1", "CARE_QUEUE_WAIT": "0.3",
+os.environ.update({"CARE_ALLOWED_HOSTS": "127.0.0.1,localhost,testserver", "CARE_LOG": LOG, "CARE_REQUEST_TIMEOUT": "1.5", "CARE_MAX_CONCURRENT": "1", "CARE_QUEUE_WAIT": "0.3",
                    "CARE_BREAKER_FAILURES": "2", "CARE_BREAKER_COOLDOWN": "60", "CARE_NO_AUTOAPP": "1"})
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -134,6 +134,12 @@ class TestService(unittest.TestCase):
         finally:
             settings.API_KEY = None
 
+
+    # ---------------- host check (DNS-rebinding guard)
+    def test_unknown_host_is_rejected(self):
+        self.assertEqual(self.c.get("/targets").status_code, 200)
+        self.assertEqual(self.c.get("/targets", headers={"host": "attacker.example"}).status_code, 400)
+        self.assertEqual(self.c.post("/chat", json={"message": "What is 2+2?"}, headers={"host": "evil.test"}).status_code, 400)
 
     # ---------------- formatted answers
     def test_bundled_formatting_libraries_are_served(self):

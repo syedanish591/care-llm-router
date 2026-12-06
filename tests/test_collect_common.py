@@ -68,3 +68,39 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---- audit 2026-12: the checks above ran only as a script (python3 -m tests.test_collect_common); unittest and pytest
+# collected 0 tests from this file, so the graders behind every label were never part of the test suite.
+import unittest  # noqa: E402
+
+
+class TestGraders(unittest.TestCase):
+    def test_letter_cases(self):
+        for text, want in LETTER_CASES:
+            self.assertEqual(extract_letter(text), want, text)
+
+    def test_number_cases(self):
+        for text, want in NUMBER_CASES:
+            self.assertEqual(extract_number(text), want, text)
+
+    def test_score_answer_regressions(self):
+        self.assertEqual(old_extract_letter("Let me think. a triangle has three sides, so the answer is B"), "A")
+        self.assertTrue(score_answer("The answer is B", "B", "mc_letter"))
+        self.assertFalse(score_answer("", "B", "mc_letter"))
+        self.assertTrue(score_answer("12", "12.0", "numeric"))
+        self.assertTrue(score_answer("Jane saves $28 / $4 per week = 7 weeks.\nSo it takes 7 weeks to reach her goal of $60.", "7", "numeric"))
+        self.assertTrue(score_answer("The result of subtracting 273 from 246 is -27. That is a deficit of 27 units.", "-27", "numeric"))
+        self.assertTrue(score_answer("**H₂O**", "h2o", "factual"))
+        self.assertTrue(score_answer("It will take 3 hours 45 minutes for all 40 students.", "225", "numeric"))
+        self.assertFalse(score_answer("\\boxed{5} and then x is 7", "7", "numeric"))
+        self.assertFalse(score_answer("In 30 days they eat = 240 apples.", "150", "numeric"))
+
+    def test_lenient_numeric_grading_is_documented_behaviour(self):
+        # The numeric grader accepts ANY candidate final number (primary extraction, the last "... is N" statement, or
+        # an H-hours-M-minutes total). The number SHOWN to the user is the primary extraction only. Audit 2026-12:
+        # 107 of 1,639 development numeric labels are "correct" while the primary number is wrong; the chat page
+        # therefore shows no headline number when the candidates disagree (care_service.chat._ambiguous_number).
+        text = "The result of subtracting 273 from 246 is -27. That is a deficit of 27 units."
+        self.assertEqual(extract_number(text), "27")
+        self.assertTrue(score_answer(text, "-27", "numeric"))

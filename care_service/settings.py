@@ -16,6 +16,9 @@ QUOTA_COOLDOWN_S = _f("CARE_QUOTA_COOLDOWN", "3600")        # after a 'daily quo
 GROQ_DAILY_TOKEN_BUDGET = int(os.environ.get("CARE_GROQ_DAILY_BUDGET", "180000"))  # free tier is 200K / rolling 24 h
 LOG_PATH = os.environ.get("CARE_LOG", os.path.join(LOG_DIR, "care_requests.jsonl"))
 LOG_QUERY_TEXT = os.environ.get("CARE_LOG_QUERY_TEXT", "0") == "1"   # default: store only a hash + length
+# Host names the service answers to (DNS-rebinding guard for a service bound to this computer). Add a host name or IP
+# here when serving on a network, e.g. CARE_ALLOWED_HOSTS="127.0.0.1,localhost,my-mac.local".
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get("CARE_ALLOWED_HOSTS", "127.0.0.1,localhost,[::1]").split(",") if h.strip()]
 API_KEY = os.environ.get("CARE_API_KEY")                     # if set, clients must send header X-API-Key
 MAX_QUERY_CHARS = int(os.environ.get("CARE_MAX_QUERY_CHARS", "50000"))
 KEEP_WARM_S = _f("CARE_KEEP_WARM", "240")                    # ping the small model this often (Ollama unloads after 5 min idle); 0 = off

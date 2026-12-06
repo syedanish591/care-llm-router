@@ -27,6 +27,7 @@ from typing import List, Optional
 from fastapi import Body, FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
 
 from . import settings
@@ -293,6 +294,9 @@ def create_app(router=None, artifact_dir=None, warmup=True):
 
     app = FastAPI(title="CARE router", version="4.0.0", lifespan=lifespan,
                   description="Calibrated, risk-controlled escalation from a local small model to a large model.")
+    # Reject requests whose Host header is not this computer: a web page cannot reach the local API through DNS rebinding
+    # (which could spend the Groq quota or read /metrics and /monitor). Override with CARE_ALLOWED_HOSTS.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.ALLOWED_HOSTS)
     # Libraries the chat page uses to format answers (Markdown, maths, HTML sanitiser), bundled so it works offline.
     app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"),
                                      check_dir=False), name="static")
