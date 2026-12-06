@@ -5,8 +5,9 @@ PY=/usr/local/bin/python3
 PORT="${CARE_PORT:-8000}"
 URL="http://127.0.0.1:$PORT/"
 LOG="logs/service_console.log"
-# Model files: v4 router (artifacts/) until text answers are certified; the certified v5 router: CARE_ARTIFACTS=artifacts_v5f
-export CARE_ARTIFACTS="${CARE_ARTIFACTS:-artifacts}"
+# Model files: the certified v5 router (artifacts_v5f; loads the certified text component from artifacts_v5t).
+# The earlier, uncertified v4 router is still available: CARE_ARTIFACTS=artifacts
+export CARE_ARTIFACTS="${CARE_ARTIFACTS:-artifacts_v5f}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 mkdir -p logs
 echo "=============================================="

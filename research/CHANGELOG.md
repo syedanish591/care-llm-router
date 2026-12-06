@@ -52,3 +52,6 @@ Development results come from the 2,681 development questions; final results wil
   answers; grader checks now run as tests; DNS-rebinding host guard; accurate "large model unavailable" message; README.
 - Open, needs a decision: lenient numeric grading (107/1,639 dev labels "correct" while the shown number is wrong);
   v4 (uncertified) is still the default router.
+- 6 Dec, approved: `Start CARE.command` now serves the certified router (v5f + v5t). Questions outside the certified
+  populations (explanations; factual questions containing a number) get the text risk check and are labelled
+  "not covered by the error guarantee" (`CARE_OUTSIDE_POPULATION=risk_check`; `escalate` is the alternative).

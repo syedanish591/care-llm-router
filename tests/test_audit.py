@@ -46,19 +46,39 @@ class TestRouterFilter(unittest.TestCase):
         th = json.load(open(os.path.join(ROOT, "artifacts", "care_thresholds.json")))
         cert = dict(art); cert["certified_configuration"] = {"escalate_substring": True, "ignore_answer_type_override": True,
                                                               "escalate_novel": False}
-        text = {"bundle": {"cfg": {}, "knn": art["knn"], "models": {}}, "th": {"thresholds": {"0.2": {"text": {"threshold": 1.0}}}}}
+        text = CareRouter.load_text(os.path.join(ROOT, "artifacts_v5t"))      # the real certified text component
         s1, s2 = FakeSmall(text="The Beatles"), FakeSmall(text="The Beatles were the 1960s band.")
         return (CareRouter(cert, th, small=s1, large=FakeLarge(answer="The Beatles"), text=text), s1,
                 CareRouter(art, th, small=s2, large=FakeLarge(answer="The Beatles")), s2)
 
-    def test_certified_router_escalates_out_of_population_before_the_small_model(self):
+    def test_certified_router_escalates_out_of_population_when_configured(self):
+        from care_router import config
         r, small, _, _ = self._routers()
+        old, config.OUTSIDE_POPULATION = config.OUTSIDE_POPULATION, "escalate"
+        try:
+            out = r.route("Which 1960s band sang Yellow Submarine?", target=0.15)
+            self.assertIn("outside the certified populations", out["lane"])
+            out = r.route("Explain gradient descent", target=0.20)
+            self.assertIn("long-form", out["lane"])
+            self.assertFalse(out["covered"])
+            self.assertEqual(small.calls, [])
+            self.assertEqual(out["answered_by"], "large")
+        finally:
+            config.OUTSIDE_POPULATION = old
+
+    def test_uncovered_questions_get_the_text_risk_check_and_are_labelled(self):
+        from care_router import config
+        r, small, _, _ = self._routers()
+        self.assertEqual(config.OUTSIDE_POPULATION, "risk_check")
+        rule = r._rule_uncovered(0.15)
+        self.assertEqual(rule["uncovered_rule_from_target"], 0.20)            # strictest text threshold, never looser
         out = r.route("Which 1960s band sang Yellow Submarine?", target=0.15)
-        self.assertIn("outside the certified populations", out["lane"])
-        out = r.route("Explain gradient descent", target=0.20)
-        self.assertIn("long-form", out["lane"])
-        self.assertEqual(small.calls, [])
-        self.assertEqual(out["answered_by"], "large")
+        self.assertFalse(out["covered"])
+        self.assertEqual(out["outside_population"], "factual question containing a number")
+        self.assertEqual(out["format"], "text")
+        self.assertTrue(small.calls)                                            # answered (or checked) locally first
+        out = r.route("What is 17 * 23?", target=0.15)
+        self.assertTrue(out["covered"])
 
     def test_uncertified_router_answers_factual_number_questions_as_text(self):
         _, _, v4, small = self._routers()
@@ -77,6 +97,15 @@ class TestUnavailableMessage(unittest.TestCase):
         self.assertIn("needs the large model", v["reply"])
         self.assertIn("Groq key", v["reply"])
         self.assertNotIn("Ollama", v["reply"])
+
+
+class TestUncoveredNote(unittest.TestCase):
+    def test_local_answer_outside_population_is_labelled(self):
+        from care_service.chat import chat_view
+        v = chat_view({"decision": "keep_small", "answered_by": "small", "answer": "The Beatles.", "answer_text": "The Beatles.",
+                       "covered": False, "outside_population": "factual question containing a number"}, "text", None,
+                      question="Which 1960s band sang Yellow Submarine?")
+        self.assertTrue(any("not covered by the error guarantee" in n for n in v["notes"]))
 
 
 class TestNumericDisplay(unittest.TestCase):

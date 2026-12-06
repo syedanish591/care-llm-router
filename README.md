@@ -54,8 +54,9 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 | `CARE_MAX_CONCURRENT` | 2 | Simultaneous routings (Ollama is the bottleneck on 8 GB). |
 | `CARE_AUDIT_RATE` | 0 | Share of kept answers re-checked by the large model for drift monitoring. |
 | `CARE_LOG_QUERY_TEXT` | 0 | 1 = store query text in the log (default: hash and length only). |
+| `CARE_OUTSIDE_POPULATION` | `risk_check` | Questions outside the certified types: `risk_check` (local when confident, labelled uncovered) or `escalate`. |
 | `CARE_ALLOWED_HOSTS` | `127.0.0.1,localhost,[::1]` | Host names the service answers to (blocks DNS-rebinding access from web pages); add your machine's name to serve on a network. |
-| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. `Start CARE.command` serves the v4 router (`artifacts/`) by default; set `CARE_ARTIFACTS=artifacts_v5f` for the certified v5 router (multiple choice and numeric at 10/15/20%; short factual text at 20% via `artifacts_v5t`, which the router loads automatically; text at 10/15% goes to the large model). |
+| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. `Start CARE.command` serves the certified v5 router (`artifacts_v5f`) since 6 Dec 2026 (`CARE_ARTIFACTS=artifacts` for the old v4); set `CARE_ARTIFACTS=artifacts_v5f` for the certified v5 router (multiple choice and numeric at 10/15/20%; short factual text at 20% via `artifacts_v5t`, which the router loads automatically; text at 10/15% goes to the large model). |
 
 ## Operating notes
 - The guarantee holds while traffic resembles the calibration data. Watch `/monitor`; on an alert, label 100-300
@@ -64,8 +65,9 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 - Secrets: never commit `project-admin_accessKeys.csv` (listed in `.gitignore`); move it out of this folder and
   rotate any keys it contains. Rotate the Groq key used during development.
 - Decisions use the raw risk score; `risk_calibrated` in each answer is a display-only probability.
-- The default router (`artifacts/`, v4) is NOT certified: its thresholds predate the v5 protocol and it has no text model,
-  so the chat page's "at most X% wrong" applies only to the certified router (`CARE_ARTIFACTS=artifacts_v5f`).
-- The certified router answers locally only inside its certified populations (4-option multiple choice, calculations and
-  word problems, short factual questions); other questions, e.g. explanations or factual questions about a number, are
-  escalated (see `research/11_audit/AUDIT_REPORT.md`).
+- The v4 router (`artifacts/`) is NOT certified (thresholds predate the v5 protocol, no text model); the chat page's
+  "at most X% wrong" applies to the certified router, which `Start CARE.command` uses by default since 6 Dec 2026.
+- The guarantee covers 4-option multiple choice, calculations and word problems, and short factual questions. Other
+  questions (explanations, factual questions about a number) get a text risk check and are kept locally when it is
+  confident, labelled "not covered by the error guarantee"; set `CARE_OUTSIDE_POPULATION=escalate` to send them to the
+  large model instead.

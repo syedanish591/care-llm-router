@@ -180,6 +180,9 @@ def chat_view(out, kind, opts, question=None):
         notes.append("This question is unlike the ones CARE was calibrated on, so its error guarantee may not apply.")
     if kind == "numeric" and ans not in (None, "") and reply == "" and dec != "unavailable":
         notes.append("This answer states more than one possible final result, so no single number is shown. Check the working.")
+    if out.get("covered") is False and out.get("answered_by") == "small":
+        notes.append("This question is outside the types CARE is certified for (%s), so this answer from your computer is "
+                     "not covered by the error guarantee." % (out.get("outside_population") or "uncertified type"))
     if "could not be parsed" in w:
         notes.append("The large model's answer had an unusual format; see the full answer.")
     who = out.get("answered_by")
@@ -508,9 +511,9 @@ A) Venus  B) Mars  C) Jupiter  D) Saturn</span></button>
 
 <script>
 const $=id=>document.getElementById(id);
-const HINT={"0.10":"At most 10% wrong among answers kept on your computer. More questions go to the large model.",
-"0.15":"At most 15% wrong among answers kept on your computer.",
-"0.20":"At most 20% wrong among answers kept on your computer. Most questions stay local."};
+const HINT={"0.10":"At most 10% wrong among answers kept on your computer (multiple choice, maths, short facts). More questions go to the large model.",
+"0.15":"At most 15% wrong among answers kept on your computer (multiple choice, maths, short facts).",
+"0.20":"At most 20% wrong among answers kept on your computer (multiple choice, maths, short facts). Most questions stay local."};
 const SPLIT={"0.10":0.60,"0.15":0.72,"0.20":0.80};   // illustration only: how the ring divides at each setting
 const C=2*Math.PI*48;
 const STAGE={waiting:"Waiting for a free slot…",answering:"Answering on your computer…",

@@ -140,6 +140,19 @@ class CareRouter(object):
             return r
         return self.th["thresholds"][key][fmtk]
 
+    def _rule_uncovered(self, target):
+        """Questions outside the certified populations (CARE_OUTSIDE_POPULATION=risk_check): the text risk check with the
+        text threshold of the closest text target that is not looser than `target` (0.10 and 0.15 use 0.20). This is a
+        risk check, NOT a guarantee: these questions are not exchangeable with the text calibration questions."""
+        keys = sorted(float(k) for k in self.text["th"]["thresholds"])
+        pick = [k for k in keys if k >= target - 1e-9]
+        k = pick[0] if pick else keys[-1]
+        for tk, v in self.text["th"]["thresholds"].items():
+            if abs(float(tk) - k) <= 1e-9:
+                r = dict(v["text"]); r["uncovered_rule_from_target"] = k
+                return r
+        return {"skip_small_model": True, "threshold": None}
+
     def _risk(self, stage, fmtk, feats):
         if fmtk == "text":
             b = self.text["bundle"]; cols = b["cfg"][stage]
@@ -208,19 +221,25 @@ class CareRouter(object):
         # Serving population filter (audit 2026-12; research/11_audit/population_rules.py). A question with a digit is not
         # necessarily a calculation ("Which 1960s band ...?"); certified: outside both populations -> escalate;
         # uncertified (v4): answered as text instead of being parsed as a number.
+        uncovered = None
         if fmtk == "nonmc" and st["fmt"] == "numeric" and answer_type is None and not looks_quantitative(prompt):
+            st["fmt"] = "substring"                          # answered as text, never parsed as a number
             if self.certified:
-                res["lane"] = "skip_small (factual question containing a number: outside the certified populations)"
-                return self._escalate(res, st, use_large, second_opinion, t_start)
-            st["fmt"] = "substring"
+                uncovered = "factual question containing a number"
         if self.certified.get("escalate_substring") and fmtk == "nonmc" and st["fmt"] == "substring":
             if self.text is None:
                 res["lane"] = "skip_small (text-answer question: outside the certified population)"
                 return self._escalate(res, st, use_large, second_opinion, t_start)
-            if looks_long_form(prompt):
-                res["lane"] = "skip_small (explanation or long-form request: outside the certified text population)"
-                return self._escalate(res, st, use_large, second_opinion, t_start)
+            if uncovered is None and looks_long_form(prompt):
+                uncovered = "explanation or long-form request"
             fmtk = st["fmtk"] = res["format"] = "text"       # certified text answers (A7)
+        if self.certified:
+            res["covered"] = uncovered is None               # inside a certified population?
+        if uncovered:
+            res["outside_population"] = uncovered
+            if config.OUTSIDE_POPULATION == "escalate":
+                res["lane"] = "skip_small (%s: outside the certified populations)" % uncovered
+                return self._escalate(res, st, use_large, second_opinion, t_start)
 
         if fmtk == "unsupported":
             res["lane"] = "skip_small (multiple choice not in the calibrated 4-option template)"
@@ -228,7 +247,7 @@ class CareRouter(object):
         if len(prompt) > config.MAX_PROMPT_CHARS:
             res["lane"] = "skip_small (prompt too long for the small model)"
             return self._escalate(res, st, use_large, second_opinion, t_start)
-        rule = self._rule(target, fmtk, fast=fast)
+        rule = self._rule_uncovered(target) if uncovered else self._rule(target, fmtk, fast=fast)
         res["threshold"] = rule.get("threshold")
         res["fast_mode"] = bool(rule.get("fast_mode"))
         if rule.get("skip_small_model") or rule.get("threshold") is None:
