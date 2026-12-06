@@ -158,6 +158,25 @@ def _is_long_form(question, full):
     return len(f) > LONG_CHARS or (len(f) > 280 and bool(_STRUCTURED.search(f)))
 
 
+CONTACT_NOTE = ("The large model can't look things up, so addresses, phone numbers and links in this answer may be "
+                "invented. Check them on an official website.")
+_URL = re.compile(r"(?:https?://|\bwww\.)\S+", re.I)
+_EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
+_PHONE = re.compile(r"\+\d{1,3}[\s.-]?\(?\d[\d\s().-]{6,}\d"                       # +91 40 4003 8800
+                    r"|\b(?:phone|tel|telephone|mobile|call|contact(?: number)?|helpline|fax)\b[^\n\d]{0,25}\(?\d[\d\s().-]{6,}\d", re.I)
+_POSTAL = re.compile(r"\b(?:pin ?code|pincode|postal code|post ?code|zip(?: code)?)\b", re.I)
+_ADDRESS = re.compile(r"\b(?:full|street|postal|mailing|campus|office|registered|home) address\b|\baddress\s*[:|]"
+                      r"|\|\s*address\b|\bplot no\.?|\bp\.?o\.? box\b", re.I)      # not the verb ("to address this")
+
+
+def has_contact_details(text):
+    """Display only: True if an answer gives links, e-mail addresses, phone numbers, postal codes or a street address,
+    the details a model without web access is most likely to invent (e.g. a made-up campus address, 6 Dec 2026).
+    Plain large numbers ("299,792,458 m/s") do not count."""
+    t = text or ""
+    return any(r.search(t) for r in (_URL, _EMAIL, _PHONE, _POSTAL, _ADDRESS))
+
+
 def chat_view(out, kind, opts, question=None):
     dec = out.get("decision")
     ans = out.get("answer")
@@ -208,6 +227,8 @@ def chat_view(out, kind, opts, question=None):
                      "not covered by the error guarantee." % (out.get("outside_population") or "uncertified type"))
     if "could not be parsed" in w:
         notes.append("The large model's answer had an unusual format; see the full answer.")
+    if out.get("answered_by") == "large" and has_contact_details(full):
+        notes.append(CONTACT_NOTE)
     who = out.get("answered_by")
     show_full = bool(full.strip()) and full.strip() != reply.strip()
     if kind in ("mc", "unsupported_mc") and len(full.strip()) <= 3:   # a bare letter adds nothing to "B) Mars"

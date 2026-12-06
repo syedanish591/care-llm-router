@@ -147,3 +147,28 @@ class TestLeadSentence(unittest.TestCase):
                          "J.K. Rowling wrote the Harry Potter series.")
         self.assertEqual(_lead("J. K. Rowling wrote it. Seven books."), "J. K. Rowling wrote it.")
         self.assertEqual(_lead("The capital is Canberra. It was chosen in 1908."), "The capital is Canberra.")
+
+
+class TestContactDetailsWarning(unittest.TestCase):
+    AMITY = ("| Detail | Information |\n|---|---|\n| Full Address | Plot No. 24, Amity Knowledge Park, Shamirpet, "
+             "Hyderabad - 500078 |\n| Pin Code | 500078 |\n| Phone | +91 40 4003 8800 |\n| Website | https://www.amity.edu/hyderabad/ |")
+
+    def test_detects_contact_details(self):
+        from care_service.chat import has_contact_details as h
+        self.assertTrue(h(self.AMITY))
+        for t in ("See https://example.org for more.", "Visit www.example.org", "Mail info@example.org",
+                  "Call +1 (415) 555-0100.", "Phone: 040 2345 6789", "The pincode is 500108.", "Address: 10 Downing St.", "The campus address is Aerocity."):
+            self.assertTrue(h(t), t)
+        for t in ("The speed of light is 299,792,458 m/s.", "Canberra is the capital of Australia.",
+                  "The population was 1,428,627,663 in 2023.", "Mount Everest is 8,849 m tall.",
+                  "Attention layers address this problem by weighting tokens.", ""):
+            self.assertFalse(h(t), t)
+
+    def test_note_only_on_large_model_answers(self):
+        from care_service.chat import chat_view, CONTACT_NOTE
+        big = {"decision": "escalate", "answered_by": "large", "answer": self.AMITY, "answer_text": self.AMITY, "target": 0.15}
+        self.assertIn(CONTACT_NOTE, chat_view(big, "text", None, question="Where is Amity University Hyderabad?")["notes"])
+        plain = dict(big, answer="Canberra.", answer_text="The capital of Australia is Canberra.")
+        self.assertNotIn(CONTACT_NOTE, chat_view(plain, "text", None, question="Capital of Australia?")["notes"])
+        small = dict(big, decision="keep_small", answered_by="small")
+        self.assertNotIn(CONTACT_NOTE, chat_view(small, "text", None, question="Where is it?")["notes"])

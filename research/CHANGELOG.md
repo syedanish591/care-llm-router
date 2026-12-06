@@ -92,3 +92,9 @@ Development results come from the 2,681 development questions; final results wil
 - 6 Dec: "Did you mean" now also checks capitalised words ("Australio" → "Australia"); acronyms are skipped, and real
   names missing from the word list (Nvidia, Gandhi) show nothing because the model keeps them. 24-message live check in
   `research/12_helper/RESULTS.md`.
+- 6 Dec, owner request: large-model answers that give links, e-mail addresses, phone numbers, postal codes or a street
+  address get the note "The large model can't look things up, so addresses, phone numbers and links in this answer may
+  be invented." Reason: gpt-oss-120b invented a full address, PIN code, phone number and map link for Amity University
+  Hyderabad (opened 2025; real address Aerocity, Shamshabad 500108). Display only; the request to the large model,
+  routing and certificates are unchanged. Asking the large model not to invent details (changes the measured request)
+  is not done; it needs approval.
