@@ -55,6 +55,9 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 | `CARE_AUDIT_RATE` | 0 | Share of kept answers re-checked by the large model for drift monitoring. |
 | `CARE_LOG_QUERY_TEXT` | 0 | 1 = store query text in the log (default: hash and length only). |
 | `CARE_OUTSIDE_POPULATION` | `risk_check` | Questions outside the certified types: `risk_check` (local when confident, labelled uncovered) or `escalate`. |
+| `CARE_CACHE_TTL` | 0 | Repeat answers are kept in memory until CARE restarts (0); a number of seconds expires them sooner. Never written to disk. |
+| `CARE_REMEMBER_LARGE` | 1000 | Large-model answers remembered in memory until CARE restarts, so the same question is not sent to Groq twice (0 = off). |
+| `CARE_QUESTION_HELPER` | 0 | 1 = the chat page restates short or misspelt messages with the local model before routing and shows "Understood as …" with "Use my wording" (see `research/12_helper/RESULTS.md`). |
 | `CARE_ALLOWED_HOSTS` | `127.0.0.1,localhost,[::1]` | Host names the service answers to (blocks DNS-rebinding access from web pages); add your machine's name to serve on a network. |
 | `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. `Start CARE.command` serves the certified v5 router (`artifacts_v5f`) since 6 Dec 2026 (`CARE_ARTIFACTS=artifacts` for the old v4); set `CARE_ARTIFACTS=artifacts_v5f` for the certified v5 router (multiple choice and numeric at 10/15/20%; short factual text at 20% via `artifacts_v5t`, which the router loads automatically; text at 10/15% goes to the large model). |
 

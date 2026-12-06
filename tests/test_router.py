@@ -266,6 +266,16 @@ class TestRouter(unittest.TestCase):
         self.assertTrue(r["uncertain"])
         self.assertEqual(r["answer"], "B")                 # option-score argmax (B=0.85 in every order)
 
+    def test_remembered_large_answer_is_flagged(self):
+        big = FakeLarge(answer="B")
+        r = self.make(FakeSmall(text="I am not sure."), big).route(MCQ, target=0.15)
+        self.assertEqual(r["decision"], "escalate")
+        self.assertNotIn("large_cached", r)
+        big.answer = lambda p: ("B", 0.0, {"large_prompt_tokens": 0, "large_completion_tokens": 0, "large_cached": True})
+        r = self.make(FakeSmall(text="I am not sure."), big).route(MCQ, target=0.15)
+        self.assertTrue(r["large_cached"])
+        self.assertEqual(r["large_tokens"], 0)
+
     def test_second_opinion_warning(self):
         r = self.make(FakeSmall(text="I am not sure."), FakeLarge(answer="C", alt="D")).route(MCQ, target=0.15, second_opinion=True)
         self.assertIsNotNone(r["warning"])

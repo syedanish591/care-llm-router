@@ -136,3 +136,12 @@ class TestNumericDisplay(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLeadSentence(unittest.TestCase):
+    def test_initials_do_not_end_the_sentence(self):
+        from care_service.chat import _lead
+        self.assertEqual(_lead("J.K. Rowling wrote the Harry Potter series. It has seven books."),
+                         "J.K. Rowling wrote the Harry Potter series.")
+        self.assertEqual(_lead("J. K. Rowling wrote it. Seven books."), "J. K. Rowling wrote it.")
+        self.assertEqual(_lead("The capital is Canberra. It was chosen in 1908."), "The capital is Canberra.")

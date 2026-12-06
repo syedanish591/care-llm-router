@@ -33,6 +33,7 @@ from pydantic import BaseModel, Field
 from . import settings
 from .guards import CircuitBreaker, Metrics, TokenBudget
 from .chat import CHAT_PAGE, ChatRequest, chat_view, friendly_error
+from .helper import QuestionHelper, needs_rewrite
 from care_router.features import parse_free_text
 
 
@@ -72,7 +73,8 @@ def _md5(path):
 
 
 class AnswerCache(object):
-    """Exact-repeat cache: same normalised question + settings -> same routed answer (TTL, LRU)."""
+    """Exact-repeat cache: same normalised question + settings -> same routed answer (LRU; kept in memory until CARE
+    restarts, or for ttl_s seconds when ttl_s > 0)."""
 
     def __init__(self, size, ttl_s):
         import collections
@@ -90,7 +92,7 @@ class AnswerCache(object):
             return None
         with self._lock:
             v = self.data.get(k)
-            if v is None or time.time() - v[0] > self.ttl:
+            if v is None or (self.ttl > 0 and time.time() - v[0] > self.ttl):
                 self.data.pop(k, None)
                 self.misses += 1
                 return None
@@ -124,6 +126,7 @@ class Service(object):
                 os.makedirs(d, exist_ok=True)
         self.warmup_info = None
         self.cache = AnswerCache(settings.CACHE_SIZE, settings.CACHE_TTL_S)
+        self.helper = QuestionHelper()
         self.progress, self._progress_lock = {}, threading.Lock()
 
     # -- live progress for the chat page (display only)
@@ -176,7 +179,7 @@ class Service(object):
         if res:
             for k in ("format", "target", "lane", "decision", "answered_by", "risk_stage1", "risk_stage2", "risk_calibrated",
                       "composite", "threshold", "small_calls", "novel_query", "similarity", "fast_mode", "cached", "uncertain", "warning",
-                      "large_error", "small_error", "large_tokens", "timings", "router_version"):
+                      "large_error", "small_error", "large_tokens", "large_cached", "timings", "router_version"):
                 rec[k] = res.get(k)
         line = json.dumps(rec, default=str)
         with self._log_lock:
@@ -376,9 +379,18 @@ def create_app(router=None, artifact_dir=None, warmup=True):
         if not req.message or not req.message.strip():
             raise HTTPException(status_code=422, detail="Please type a question.")
         prompt, kind, _q, opts = parse_free_text(req.message)
+        interpreted = None
+        if settings.QUESTION_HELPER and not req.no_rewrite and kind == "text" and needs_rewrite(req.message):
+            s = svc()
+            s.set_progress(req.progress_id, "rewriting")
+            new = await asyncio.get_event_loop().run_in_executor(s.pool, s.helper.rewrite, req.message)
+            if new:
+                p2, k2, q2, o2 = parse_free_text(new)
+                if k2 == "text":                       # only a restated text question; never change the question type
+                    prompt, kind, _q, opts, interpreted = p2, k2, q2, o2, new
         ask_req = AskRequest(query=prompt, target=req.target,
                              answer_type={"numeric": "numeric", "text": "substring"}.get(kind),
-                             second_opinion=(kind == "mc"), use_large=True, fast=req.fast, progress_id=req.progress_id)
+                             second_opinion=(kind == "mc"), use_large=not req.local_only, fast=req.fast, progress_id=req.progress_id)
         try:
             out = await handle(ask_req)
         except HTTPException as e:
@@ -386,7 +398,9 @@ def create_app(router=None, artifact_dir=None, warmup=True):
         if isinstance(out, JSONResponse):
             code = out.status_code
             return JSONResponse(status_code=code, content={"error": friendly_error(code, None)})
-        return chat_view(out, kind, opts, question=_q)
+        view = chat_view(out, kind, opts, question=_q)
+        view["interpreted_as"] = interpreted
+        return view
 
     @app.get("/progress/{progress_id}", summary="Routing stage of a request that sent this progress_id (display only)")
     async def progress_of(progress_id: str, x_api_key: Optional[str] = Header(None)):
@@ -428,7 +442,8 @@ def create_app(router=None, artifact_dir=None, warmup=True):
         s = svc()
         m = s.metrics.snapshot()
         m.update(groq_tokens_24h=s.budget.used(), groq_circuit=s.breaker.info()["state"],
-                 cache={"hits": s.cache.hits, "misses": s.cache.misses, "entries": len(s.cache.data)})
+                 cache={"hits": s.cache.hits, "misses": s.cache.misses, "entries": len(s.cache.data)},
+                 remembered_large_answers=getattr(getattr(s.router, "large", None), "memo_hits", None))
         return m
 
     @app.get("/targets")

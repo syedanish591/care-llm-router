@@ -59,3 +59,20 @@ Development results come from the 2,681 development questions; final results wil
   (20%) instead of escalating, and the answer states that it is covered at 20% (`certified_target`);
   `CARE_TEXT_BELOW_MIN=escalate` restores escalation. Reason: on development data a 15% text certificate would keep about
   2% of questions (Phi-3-mini answers about 59% of TriviaQA correctly), so certifying text at 15% would not help.
+
+## 2026-12-06 · Chat options: keep on my computer, remembered answers, question helper (serving only)
+- No change to certificates, thresholds, risk scores, artifacts or reported results. The router code only gains a
+  display flag (`large_cached`).
+- "Keep on my computer" (chat switch, `local_only`): sends the question with `use_large=False`. Answers CARE would
+  escalate come from the local model, labelled "not covered by the error guarantee"; kept answers are unchanged.
+- Remembered answers: the large-model client remembers answers (and second opinions) in memory, LRU 1,000, until CARE
+  restarts; a repeat uses no Groq call or tokens and is labelled "Remembered from earlier in this session". The
+  exact-repeat answer cache now also lasts until restart (`CARE_CACHE_TTL=0`). Nothing is written to disk.
+- Question helper (`CARE_QUESTION_HELPER`, off by default): the local model restates short or misspelt text messages,
+  with a check that every content word of the message survives (it rejected "who developed navidia" → "Who developed
+  NeoVim?"). Live check, 32 ad-hoc short phrases, Balanced, Fast replies: the route changed for 3 (1 kept locally
+  instead of escalated, 2 escalated instead of kept), so it does not reduce escalations; it is left off.
+  Phi-3-mini cannot correct names it does not know ("navidia") and does not know Amity University Hyderabad, which is
+  why those escalate however they are phrased. Files: `research/12_helper/`.
+- Display fix: a short answer starting "J.K. Rowling …" was cut to "J.K." (initials ended the sentence).
+- Tests: 131 pass (new: `tests/test_helper.py`, service and router tests for the three options).

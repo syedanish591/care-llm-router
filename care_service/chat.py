@@ -12,6 +12,8 @@ class ChatRequest(BaseModel):
     target: Optional[float] = Field(None, description="0.10 most accurate, 0.15 balanced (default), 0.20 most local")
     fast: bool = Field(True, description="Fast replies: skip the extra local checks; unsure questions go straight to the large model")
     progress_id: Optional[str] = Field(None, max_length=64, description="Optional id to poll GET /progress/{id} while waiting")
+    local_only: bool = Field(False, description="Keep on my computer: never send this question to the large model")
+    no_rewrite: bool = Field(False, description="Use my wording: skip the question helper that tidies short or misspelt questions")
 
 
 KIND_LABEL = {"mc": "Multiple choice", "numeric": "Math / number", "text": "Text question",
@@ -55,9 +57,15 @@ def _why(out):
         if lane.startswith("fast_escalate"):
             return "CARE kept the local answer; at this setting its risk was still within the error budget."
         return "The local model double-checked itself (3 extra tries) and passed CARE's risk check."
+    if dec in ("fallback_small", "unavailable") and _local_only(out):
+        return "The local model looked unsure. CARE would normally ask the large model, but you chose to keep this question on your computer."
     if dec in ("escalate", "fallback_small", "unavailable"):
         return "The local model looked unsure, so CARE sent the question to the large model."
     return ""
+
+
+def _local_only(out):
+    return "disabled" in str(out.get("large_error") or "")
 
 
 def _risk_note(out):
@@ -85,7 +93,7 @@ def _lead(text):
     for m in re.finditer(r"[.!?](?=\s+[\"'(“A-Z0-9])", s):
         word = re.findall(r"([A-Za-z.]+)$", s[:m.start()])
         w = word[0].lower().strip(".") if word else ""
-        if w in _ABBR or (len(w) == 1 and w.isalpha()):   # abbreviation or an initial (J. K. Rowling)
+        if w in _ABBR or re.match(r"^(?:[a-z]\.)*[a-z]$", w):   # abbreviation or initials (J. K. Rowling, J.K. Rowling)
             continue
         return s[:m.end()].strip()
     return s.strip()
@@ -151,7 +159,13 @@ def chat_view(out, kind, opts, question=None):
     dec = out.get("decision")
     ans = out.get("answer")
     full = out.get("answer_text") or ""
-    if dec == "unavailable" and str(out.get("lane") or "").startswith("skip_small"):
+    if dec == "unavailable" and _local_only(out):
+        reply = ("No answer: you chose to keep this question on your computer, and CARE does not answer it locally. "
+                 "Turn off \u201cKeep on my computer\u201d to send it to the large model."
+                 if str(out.get("lane") or "").startswith("skip_small") else
+                 "No answer: the local model could not answer, and you chose to keep this question on your computer. "
+                 "Turn off \u201cKeep on my computer\u201d to try the large model.")
+    elif dec == "unavailable" and str(out.get("lane") or "").startswith("skip_small"):
         reply = ("This question needs the large model (CARE does not answer it on your computer), and the large model is "
                  "not available right now. %s" % ("Start CARE with a Groq key to use it." if "not set" in str(out.get("large_error") or "")
                                                  else "Please try again in a minute."))
@@ -171,7 +185,10 @@ def chat_view(out, kind, opts, question=None):
     else:
         reply = str(ans if ans not in (None, "") else full).strip()
     notes = []
-    if dec == "fallback_small":
+    if dec == "fallback_small" and _local_only(out):
+        notes.append("Kept on your computer at your request. CARE would normally send this question to the large model, so this "
+                     "answer is not covered by the error guarantee. Please double-check it.")
+    elif dec == "fallback_small":
         notes.append("The large model was unavailable, so this answer comes from the local model only. Please double-check it.")
     w = str(out.get("warning") or "")
     if w.startswith("verify this"):
@@ -226,6 +243,8 @@ def chat_view(out, kind, opts, question=None):
         "target": out.get("target"),
         "seconds": out.get("latency_s"),
         "cached": bool(out.get("cached")),
+        "remembered": bool(out.get("large_cached")) or (bool(out.get("cached")) and who == "large"),
+        "local_only": _local_only(out),
         "details": {k: out.get(k) for k in ("decision", "lane", "fast_mode", "risk_calibrated", "risk_stage1", "risk_stage2", "threshold", "small_calls",
                                             "request_id", "model_fingerprint")},
     }
@@ -327,8 +346,12 @@ textarea::placeholder{color:var(--haze)}
 .fast{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--ink2);font-size:13px;font-weight:600;color:var(--haze)}
 .fast[aria-pressed="true"]{color:var(--text);border-color:var(--lagoon);background:var(--lagoon-dim)}
 .fast svg{color:var(--haze)}.fast[aria-pressed="true"] svg{color:var(--lagoon)}
+.understood{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 8px;font-size:13.5px;color:var(--haze)}
+.understood q{color:var(--soft);font-style:normal;quotes:"\201C" "\201D"}
+.understood button{border:0;background:none;padding:0;color:var(--lagoon);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.understood button:disabled{color:var(--haze);text-decoration:none;cursor:default}
 .tools .grow{flex:1}
-.send{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:var(--lagoon);color:#06231f}
+.send{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:50%;border:0;background:var(--lagoon);color:#06231f}
 .send:hover{filter:brightness(1.08)}.send:disabled{opacity:.4;cursor:default}
 .hint{margin:9px 4px 0;font-size:12.5px;color:var(--haze);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -429,6 +452,7 @@ details .prose{padding:4px 2px 14px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 20 20"><path d="M4.5 5.5h11v7h-11zM2.5 15h15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 20 20"><path d="M11 2 4.5 11H10l-1 7 6.5-9H10z" fill="currentColor"/></symbol>
   <symbol id="i-down" viewBox="0 0 20 20"><path d="m5.5 8 4.5 4.5L14.5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="i-menu" viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
@@ -498,6 +522,8 @@ details .prose{padding:4px 2px 14px}
         </div>
         <button type="button" class="fast" id="fast" aria-pressed="true" title="Skip the extra local checks; unsure questions go straight to the large model">
           <svg width="16" height="16"><use href="#i-bolt"/></svg>Fast replies</button>
+        <button type="button" class="fast" id="local" aria-pressed="false" title="Never send questions to the large model. Answers CARE would normally escalate are shown with a warning.">
+          <svg width="16" height="16"><use href="#i-laptop"/></svg>Keep on my computer</button>
         <span class="grow"></span>
         <button class="send" id="send" type="submit" aria-label="Ask"><svg width="20" height="20"><use href="#i-up"/></svg></button>
       </div>
@@ -521,9 +547,9 @@ const HINT={"0.10":"At most 10% wrong among multiple-choice and maths answers ke
 "0.20":"At most 20% wrong among answers kept on your computer (multiple choice, maths, short facts). Most questions stay local."};
 const SPLIT={"0.10":0.60,"0.15":0.72,"0.20":0.80};   // illustration only: how the ring divides at each setting
 const C=2*Math.PI*48;
-const STAGE={waiting:"Waiting for a free slot…",answering:"Answering on your computer…",
+const STAGE={rewriting:"Understanding your question…",waiting:"Waiting for a free slot…",answering:"Answering on your computer…",
   checking:"Double-checking: 3 more tries on your computer…",large:"Asking the large model…"};
-let target="0.15",fast=true,asked=0,kept=0,large=0,busy=false;
+let target="0.15",fast=true,localOnly=false,asked=0,kept=0,large=0,busy=false;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
 function svgUse(id,w){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("width",w);s.setAttribute("height",w);
   const u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href",id);s.appendChild(u);return s;}
@@ -535,12 +561,14 @@ function svgUse(id,w){const s=document.createElementNS("http://www.w3.org/2000/s
 function ring(){const k=SPLIT[target]*C,gap=6;$("arcK").setAttribute("stroke-dasharray",(k-gap)+" "+C);
   $("arcE").setAttribute("stroke-dasharray",(C-k-gap)+" "+C);$("arcE").setAttribute("stroke-dashoffset",-k);
   $("ringtxt").textContent=Math.round(parseFloat(target)*100)+"%";}
-function setTarget(b){[...$("seg").children].forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false"));target=b.dataset.t;$("seghint").textContent=HINT[target];ring();}
+function setTarget(b){[...$("seg").children].forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false"));target=b.dataset.t;hint();ring();}
+function hint(){$("seghint").textContent=localOnly?"Keep on my computer is on: nothing is sent to the large model, and answers CARE would normally escalate come with a warning.":HINT[target];}
 $("seg").onclick=e=>{const b=e.target.closest("button");if(b)setTarget(b);};
 $("seg").onkeydown=e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const bs=[...$("seg").children];
   let i=bs.findIndex(b=>b.getAttribute("aria-checked")==="true")+(e.key==="ArrowRight"?1:-1);i=(i+bs.length)%bs.length;setTarget(bs[i]);bs[i].focus();};
 setTarget($("seg").querySelector('[aria-checked="true"]'));
 $("fast").onclick=()=>{fast=!fast;$("fast").setAttribute("aria-pressed",String(fast));};
+$("local").onclick=()=>{localOnly=!localOnly;$("local").setAttribute("aria-pressed",String(localOnly));hint();};
 
 /* status */
 async function health(){try{const h=await (await fetch("/health")).json();
@@ -608,14 +636,19 @@ function headline(d){
   if(d.choice){const h=el("div","reply choice");h.append(el("span","letter",d.choice.letter),mdInline(d.choice.text,"opt"));return h;}
   if(d.question_type==="Math / number"&&/^-?[\d.,\/ ]+$/.test(String(d.reply||"").trim())){const h=el("div","reply number");h.textContent=d.reply;return h;}
   return mdInline(d.reply,"reply");}
-function render(wrap,d,pip){const who=d.answered_by==="small"?"small":d.answered_by==="large"?"large":"none";
+function render(wrap,d,pip,text){const who=d.answered_by==="small"?"small":d.answered_by==="large"?"large":"none";
   wrap.innerHTML="";wrap.appendChild(markSvg(who,false));const box=el("div","ans");
   box.appendChild(el("div","route "+who,who==="small"?"Answered on your computer":who==="large"?"Answered by the large model":"No answer"));
+  if(d.interpreted_as){const u=el("div","understood");u.append(el("span",null,"Understood as"),el("q",null,d.interpreted_as));
+    const b=el("button",null,"Use my wording");b.type="button";b.title="Ask again exactly as you typed it";
+    b.onclick=()=>{if(busy)return;b.disabled=true;ask({text:text,noRewrite:true});};u.appendChild(b);box.appendChild(u);}
   const h=headline(d);if(h)box.appendChild(h);
   if(d.layout==="long"&&d.body)box.appendChild(md(d.body,"prose long"));
   const m=el("div","meta");if(d.question_type)m.appendChild(el("span",null,d.question_type));
   if(d.target!=null)m.appendChild(el("span",null,"Target "+Math.round(d.target*100)+"%"));
-  if(d.seconds!=null)m.appendChild(el("span",null,d.seconds.toFixed(1)+" s"+(d.cached?", repeat":"")));box.appendChild(m);
+  if(d.seconds!=null)m.appendChild(el("span",null,d.seconds.toFixed(1)+" s"+(d.cached&&!d.remembered?", repeat":"")));
+  if(d.remembered)m.appendChild(el("span",null,"Remembered from earlier in this session"));
+  if(d.local_only)m.appendChild(el("span",null,"Kept on your computer"));box.appendChild(m);
   (d.notes||[]).forEach(t=>box.appendChild(el("div","note",t)));
   const more=el("div","more");
   const body=d.layout==="long"?null:(d.body||d.full_answer);
@@ -626,8 +659,8 @@ function render(wrap,d,pip){const who=d.answered_by==="small"?"small":d.answered
   if(who==="small"){kept++;pip.classList.add("small");}else if(who==="large"){large++;pip.classList.add("large");}tally();}
 function fail(wrap,text){wrap.innerHTML="";wrap.appendChild(markSvg("none",false));const box=el("div");box.appendChild(el("div","route none","No answer"));
   box.appendChild(el("div","note",text));wrap.appendChild(box);}
-async function ask(){const text=q.value.trim();if(!text||busy)return;busy=true;$("send").disabled=true;
-  document.body.classList.add("chatting");q.value="";grow();
+async function ask(again){const text=again?again.text:q.value.trim();if(!text||busy)return;busy=true;$("send").disabled=true;
+  document.body.classList.add("chatting");if(!again){q.value="";grow();}
   const qn=el("div","q",text);$("log").appendChild(qn);const pip=addHist(text,qn);
   const wrap=el("div","a");wrap.appendChild(markSvg("small",true));const th=el("div","thinking");
   const lbl=el("span",null,"Starting…"),secs=el("span","secs","");th.append(el("i"),el("i"),el("i"),lbl,secs);
@@ -636,8 +669,8 @@ async function ask(){const text=q.value.trim();if(!text||busy)return;busy=true;$
   const t0=Date.now();let stage="";
   const tick=setInterval(()=>{secs.textContent=Math.floor((Date.now()-t0)/1000)+" s";},250);
   const poll=setInterval(async()=>{try{const p=await (await fetch("/progress/"+pid)).json();if(p.stage&&STAGE[p.stage]&&p.stage!==stage){stage=p.stage;lbl.textContent=STAGE[stage];}}catch(e){}},500);
-  try{const r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,target:parseFloat(target),fast:fast,progress_id:pid})});
-    const d=await r.json();if(!r.ok||d.error)fail(wrap,d.error||d.detail||"The request failed. Try again.");else render(wrap,d,pip);}
+  try{const r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,target:parseFloat(target),fast:fast,local_only:localOnly,no_rewrite:!!(again&&again.noRewrite),progress_id:pid})});
+    const d=await r.json();if(!r.ok||d.error)fail(wrap,d.error||d.detail||"The request failed. Try again.");else render(wrap,d,pip,text);}
   catch(e){fail(wrap,"CARE isn't reachable. Check that the CARE window is still open, then try again.");}
   clearInterval(tick);clearInterval(poll);
   busy=false;$("send").disabled=false;q.focus();qn.scrollIntoView({behavior:"smooth",block:"start"});health();}

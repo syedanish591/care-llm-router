@@ -7,7 +7,8 @@ import unittest
 
 LOG = os.path.join(tempfile.mkdtemp(), "req.jsonl")
 os.environ.update({"CARE_ALLOWED_HOSTS": "127.0.0.1,localhost,testserver", "CARE_LOG": LOG, "CARE_REQUEST_TIMEOUT": "1.5", "CARE_MAX_CONCURRENT": "1", "CARE_QUEUE_WAIT": "0.3",
-                   "CARE_BREAKER_FAILURES": "2", "CARE_BREAKER_COOLDOWN": "60", "CARE_NO_AUTOAPP": "1"})
+                   "CARE_BREAKER_FAILURES": "2", "CARE_BREAKER_COOLDOWN": "60", "CARE_NO_AUTOAPP": "1",
+                   "CARE_QUESTION_HELPER": "0"})   # the helper would call the real local model; tests switch it on with a fake
 
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -47,6 +48,9 @@ class FakeRouter(object):
         if self.mode == "mc":
             return {"decision": "keep_small", "answered_by": "small", "answer": "B", "answer_text": "B", "format": "mc",
                     "lane": "fast_keep", "small_calls": 2}
+        if self.mode == "large_memo":
+            return {"decision": "escalate", "answered_by": "large", "answer": "Canberra", "answer_text": "Canberra", "format": "nonmc",
+                    "lane": "full -> escalate", "large_tokens": 0, "large_cached": True}
         if self.mode == "large":
             return {"decision": "escalate", "answered_by": "large", "answer": "4", "format": "nonmc", "lane": "full -> escalate",
                     "large_tokens": 1200}
@@ -240,6 +244,71 @@ class TestService(unittest.TestCase):
         self.c.post("/chat", json={"message": "What is 9*8?", "fast": False})
         self.assertFalse(self.r.calls[-1]["fast"])
 
+
+    def test_chat_keep_on_my_computer(self):
+        self.c.post("/chat", json={"message": "What is 7*6?"})
+        self.assertTrue(self.r.calls[-1]["use_large"])                  # default: the large model may be used
+        self.r.mode = "large_fail"
+        d = self.c.post("/chat", json={"message": "What is 7*7?", "local_only": True}).json()
+        self.assertFalse(self.r.calls[-1]["use_large"])
+        self.assertTrue(d["local_only"])
+        self.assertTrue(any("Kept on your computer at your request" in n for n in d["notes"]))
+        self.assertTrue(any("not covered by the error guarantee" in n for n in d["notes"]))
+        self.assertNotIn("unavailable", " ".join(d["notes"]))
+        self.assertIn("you chose to keep this question on your computer", d["why"])
+        self.assertEqual(self.c.get("/metrics").json()["groq_circuit"], "closed")   # not counted as a Groq failure
+
+    def test_chat_keep_on_my_computer_unsupported(self):
+        from care_service.chat import chat_view
+        v = chat_view({"decision": "unavailable", "answered_by": None, "lane": "skip_small (multiple choice not in 4-option form)",
+                       "large_error": "large model disabled for this request"}, "unsupported_mc", ["a", "b", "c"])
+        self.assertIn("Keep on my computer", v["reply"])
+        self.assertNotIn("Groq", v["reply"])
+
+    def test_chat_question_helper(self):
+        from unittest import mock
+        from care_service.helper import QuestionHelper
+        with mock.patch.object(settings, "QUESTION_HELPER", True), \
+                mock.patch.object(QuestionHelper, "_call", return_value="Where is Amity University Hyderabad located?") as call:
+            d = self.c.post("/chat", json={"message": "amity university hyd"}).json()
+            self.assertEqual(d["interpreted_as"], "Where is Amity University Hyderabad located?")
+            self.assertIn("Where is Amity University Hyderabad located?", self.r.calls[-1]["query"])
+            self.assertEqual(self.r.calls[-1]["answer_type"], "substring")
+            d = self.c.post("/chat", json={"message": "amity university hyd", "no_rewrite": True}).json()   # "Use my wording"
+            self.assertIsNone(d["interpreted_as"])
+            self.assertIn("amity university hyd", self.r.calls[-1]["query"])
+            n = call.call_count
+            d = self.c.post("/chat", json={"message": "Who wrote Hamlet?"}).json()   # a clear question is not restated
+            self.assertIsNone(d["interpreted_as"])
+            self.assertEqual(call.call_count, n)
+            self.c.post("/chat", json={"message": "What is 2+2?"})                      # maths and multiple choice never are
+            self.c.post("/chat", json={"message": "Which planet?\nA) Venus\nB) Mars\nC) Jupiter\nD) Saturn"})
+            self.assertEqual(call.call_count, n)
+        with mock.patch.object(settings, "QUESTION_HELPER", True), \
+                mock.patch.object(QuestionHelper, "_call", return_value="What is 12 times 3?"):
+            d = self.c.post("/chat", json={"message": "twelve threes"}).json()       # restatement would change the type: ignored
+            self.assertIsNone(d["interpreted_as"])
+
+    def test_chat_remembered_large_answer(self):
+        self.r.mode = "large_memo"
+        d = self.c.post("/chat", json={"message": "What is the capital of Australia?"}).json()
+        self.assertTrue(d["remembered"])
+        self.r.mode = "large"
+        d = self.c.post("/chat", json={"message": "What is the capital of Peru?"}).json()
+        self.assertFalse(d["remembered"])
+        d = self.c.post("/chat", json={"message": "What is the capital of Peru?"}).json()
+        self.assertTrue(d["cached"] and d["remembered"])                # a repeat of a large-model answer
+
+    def test_cache_keeps_answers_until_restart(self):
+        from care_service.app import AnswerCache
+        c = AnswerCache(5, 0)
+        c.put("k", {"decision": "keep_small", "answer": "4"})
+        time.sleep(0.01)
+        self.assertEqual(c.get("k")["answer"], "4")
+        c = AnswerCache(5, 0.001)
+        c.put("k", {"decision": "keep_small", "answer": "4"})
+        time.sleep(0.01)
+        self.assertIsNone(c.get("k"))
 
     def test_monitor_endpoint(self):
         self.c.post("/ask", json={"query": "q"})

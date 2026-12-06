@@ -426,6 +426,8 @@ class CareRouter(object):
                     ans = str(text).strip()
                 res.update(decision="escalate", answered_by="large", answer_text=text, answer=ans,
                            large_tokens=(ex.get("large_prompt_tokens") or 0) + (ex.get("large_completion_tokens") or 0))
+                if ex.get("large_cached"):
+                    res["large_cached"] = True          # same question already answered by the large model since CARE started
                 if ans is None:
                     res["warning"] = "large model answered but the answer could not be parsed; see answer_text"
                 if second_opinion and fmtk == "mc":
