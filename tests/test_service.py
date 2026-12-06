@@ -135,6 +135,53 @@ class TestService(unittest.TestCase):
             settings.API_KEY = None
 
 
+    # ---------------- formatted answers
+    def test_bundled_formatting_libraries_are_served(self):
+        for path in ("/static/vendor/marked.min.js", "/static/vendor/purify.min.js", "/static/vendor/katex/katex.min.js",
+                     "/static/vendor/katex/katex.min.css", "/static/vendor/katex/fonts/KaTeX_Main-Regular.woff2"):
+            self.assertEqual(self.c.get(path).status_code, 200, path)
+        page = self.c.get("/").text
+        self.assertIn("/static/vendor/marked.min.js", page)
+        self.assertNotIn("cdn.", page)                                       # nothing is fetched from the internet
+
+    def test_chat_layout_per_question_type(self):
+        from care_service.chat import chat_view
+        long_md = "## Gradient descent\n\nUpdate \\(\\theta\\):\n\n- step one\n- step two\n" + "More detail. " * 60
+        v = chat_view({"decision": "escalate", "answer": long_md, "answer_text": long_md, "answered_by": "large"}, "text", None,
+                      question="explain gradient descent")
+        self.assertEqual(v["layout"], "long")
+        self.assertEqual(v["body"], long_md)
+        self.assertFalse(v["reply"].startswith("#"))                         # never a title as the one-line answer
+        v = chat_view({"decision": "keep_small", "answer": "The capital is Delhi. More.", "answer_text": "The capital is Delhi. More.",
+                       "answered_by": "small"}, "text", None, question="What is the capital of India")
+        self.assertEqual((v["layout"], v["reply"], v["body_label"]), ("short", "The capital is Delhi.", "Full answer"))
+        v = chat_view({"decision": "keep_small", "answer": "8", "answer_text": "4 x $3 = $12, so $20 - $12 = $8.", "answered_by": "small"},
+                      "numeric", None, question="change?")
+        self.assertEqual((v["layout"], v["reply"], v["body_label"]), ("short", "8", "Working"))
+        v = chat_view({"decision": "keep_small", "answer": "B", "answer_text": "B", "answered_by": "small"}, "mc",
+                      ["Venus", "Mars", "Jupiter", "Saturn"], question="red planet?")
+        self.assertEqual(v["choice"], {"letter": "B", "text": "Mars"})
+        self.assertIsNone(v["body"])
+
+    # ---------------- live progress (display only)
+    def test_progress_is_reported_and_does_not_change_the_answer(self):
+        from care_router import progress
+        seen = []
+        orig = self.r.route
+
+        def route(*a, **k):
+            seen.append(getattr(progress._local, "fn", None) is not None)
+            progress.emit("answering")
+            return orig(*a, **k)
+        self.r.route = route
+        d = self.c.post("/chat", json={"message": "What is 2+2?", "progress_id": "p-1"}).json()
+        self.assertEqual(d["reply"], "4")
+        self.assertEqual(self.c.get("/progress/p-1").json()["stage"], "done")
+        self.assertEqual(self.c.get("/progress/never-sent").json()["stage"], "unknown")
+        d2 = self.c.post("/chat", json={"message": "What is 3+3?"}).json()      # no progress_id: no listener
+        self.assertEqual(d2["reply"], "4")
+        self.assertEqual(seen, [True, False])
+
     # ---------------- simple chat front-end
     def test_home_page(self):
         r = self.c.get("/")

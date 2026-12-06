@@ -26,6 +26,7 @@ from typing import List, Optional
 
 from fastapi import Body, FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import settings
@@ -58,6 +59,7 @@ class AskRequest(BaseModel):
     second_opinion: bool = Field(False, description="For escalated MC, ask a second large model and warn on disagreement")
     use_large: bool = Field(True, description="Allow escalation to the large model")
     fast: bool = Field(False, description="Fast mode: for non-MC questions skip the 3 extra checks; unsure -> large model (own calibrated thresholds)")
+    progress_id: Optional[str] = Field(None, max_length=64, description="Optional: poll GET /progress/{progress_id} to see the routing stage while waiting (display only)")
 
 
 def _md5(path):
@@ -121,6 +123,19 @@ class Service(object):
                 os.makedirs(d, exist_ok=True)
         self.warmup_info = None
         self.cache = AnswerCache(settings.CACHE_SIZE, settings.CACHE_TTL_S)
+        self.progress, self._progress_lock = {}, threading.Lock()
+
+    # -- live progress for the chat page (display only)
+    def set_progress(self, pid, stage):
+        if not pid:
+            return
+        now = time.time()
+        with self._progress_lock:
+            if len(self.progress) > 200:                          # forget entries older than 10 minutes
+                for k in [k for k, v in self.progress.items() if now - v["t"] > 600]:
+                    self.progress.pop(k, None)
+            first = self.progress.get(pid, {}).get("started", now)
+            self.progress[pid] = {"stage": stage, "t": now, "started": first}
 
     # -- Groq guard decisions
     def large_allowed_peek(self):
@@ -228,11 +243,16 @@ class Service(object):
 
     def run_route(self, req, use_large):
         """Runs in a worker thread; holds a concurrency slot for the whole routing, even if the client timed out."""
+        from care_router import progress
+        pid = getattr(req, "progress_id", None)
+        progress.set_listener((lambda stage: self.set_progress(pid, stage)) if pid else None)
         try:
             return self.router.route(query=req.query, question=req.question, options=req.options, target=req.target,
                                      answer_type=req.answer_type, use_large=use_large,
                                      second_opinion=req.second_opinion, fast=req.fast)
         finally:
+            progress.set_listener(None)
+            self.set_progress(pid, "done")
             self.slots.release()
 
 
@@ -273,6 +293,9 @@ def create_app(router=None, artifact_dir=None, warmup=True):
 
     app = FastAPI(title="CARE router", version="4.0.0", lifespan=lifespan,
                   description="Calibrated, risk-controlled escalation from a local small model to a large model.")
+    # Libraries the chat page uses to format answers (Markdown, maths, HTML sanitiser), bundled so it works offline.
+    app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"),
+                                     check_dir=False), name="static")
 
     def svc():
         return state["svc"]
@@ -301,6 +324,7 @@ def create_app(router=None, artifact_dir=None, warmup=True):
             s.metrics.record(hit, lat, event="cache_hits")
             s.log(rid, req, hit, lat, error=None)
             return hit
+        s.set_progress(getattr(req, "progress_id", None), "waiting")
         got = await loop.run_in_executor(s.pool, lambda: s.slots.acquire(timeout=settings.QUEUE_WAIT_S))
         if not got:
             s.metrics.record(event="rejected_busy")
@@ -350,7 +374,7 @@ def create_app(router=None, artifact_dir=None, warmup=True):
         prompt, kind, _q, opts = parse_free_text(req.message)
         ask_req = AskRequest(query=prompt, target=req.target,
                              answer_type={"numeric": "numeric", "text": "substring"}.get(kind),
-                             second_opinion=(kind == "mc"), use_large=True, fast=req.fast)
+                             second_opinion=(kind == "mc"), use_large=True, fast=req.fast, progress_id=req.progress_id)
         try:
             out = await handle(ask_req)
         except HTTPException as e:
@@ -358,7 +382,15 @@ def create_app(router=None, artifact_dir=None, warmup=True):
         if isinstance(out, JSONResponse):
             code = out.status_code
             return JSONResponse(status_code=code, content={"error": friendly_error(code, None)})
-        return chat_view(out, kind, opts)
+        return chat_view(out, kind, opts, question=_q)
+
+    @app.get("/progress/{progress_id}", summary="Routing stage of a request that sent this progress_id (display only)")
+    async def progress_of(progress_id: str, x_api_key: Optional[str] = Header(None)):
+        check_key(x_api_key)
+        p = svc().progress.get(progress_id)
+        if p is None:
+            return {"stage": "unknown"}
+        return {"stage": p["stage"], "elapsed_s": round(time.time() - p["started"], 1)}
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     async def home():

@@ -31,6 +31,7 @@ import pandas as pd
 from care_collect import common as cc
 
 from . import config
+from .progress import emit
 from .clients import LargeModelClient, LargeModelUnavailable, SmallModelClient, SmallModelError
 from .features import (CONF, KN, LET, MC_PAT, STAGE1, STAGE2, answer_type_of, build_prompt, composite, display_text,
                        embed, format_of, knn_features, normalize_prompt, orig_index, os_features, perm_features,
@@ -235,6 +236,7 @@ class CareRouter(object):
         # ---- pass 1: greedy answer + log-prob features
         t0 = time.time()
         res["small_calls"] += 1
+        emit("answering")
         text, _lat, ex = self.small.greedy(prompt)
         res["timings"]["small_greedy_s"] = round(time.time() - t0, 3)
         st["small_text"] = text
@@ -283,6 +285,7 @@ class CareRouter(object):
             res["lane"] = "full"
             t0 = time.time()
             res["small_calls"] += 6 if fmtk == "mc" else 3
+            emit("checking")
             self._extra_passes(prompt, fmtk, fmt, gkey, text, oi, feats, st)
             res["timings"]["extra_passes_s"] = round(time.time() - t0, 3)
             s2 = self._risk("stage2", fmtk, feats)
@@ -373,6 +376,7 @@ class CareRouter(object):
         if use_large and self.large.available():
             try:
                 t0 = time.time()
+                emit("large")
                 text, _lat, ex = self.large.answer(prompt)
                 res["timings"]["large_s"] = round(time.time() - t0, 3)
                 pfmt = "mc_letter" if fmtk == "mc" else fmt

@@ -101,6 +101,7 @@ class LargeModelClient(object):
     def __init__(self, max_wait_s=None, read_timeout_s=None):
         self.max_wait_s = config.LARGE_MAX_RATE_WAIT_S if max_wait_s is None else max_wait_s
         self.read_timeout_s = config.LARGE_TIMEOUT_S if read_timeout_s is None else read_timeout_s
+        self._http = requests.Session()                  # keeps the TLS connection to Groq open between requests
 
     def available(self):
         return bool(os.environ.get("GROQ_API_KEY"))
@@ -112,7 +113,7 @@ class LargeModelClient(object):
         last = "unknown"
         for attempt in range(2):
             try:
-                r = requests.post(cc.GROQ_URL, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+                r = self._http.post(cc.GROQ_URL, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
                                   json=body, timeout=(10, self.read_timeout_s))
             except requests.exceptions.RequestException as e:
                 last = "%s" % type(e).__name__

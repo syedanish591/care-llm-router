@@ -168,15 +168,143 @@ def composite(s1, s2, a, b):
 
 
 # ---------------- free-text input -> calibrated prompt (for the chat UI) ----------------
-_OPT_LINE = re.compile(r"^\s*[\(\[]?([A-Da-d]|[1-4])[\)\]\.:]\s+(.+?)\s*$")
-_OPT_ANY_LINE = re.compile(r"^\s*[\(\[]?([A-Ha-h]|[1-8])[\)\]\.:]\s+\S")
-_INLINE = re.compile(r"(?:(?<=\s)|^)[\(\[]?([A-H])[\)\]\.:]\s+")
+# Multiple choice is recognised however it is typed: labels A) A. A: (A) [A] A- a) (a) 1) 1. i) (iv) "Option A:",
+# with or without a space after the label, blank lines between options, markdown bullets or bold, options on their own
+# lines or inline, or unlabelled options after an "Options:" line or under a question. Exactly 4 options -> the
+# calibrated template ('mc'); any other number -> 'unsupported_mc' (relabelled A) B) C) ..., so the router escalates it).
+_ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
+_LBL = r"[A-Ha-h]|[1-8]|viii|vii|vi|iv|v|iii|ii|i|VIII|VII|VI|IV|V|III|II|I"
+_OPT_LINE = re.compile(
+    r"^\s*(?:[-*•●○>]\s*)?(?:\*\*|__)?(?:(?i:option|choice)\s+)?"
+    r"(?:[\(\[]\s*(?P<a>" + _LBL + r")\s*[\)\]]|(?P<b>" + _LBL + r")(?:\s*[\)\]]|[.:](?=\s|$)|\s*[-–—](?=\s)))"
+    r"(?:\*\*|__)?\s*(?P<t>.*?)\s*$")
+_INLINE = re.compile(
+    r"(?:^|(?<=[\s:?;,]))(?:\*\*)?(?:\(\s*(?P<a>" + _LBL + r")\s*\)|\[\s*(?P<b>" + _LBL + r")\s*\]"
+    r"|(?P<c>[A-Ha-h]|[1-8])\)|(?P<d>[A-H])[.:](?=\s))(?:\*\*)?")
+_TAIL_LINE = re.compile(r"^\s*(?:answer with only the letter.*|(?:please\s+)?(?:choose|select|pick|mark|tick)\b.{0,40}"
+                        r"\b(?:answer|option|one|choice)s?\b\W*|\(?(?:select|choose) (?:one|all that apply)\)?\W*"
+                        r"|(?:answer|ans|your answer)\s*[:.\-]?\s*|_+)$", re.I)
 _TAIL = re.compile(r"\n?\s*(answer with only the letter.*|choose (the )?(correct|best) (answer|option).*)$", re.I | re.S)
-_OPTIONS_LABEL = re.compile(r"\s*(options|choices)\s*:?\s*$", re.I)
+_OPTIONS_LABEL = re.compile(r"\s*(?:(?:answer\s+)?options|(?:answer\s+)?choices|select one|choose one)\s*:?\s*$", re.I)
+_OPTIONS_HEAD = re.compile(r"^\s*(?:(?:answer\s+)?options|(?:answer\s+)?choices)\s*[:\-]?\s*(?P<rest>.*?)\s*$", re.I)
+_CHOICE_CUE = re.compile(r"\?|\b(which|what|who|choose|select|identify|correct|true|false|following|best|options?|choices?)\b", re.I)
 
 
-def _norm_label(lbl):
-    return {"1": "A", "2": "B", "3": "C", "4": "D"}.get(lbl, lbl.upper())
+def _lbl_val(lbl):
+    """(style, index) of an option label: letters a-h, digits 1-8 or roman i-viii."""
+    if lbl.isdigit():
+        return "d", int(lbl) - 1
+    low = lbl.lower()
+    if low in _ROMAN and low not in "abcdefgh":
+        return "r", _ROMAN.index(low)
+    return "a", ord(low) - 97
+
+
+def _chain(marks):
+    """Longest run of option marks starting at index 0 with consecutive indices of one style. marks: (style, idx, ...)."""
+    for k, mk in enumerate(marks):
+        if mk[1] != 0:
+            continue
+        run = [mk]
+        for m2 in marks[k + 1:]:
+            if m2[0] == mk[0] and m2[1] == len(run):
+                run.append(m2)
+            else:
+                break
+        if len(run) >= 2:
+            return run
+    return None
+
+
+def _clean_opt(s):
+    return re.sub(r"\s+", " ", str(s).replace("**", "").replace("__", "")).strip(" \t,;")
+
+
+def _mc_from_lines(lines):
+    marks = []
+    for i, ln in enumerate(lines):
+        m = _OPT_LINE.match(ln)
+        if m:
+            st, v = _lbl_val(m.group("a") or m.group("b"))
+            marks.append((st, v, i, m.group("t")))
+    for k in range(len(marks)):
+        run = _chain(marks[k:])
+        if not run:
+            continue
+        i0 = run[0][2]
+        if any(m[2] > run[-1][2] for m in marks):
+            continue                                          # more labelled lines follow: the options come later
+        q = _OPTIONS_LABEL.sub("", "\n".join(lines[:i0])).strip()
+        if not q:
+            continue
+        opts = []
+        for j, (_s, _v, i, t) in enumerate(run):
+            end = min([m[2] for m in marks if m[2] > i] + [len(lines)])
+            opts.append(_clean_opt(" ".join([t] + lines[i + 1:end])))
+        if not all(opts) or opts[-1].endswith("?"):
+            continue
+        if (run[0][0] != "a" or len(opts) != 4) and not _CHOICE_CUE.search(q):
+            continue                                          # a numbered list under a statement is not multiple choice
+        return q, opts
+    return None
+
+
+def _mc_inline(body):
+    marks = []
+    for m in _INLINE.finditer(body):
+        lbl = m.group("a") or m.group("b") or m.group("c") or m.group("d")
+        st, v = _lbl_val(lbl)
+        marks.append((st, v, m.start(), m.end()))
+    run = _chain(marks)
+    if not run:
+        return None
+    q = _OPTIONS_LABEL.sub("", body[:run[0][2]]).strip()
+    parts = [_clean_opt(body[run[j][3]:(run[j + 1][2] if j + 1 < len(run) else len(body))]) for j in range(len(run))]
+    if not q or not all(parts) or "?" in parts[-1]:
+        return None
+    if (run[0][0] != "a" or len(parts) != 4) and not _CHOICE_CUE.search(q):
+        return None
+    return q, parts
+
+
+def _mc_unlabelled(lines):
+    # "Options: Venus, Mars, Jupiter, Saturn"  or  an "Options:" line followed by one option per line
+    for i in range(len(lines) - 1, -1, -1):
+        m = _OPTIONS_HEAD.match(lines[i])
+        if not m or i == 0:
+            continue
+        q = "\n".join(lines[:i]).strip()
+        rest = m.group("rest")
+        items = re.split(r"\s*[,;|/]\s*|\s+or\s+", rest) if rest else lines[i + 1:]
+        items = [_clean_opt(x) for x in items if _clean_opt(x)]
+        if 2 <= len(items) <= 8 and q:
+            return q, items
+        return None
+    # "Which planet is red? Options: Venus, Mars, Jupiter, Saturn" (options on the question's own line)
+    last = lines[-1] if lines else ""
+    m = re.search(r"(?:^|(?<=[\s?.:]))(?:answer\s+)?(?:options|choices)\s*[:\-]\s*(?P<rest>\S.*)$", last, re.I)
+    if m:
+        q = "\n".join(lines[:-1] + [last[:m.start()]]).strip()
+        items = [_clean_opt(x) for x in re.split(r"\s*[,;|/]\s*|\s+or\s+", m.group("rest")) if _clean_opt(x)]
+        if q and 2 <= len(items) <= 8:
+            return q, items
+    # a question ending in "?" followed by 3-8 short lines without labels
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i].rstrip().endswith("?"):
+            tail = [_clean_opt(x) for x in lines[i + 1:]]
+            if 3 <= len(tail) <= 8 and all(0 < len(x) <= 100 and not x.endswith("?") for x in tail):
+                return "\n".join(lines[:i + 1]).strip(), tail
+            return None
+    return None
+
+
+def find_options(text):
+    """(question, options) if the text is a multiple-choice question in any common format, else None."""
+    body = normalize_prompt(text).replace("**", "").replace("__", "")
+    lines = [ln for ln in body.split("\n") if ln.strip()]           # blank lines between options are allowed
+    while len(lines) > 1 and _TAIL_LINE.match(lines[-1]):
+        lines.pop()                                                  # "Choose the correct option", "Answer:", ...
+    return _mc_from_lines(lines) or _mc_inline("\n".join(lines)) or _mc_unlabelled(lines)
 
 
 def parse_free_text(text):
@@ -188,28 +316,13 @@ def parse_free_text(text):
         m = MC_PAT.match(t)
         opts = [m.group(i) for i in (2, 3, 4, 5)]
         return t, "mc", m.group(1), opts
-    body = _TAIL.sub("", t).strip()
-    lines = body.split("\n")
-    # options on their own lines (A) / A. / (a) / 1) ...)
-    opt_idx = [i for i, ln in enumerate(lines) if _OPT_ANY_LINE.match(ln)]
-    if len(opt_idx) >= 2 and opt_idx == list(range(opt_idx[0], opt_idx[0] + len(opt_idx))) and opt_idx[-1] == len(lines) - 1:
-        q = "\n".join(lines[:opt_idx[0]]).strip()
-        q = _OPTIONS_LABEL.sub("", q).strip()
-        found = [_OPT_LINE.match(lines[i]) for i in opt_idx]
-        if len(opt_idx) == 4 and all(found) and [_norm_label(f.group(1)) for f in found] == list("ABCD") and q:
-            opts = [f.group(2) for f in found]
+    found = find_options(t)
+    if found:
+        q, opts = found
+        if len(opts) == 4:
             return build_prompt(q, opts), "mc", q, opts
-        return body, "unsupported_mc", q, None
-    # options inline: "Which planet ... A) Venus B) Mars C) Jupiter D) Saturn"
-    marks = list(_INLINE.finditer(body))
-    labels = [m_.group(1) for m_ in marks]
-    if len(marks) >= 2 and labels == [chr(65 + i) for i in range(len(labels))]:
-        q = _OPTIONS_LABEL.sub("", body[:marks[0].start()]).strip()
-        parts = [body[marks[i].end():(marks[i + 1].start() if i + 1 < len(marks) else len(body))].strip(" ,;") for i in range(len(marks))]
-        if len(marks) == 4 and q and all(parts):
-            return build_prompt(q, parts), "mc", q, parts
-        if q and all(parts):
-            return q + "\n" + "\n".join("%s) %s" % (LET[i] if i < 4 else chr(65 + i), p) for i, p in enumerate(parts)), "unsupported_mc", q, None
+        return q + "\n" + "\n".join("%s) %s" % (chr(65 + i), p) for i, p in enumerate(opts)), "unsupported_mc", q, opts
+    body = _TAIL.sub("", t).strip()
     kind = "numeric" if answer_type_of(body) == "numeric" else "text"
     return body, kind, body, None
 

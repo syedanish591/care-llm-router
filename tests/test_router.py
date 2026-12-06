@@ -191,19 +191,19 @@ class TestRouter(unittest.TestCase):
                 return self._js
         c = LargeModelClient(max_wait_s=2)
         with mock.patch.dict(os.environ, {"GROQ_API_KEY": "test"}):
-            with mock.patch("requests.post", return_value=R(429, "Rate limit. Please try again in 45s", {"retry-after": "45"})):
+            with mock.patch("requests.Session.post", return_value=R(429, "Rate limit. Please try again in 45s", {"retry-after": "45"})):
                 t0 = _t.time()
                 with self.assertRaises(LargeModelUnavailable):
                     c.answer("hi")
                 self.assertLess(_t.time() - t0, 3)
-            with mock.patch("requests.post", return_value=R(429, "Limit tokens per day (TPD) reached")):
+            with mock.patch("requests.Session.post", return_value=R(429, "Limit tokens per day (TPD) reached")):
                 with self.assertRaises(LargeModelUnavailable):
                     c.answer("hi")
-            with mock.patch("requests.post", return_value=R(401, "bad key")):
+            with mock.patch("requests.Session.post", return_value=R(401, "bad key")):
                 with self.assertRaises(LargeModelUnavailable):
                     c.answer("hi")
             ok = R(200, js={"choices": [{"message": {"content": "The answer is 4."}}], "usage": {"completion_tokens": 5}})
-            with mock.patch("requests.post", return_value=ok):
+            with mock.patch("requests.Session.post", return_value=ok):
                 self.assertEqual(c.answer("hi")[0], "The answer is 4.")
 
     def test_prompt_template_and_format(self):
