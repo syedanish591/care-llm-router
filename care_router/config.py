@@ -18,6 +18,9 @@ MAX_PROMPT_CHARS = int(os.environ.get("CARE_MAX_PROMPT_CHARS", "12000"))  # Phi-
 # only: "risk_check" (default) = text risk check, kept locally when confident, always labelled "not covered by the
 # guarantee"; "escalate" = always send them to the large model.
 OUTSIDE_POPULATION = os.environ.get("CARE_OUTSIDE_POPULATION", "risk_check")
+# Short factual (text) questions at a target stricter than any text certificate (10%, 15%): "strictest" (default) = use the
+# strictest text certificate (20%) and report that target with the answer; "escalate" = send them to the large model.
+TEXT_BELOW_MIN = os.environ.get("CARE_TEXT_BELOW_MIN", "strictest")
 ESCALATE_NOVEL = os.environ.get("CARE_ESCALATE_NOVEL", "0") == "1"       # escalate queries unlike any calibration query
 TEXT_ARTIFACT_DIR = os.environ.get("CARE_TEXT_ARTIFACTS", os.path.join(os.path.dirname(ARTIFACT_DIR), "artifacts_v5t"))  # certified text answers (A7)
 SHORT_SUFFIX = "\n\nAnswer with just the name or a few words, no explanation."          # A9

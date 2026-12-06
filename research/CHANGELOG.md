@@ -55,3 +55,7 @@ Development results come from the 2,681 development questions; final results wil
 - 6 Dec, approved: `Start CARE.command` now serves the certified router (v5f + v5t). Questions outside the certified
   populations (explanations; factual questions containing a number) get the text risk check and are labelled
   "not covered by the error guarantee" (`CARE_OUTSIDE_POPULATION=risk_check`; `escalate` is the alternative).
+- 6 Dec, owner request: short factual (text) questions at the 10% and 15% settings use the strictest text certificate
+  (20%) instead of escalating, and the answer states that it is covered at 20% (`certified_target`);
+  `CARE_TEXT_BELOW_MIN=escalate` restores escalation. Reason: on development data a 15% text certificate would keep about
+  2% of questions (Phi-3-mini answers about 59% of TriviaQA correctly), so certifying text at 15% would not help.

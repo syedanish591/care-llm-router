@@ -130,6 +130,14 @@ class CareRouter(object):
             for tk, v in self.text["th"]["thresholds"].items():
                 if abs(float(tk) - target) <= 1e-9:
                     return dict(v["text"])
+            keys = sorted(float(k) for k in self.text["th"]["thresholds"])
+            if keys and target < keys[0] and config.TEXT_BELOW_MIN == "strictest":
+                # Stricter than any text certificate (text: about 2% could be certified at 15% on development data): use
+                # the strictest text certificate and report ITS target with the answer (res["certified_target"]).
+                for tk, v in self.text["th"]["thresholds"].items():
+                    if abs(float(tk) - keys[0]) <= 1e-9:
+                        r = dict(v["text"]); r["certified_target"] = keys[0]
+                        return r
             return {"skip_small_model": True, "threshold": None}     # not certified at this target: no guarantee, so escalate
         key = min(self.th["thresholds"], key=lambda a: abs(float(a) - target))
         if abs(float(key) - target) > 1e-9:
@@ -250,6 +258,8 @@ class CareRouter(object):
         rule = self._rule_uncovered(target) if uncovered else self._rule(target, fmtk, fast=fast)
         res["threshold"] = rule.get("threshold")
         res["fast_mode"] = bool(rule.get("fast_mode"))
+        if self.certified:
+            res["certified_target"] = None if uncovered else rule.get("certified_target", target)
         if rule.get("skip_small_model") or rule.get("threshold") is None:
             res["lane"] = "skip_small (format not certifiable at this target)"
             return self._escalate(res, st, use_large, second_opinion, t_start)

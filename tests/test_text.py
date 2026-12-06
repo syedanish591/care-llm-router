@@ -208,8 +208,16 @@ class TestA10(unittest.TestCase):
         comp["th"]["thresholds"]["0.25"] = dict(comp["th"]["thresholds"]["0.2"])
         r = t.router(comp)
         self.assertEqual(r.route("What is the capital of France?", target=0.25)["decision"], "keep_small")      # text-only target
-        out = r.route("What is the capital of France?", target=0.10)                                            # not certified for text
-        self.assertEqual(out["small_calls"], 0); self.assertIn("not certifiable", out["lane"])
+        out = r.route("What is the capital of France?", target=0.10)            # stricter than any text certificate:
+        self.assertEqual(out["decision"], "keep_small")                         # the strictest text certificate is used ...
+        self.assertEqual(out["certified_target"], min(float(k) for k in comp["th"]["thresholds"]))   # ... and reported
+        from care_router import config
+        old, config.TEXT_BELOW_MIN = config.TEXT_BELOW_MIN, "escalate"
+        try:
+            out = r.route("What is the capital of France?", target=0.10)        # previous behaviour, still available
+            self.assertEqual(out["small_calls"], 0); self.assertIn("not certifiable", out["lane"])
+        finally:
+            config.TEXT_BELOW_MIN = old
         with self.assertRaises(ValueError):
             r.route("What is 17 + 25?", target=0.25)                                                              # other formats: not calibrated
 

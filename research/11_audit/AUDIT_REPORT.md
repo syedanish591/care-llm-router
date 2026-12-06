@@ -160,4 +160,5 @@ Why the population filter does not touch the certificates:
 - Live check after the switch (real Phi-3-mini, no Groq key): `research/11_audit/e2e_v5f_default.jsonl`.
 - The project folder is checked out on branch `audit-2026-12`, so double-clicking `Start CARE.command` runs this version.
   To go back: `git switch v5-frozen-dev`.
-
+- Short factual questions at the 10% and 15% settings now use the 20% text certificate instead of escalating. Each
+  answer says it is covered at 20% (the strictest level certified for text). Live check: `research/11_audit/check_text_targets.sh`.
