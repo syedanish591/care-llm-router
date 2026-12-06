@@ -1,12 +1,12 @@
-"""Question helper for the chat page.
+"""Question suggestions for the chat page.
 
-Short, bare or misspelt messages ("amity university hyd", "who developed navidia") look unlike the questions CARE was
-calibrated on, so the local model is unsure of them and they go to the large model. The helper asks the same local
-model to restate such a message as one clear question first. The router, its risk check and its thresholds are not
-changed: the restated question is routed exactly like a question the user typed. The chat page shows what CARE
-understood, and "Use my wording" sends the original message unchanged.
+While the user types a short bare phrase ("capital of australia") or a misspelt question ("Who inventd the telefone?"),
+the local model proposes one complete question. The chat page shows it as "Did you mean …"; the user can take it, edit
+it or ignore it. Nothing is ever changed without the user choosing it, and the router, its risk check and its
+thresholds are not involved: whatever the user finally sends is routed like any typed question.
 
-Rewrites are remembered in memory until CARE restarts.
+A live check (research/12_helper) found rewording does not reduce escalations; the value is clarity and spelling.
+Suggestions are remembered in memory until CARE restarts.
 """
 import collections
 import difflib
@@ -77,17 +77,34 @@ def unknown_words(message):
     return out
 
 
-def needs_rewrite(message):
-    """True for short messages that are a bare phrase (no question word, no question mark) or contain a likely typo."""
+def suggestion_reason(message):
+    """'bare' (short phrase without a question word), 'typo' (short question with likely misspellings) or None."""
     m = (message or "").strip()
     if not m or "\n" in m:
-        return False
+        return None
     toks = m.split()
     if len(toks) > MAX_WORDS or len(m) > 160:
-        return False
+        return None
     first = re.sub(r"[^a-z']", "", toks[0].lower())
-    bare = ("?" not in m) and first not in QUESTION_START
-    return bool(bare or unknown_words(m))
+    if "?" not in m and first not in QUESTION_START:
+        return "bare"
+    return "typo" if unknown_words(m) else None
+
+
+def worth_showing(message, suggestion, reason):
+    """A suggestion is shown only if it differs from the message and, for a full question, actually corrects a flagged
+    word (the word list flags some correct words, e.g. lower-case names; then the model keeps them and nothing shows)."""
+    if not suggestion or same_question(suggestion, message):
+        return False
+    if reason == "typo":
+        new = set(_norm(suggestion).split())
+        return any(_norm(w) not in new for w in unknown_words(message))
+    return reason == "bare"
+
+
+def needs_rewrite(message):
+    """True if a suggestion may be worth asking the local model for."""
+    return suggestion_reason(message) is not None
 
 
 PROMPT = ("Rewrite the user's message as one clear, correctly spelled question. Keep the meaning and keep every name, "
@@ -139,7 +156,8 @@ def clean_rewrite(original, raw):
 
 
 class QuestionHelper(object):
-    """Restates short or misspelt messages with the local model (temperature 0). Remembered until CARE restarts."""
+    """Proposes a complete question for short or misspelt messages with the local model (temperature 0).
+    Remembered in memory until CARE restarts."""
 
     def __init__(self, size=500, timeout_s=30):
         self.size, self.timeout_s = size, timeout_s
@@ -171,3 +189,11 @@ class QuestionHelper(object):
             while len(self._memo) > self.size:
                 self._memo.popitem(last=False)
         return out
+
+    def suggest(self, message):
+        """-> a complete question to offer the user, or None (nothing worth showing). Never raises."""
+        reason = suggestion_reason(message)
+        if reason is None:
+            return None
+        out = self.rewrite(message)
+        return out if worth_showing(message, out, reason) else None

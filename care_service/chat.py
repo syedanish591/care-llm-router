@@ -13,7 +13,10 @@ class ChatRequest(BaseModel):
     fast: bool = Field(True, description="Fast replies: skip the extra local checks; unsure questions go straight to the large model")
     progress_id: Optional[str] = Field(None, max_length=64, description="Optional id to poll GET /progress/{id} while waiting")
     local_only: bool = Field(False, description="Keep on my computer: never send this question to the large model")
-    no_rewrite: bool = Field(False, description="Use my wording: skip the question helper that tidies short or misspelt questions")
+
+
+class SuggestRequest(BaseModel):
+    message: str = Field(..., max_length=500, description="What the user has typed so far")
 
 
 KIND_LABEL = {"mc": "Multiple choice", "numeric": "Math / number", "text": "Text question",
@@ -346,10 +349,12 @@ textarea::placeholder{color:var(--haze)}
 .fast{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--ink2);font-size:13px;font-weight:600;color:var(--haze)}
 .fast[aria-pressed="true"]{color:var(--text);border-color:var(--lagoon);background:var(--lagoon-dim)}
 .fast svg{color:var(--haze)}.fast[aria-pressed="true"] svg{color:var(--lagoon)}
-.understood{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 8px;font-size:13.5px;color:var(--haze)}
-.understood q{color:var(--soft);font-style:normal;quotes:"\201C" "\201D"}
-.understood button{border:0;background:none;padding:0;color:var(--lagoon);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.understood button:disabled{color:var(--haze);text-decoration:none;cursor:default}
+.suggest{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:2px 0 4px;font-size:13.5px;color:var(--haze)}
+.suggest[hidden]{display:none}
+.suggest .pick{border:1px solid var(--line2);background:var(--ink2);color:var(--text);border-radius:10px;padding:5px 11px;font:inherit;text-align:left;cursor:pointer;max-width:100%}
+.suggest .pick:hover,.suggest .pick:focus-visible{border-color:var(--lagoon)}
+.suggest .x{border:0;background:none;color:var(--haze);font-size:18px;line-height:1;padding:2px 6px;border-radius:8px;cursor:pointer}
+.suggest .x:hover{color:var(--text)}
 .tools .grow{flex:1}
 .send{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:50%;border:0;background:var(--lagoon);color:#06231f}
 .send:hover{filter:brightness(1.08)}.send:disabled{opacity:.4;cursor:default}
@@ -514,6 +519,9 @@ details .prose{padding:4px 2px 14px}
   <div class="dock col">
     <form class="composer" id="f">
       <textarea id="q" rows="2" placeholder="Ask a question…" aria-label="Your question"></textarea>
+      <div class="suggest" id="sug" aria-live="polite" hidden><span>Did you mean</span>
+        <button type="button" class="pick" id="sugtext" title="Put this question in the box (you can still edit it)"></button>
+        <button type="button" class="x" id="sugx" aria-label="Dismiss suggestion" title="Dismiss">×</button></div>
       <div class="tools">
         <div class="seg" id="seg" role="radiogroup" aria-label="Accuracy target">
           <button type="button" role="radio" data-t="0.10" aria-checked="false">Most accurate</button>
@@ -547,7 +555,7 @@ const HINT={"0.10":"At most 10% wrong among multiple-choice and maths answers ke
 "0.20":"At most 20% wrong among answers kept on your computer (multiple choice, maths, short facts). Most questions stay local."};
 const SPLIT={"0.10":0.60,"0.15":0.72,"0.20":0.80};   // illustration only: how the ring divides at each setting
 const C=2*Math.PI*48;
-const STAGE={rewriting:"Understanding your question…",waiting:"Waiting for a free slot…",answering:"Answering on your computer…",
+const STAGE={waiting:"Waiting for a free slot…",answering:"Answering on your computer…",
   checking:"Double-checking: 3 more tries on your computer…",large:"Asking the large model…"};
 let target="0.15",fast=true,localOnly=false,asked=0,kept=0,large=0,busy=false;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
@@ -581,7 +589,19 @@ health();setInterval(health,30000);
 const q=$("q");
 function grow(){q.style.height="auto";q.style.height=Math.min(q.scrollHeight,240)+"px";}
 q.addEventListener("input",grow);
-q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask();}});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask();}else if(e.key==="Escape"&&!$("sug").hidden){dismissSug();}});
+/* "Did you mean": offered while typing, applied only if the user picks it; Enter always sends what is in the box */
+let sugSeq=0,sugTimer=null;const dismissed=new Set();
+function hideSug(){$("sug").hidden=true;}
+function dismissSug(){dismissed.add(q.value.trim());hideSug();q.focus();}
+q.addEventListener("input",()=>{hideSug();clearTimeout(sugTimer);sugSeq++;const t=q.value.trim();
+  if(!t||t.length>160||t.includes("\n")||busy||dismissed.has(t))return;sugTimer=setTimeout(()=>fetchSug(t),700);});
+async function fetchSug(t){const my=++sugSeq;
+  try{const r=await fetch("/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t})});
+    const d=await r.json();if(my!==sugSeq||busy||q.value.trim()!==t||!d.suggestion)return;
+    $("sugtext").textContent=d.suggestion;$("sug").hidden=false;}catch(e){}}
+$("sugtext").onclick=()=>{q.value=$("sugtext").textContent;dismissed.add(q.value.trim());hideSug();grow();q.focus();q.setSelectionRange(q.value.length,q.value.length);};
+$("sugx").onclick=dismissSug;
 $("f").onsubmit=e=>{e.preventDefault();ask();};
 $("examples").onclick=e=>{const b=e.target.closest("button");if(!b)return;q.value=b.dataset.q;grow();q.focus();};
 
@@ -636,12 +656,9 @@ function headline(d){
   if(d.choice){const h=el("div","reply choice");h.append(el("span","letter",d.choice.letter),mdInline(d.choice.text,"opt"));return h;}
   if(d.question_type==="Math / number"&&/^-?[\d.,\/ ]+$/.test(String(d.reply||"").trim())){const h=el("div","reply number");h.textContent=d.reply;return h;}
   return mdInline(d.reply,"reply");}
-function render(wrap,d,pip,text){const who=d.answered_by==="small"?"small":d.answered_by==="large"?"large":"none";
+function render(wrap,d,pip){const who=d.answered_by==="small"?"small":d.answered_by==="large"?"large":"none";
   wrap.innerHTML="";wrap.appendChild(markSvg(who,false));const box=el("div","ans");
   box.appendChild(el("div","route "+who,who==="small"?"Answered on your computer":who==="large"?"Answered by the large model":"No answer"));
-  if(d.interpreted_as){const u=el("div","understood");u.append(el("span",null,"Understood as"),el("q",null,d.interpreted_as));
-    const b=el("button",null,"Use my wording");b.type="button";b.title="Ask again exactly as you typed it";
-    b.onclick=()=>{if(busy)return;b.disabled=true;ask({text:text,noRewrite:true});};u.appendChild(b);box.appendChild(u);}
   const h=headline(d);if(h)box.appendChild(h);
   if(d.layout==="long"&&d.body)box.appendChild(md(d.body,"prose long"));
   const m=el("div","meta");if(d.question_type)m.appendChild(el("span",null,d.question_type));
@@ -659,8 +676,9 @@ function render(wrap,d,pip,text){const who=d.answered_by==="small"?"small":d.ans
   if(who==="small"){kept++;pip.classList.add("small");}else if(who==="large"){large++;pip.classList.add("large");}tally();}
 function fail(wrap,text){wrap.innerHTML="";wrap.appendChild(markSvg("none",false));const box=el("div");box.appendChild(el("div","route none","No answer"));
   box.appendChild(el("div","note",text));wrap.appendChild(box);}
-async function ask(again){const text=again?again.text:q.value.trim();if(!text||busy)return;busy=true;$("send").disabled=true;
-  document.body.classList.add("chatting");if(!again){q.value="";grow();}
+async function ask(){const text=q.value.trim();if(!text||busy)return;busy=true;$("send").disabled=true;
+  clearTimeout(sugTimer);sugSeq++;hideSug();
+  document.body.classList.add("chatting");q.value="";grow();
   const qn=el("div","q",text);$("log").appendChild(qn);const pip=addHist(text,qn);
   const wrap=el("div","a");wrap.appendChild(markSvg("small",true));const th=el("div","thinking");
   const lbl=el("span",null,"Starting…"),secs=el("span","secs","");th.append(el("i"),el("i"),el("i"),lbl,secs);
@@ -669,8 +687,8 @@ async function ask(again){const text=again?again.text:q.value.trim();if(!text||b
   const t0=Date.now();let stage="";
   const tick=setInterval(()=>{secs.textContent=Math.floor((Date.now()-t0)/1000)+" s";},250);
   const poll=setInterval(async()=>{try{const p=await (await fetch("/progress/"+pid)).json();if(p.stage&&STAGE[p.stage]&&p.stage!==stage){stage=p.stage;lbl.textContent=STAGE[stage];}}catch(e){}},500);
-  try{const r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,target:parseFloat(target),fast:fast,local_only:localOnly,no_rewrite:!!(again&&again.noRewrite),progress_id:pid})});
-    const d=await r.json();if(!r.ok||d.error)fail(wrap,d.error||d.detail||"The request failed. Try again.");else render(wrap,d,pip,text);}
+  try{const r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,target:parseFloat(target),fast:fast,local_only:localOnly,progress_id:pid})});
+    const d=await r.json();if(!r.ok||d.error)fail(wrap,d.error||d.detail||"The request failed. Try again.");else render(wrap,d,pip);}
   catch(e){fail(wrap,"CARE isn't reachable. Check that the CARE window is still open, then try again.");}
   clearInterval(tick);clearInterval(poll);
   busy=false;$("send").disabled=false;q.focus();qn.scrollIntoView({behavior:"smooth",block:"start"});health();}

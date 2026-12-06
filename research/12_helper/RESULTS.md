@@ -19,3 +19,14 @@ helper. Messages are ad-hoc phrasings written for this check, not dataset items.
 
 Conclusion: the helper does not reduce escalations on these phrases, so `CARE_QUESTION_HELPER` defaults to 0 (off).
 32 phrases is a small, non-random sample; this is a sanity check, not an estimate.
+
+## Follow-up: suggestions instead of rewriting (6 Dec 2026)
+
+The helper now only offers "Did you mean …" while typing; nothing is applied unless the user picks it, so it is on by
+default (`CARE_SUGGEST=1`). Live check (`live_suggest.py`, `live_suggest.jsonl`, 17 messages, real Phi-3-mini):
+- Offered for 10: the bare phrases and the misspelt questions ("Who inventd the telefone?" → "Who invented the telephone?",
+  "who discoverd gravity" → "Who discovered gravity?"). 0.2–0.4 s each (1.0 s for the first, model warm-up).
+- Not offered for clear questions, maths, explanations, or "Who taught einstein physics?" (the word list flags
+  "einstein" but the model keeps it, so there is nothing to fix).
+- Missed: "who wrote harry poter" ("poter" is in the system word list) and "who was the first prezident of the usa"
+  (the model wrote out "usa", which the meaning check rejects); "who developed navidia" (the model cannot fix the name).

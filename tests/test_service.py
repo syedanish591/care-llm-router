@@ -7,8 +7,7 @@ import unittest
 
 LOG = os.path.join(tempfile.mkdtemp(), "req.jsonl")
 os.environ.update({"CARE_ALLOWED_HOSTS": "127.0.0.1,localhost,testserver", "CARE_LOG": LOG, "CARE_REQUEST_TIMEOUT": "1.5", "CARE_MAX_CONCURRENT": "1", "CARE_QUEUE_WAIT": "0.3",
-                   "CARE_BREAKER_FAILURES": "2", "CARE_BREAKER_COOLDOWN": "60", "CARE_NO_AUTOAPP": "1",
-                   "CARE_QUESTION_HELPER": "0"})   # the helper would call the real local model; tests switch it on with a fake
+                   "CARE_BREAKER_FAILURES": "2", "CARE_BREAKER_COOLDOWN": "60", "CARE_NO_AUTOAPP": "1"})
 
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -265,29 +264,37 @@ class TestService(unittest.TestCase):
         self.assertIn("Keep on my computer", v["reply"])
         self.assertNotIn("Groq", v["reply"])
 
-    def test_chat_question_helper(self):
+    def test_suggestions_are_offered_never_applied(self):
         from unittest import mock
         from care_service.helper import QuestionHelper
-        with mock.patch.object(settings, "QUESTION_HELPER", True), \
-                mock.patch.object(QuestionHelper, "_call", return_value="Where is Amity University Hyderabad located?") as call:
-            d = self.c.post("/chat", json={"message": "amity university hyd"}).json()
-            self.assertEqual(d["interpreted_as"], "Where is Amity University Hyderabad located?")
-            self.assertIn("Where is Amity University Hyderabad located?", self.r.calls[-1]["query"])
-            self.assertEqual(self.r.calls[-1]["answer_type"], "substring")
-            d = self.c.post("/chat", json={"message": "amity university hyd", "no_rewrite": True}).json()   # "Use my wording"
-            self.assertIsNone(d["interpreted_as"])
-            self.assertIn("amity university hyd", self.r.calls[-1]["query"])
+        with mock.patch.object(QuestionHelper, "_call", return_value="What is the capital of Australia?") as call:
+            d = self.c.post("/suggest", json={"message": "capital of australia"}).json()
+            self.assertEqual(d["suggestion"], "What is the capital of Australia?")
+            self.c.post("/chat", json={"message": "capital of australia"})
+            self.assertIn("capital of australia", self.r.calls[-1]["query"])          # what the user sent is what is routed
+            self.assertNotIn("What is the capital", self.r.calls[-1]["query"])
             n = call.call_count
-            d = self.c.post("/chat", json={"message": "Who wrote Hamlet?"}).json()   # a clear question is not restated
-            self.assertIsNone(d["interpreted_as"])
-            self.assertEqual(call.call_count, n)
-            self.c.post("/chat", json={"message": "What is 2+2?"})                      # maths and multiple choice never are
-            self.c.post("/chat", json={"message": "Which planet?\nA) Venus\nB) Mars\nC) Jupiter\nD) Saturn"})
-            self.assertEqual(call.call_count, n)
-        with mock.patch.object(settings, "QUESTION_HELPER", True), \
-                mock.patch.object(QuestionHelper, "_call", return_value="What is 12 times 3?"):
-            d = self.c.post("/chat", json={"message": "twelve threes"}).json()       # restatement would change the type: ignored
-            self.assertIsNone(d["interpreted_as"])
+            for m in ("Who wrote Hamlet?", "What is 2+2?", "Which planet?\nA) Venus\nB) Mars\nC) Jupiter\nD) Saturn", "   "):
+                self.assertIsNone(self.c.post("/suggest", json={"message": m}).json()["suggestion"], m)
+            self.assertEqual(call.call_count, n)                                    # no model call for these
+            with mock.patch.object(settings, "SUGGEST", False):
+                self.assertIsNone(self.c.post("/suggest", json={"message": "speed of light"}).json()["suggestion"])
+        self.assertEqual(self.c.post("/suggest", json={"message": "x" * 501}).status_code, 422)
+
+    def test_no_suggestion_while_a_question_is_answered(self):
+        import threading
+        from unittest import mock
+        from care_service.helper import QuestionHelper
+        self.r.sleep = 0.8
+        t = threading.Thread(target=lambda: self.c.post("/chat", json={"message": "What is 5*5?"}))
+        t.start()
+        time.sleep(0.3)
+        with mock.patch.object(QuestionHelper, "_call", return_value="What is the speed of light?") as call:
+            d = self.c.post("/suggest", json={"message": "speed of light"}).json()
+        t.join()
+        self.assertTrue(d.get("busy"))
+        self.assertIsNone(d["suggestion"])
+        self.assertEqual(call.call_count, 0)
 
     def test_chat_remembered_large_answer(self):
         self.r.mode = "large_memo"

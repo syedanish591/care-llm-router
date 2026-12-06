@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 from care_service import helper
-from care_service.helper import QuestionHelper, clean_rewrite, needs_rewrite, unknown_words
+from care_service.helper import QuestionHelper, clean_rewrite, needs_rewrite, suggestion_reason, unknown_words, worth_showing
 
 HAVE_DICT = any(os.path.exists(p) for p in helper._DICT_PATHS)
 
@@ -30,6 +30,32 @@ class TestNeedsRewrite(unittest.TestCase):
         self.assertTrue(needs_rewrite("who developed navidia"))
         self.assertTrue(needs_rewrite("Who inventd the telefone?"))
         self.assertEqual(unknown_words("Who founded Nvidia and where is it located?"), [])   # names (capitalised) are never flagged
+
+
+class TestWhenToShow(unittest.TestCase):
+    def test_reason(self):
+        self.assertEqual(suggestion_reason("capital of australia"), "bare")
+        self.assertIsNone(suggestion_reason("What is the capital of Australia?"))
+
+    def test_bare_phrase_shows_a_real_change_only(self):
+        self.assertTrue(worth_showing("speed of light", "What is the speed of light?", "bare"))
+        self.assertFalse(worth_showing("speed of light", "Speed of light?", "bare"))
+        self.assertFalse(worth_showing("speed of light", None, "bare"))
+
+    @unittest.skipUnless(HAVE_DICT, "no system word list")
+    def test_full_question_shows_only_a_spelling_fix(self):
+        self.assertEqual(suggestion_reason("Who inventd the telefone?"), "typo")
+        self.assertTrue(worth_showing("Who inventd the telefone?", "Who invented the telephone?", "typo"))
+        # the word list flags lower-case "einstein"; the model keeps it, so a reworded question is not offered
+        self.assertFalse(worth_showing("Who taught einstein physics?", "Who taught Einstein about physics?", "typo"))
+
+    def test_suggest_never_raises_and_skips_clear_questions(self):
+        with mock.patch.object(QuestionHelper, "_call", side_effect=RuntimeError("down")):
+            self.assertIsNone(QuestionHelper().suggest("speed of light"))
+        with mock.patch.object(QuestionHelper, "_call", return_value="What is the speed of light?") as m:
+            self.assertEqual(QuestionHelper().suggest("speed of light"), "What is the speed of light?")
+            self.assertIsNone(QuestionHelper().suggest("Who wrote Hamlet?"))
+            self.assertEqual(m.call_count, 1)
 
 
 class TestCleanRewrite(unittest.TestCase):

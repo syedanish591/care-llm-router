@@ -32,8 +32,8 @@ from pydantic import BaseModel, Field
 
 from . import settings
 from .guards import CircuitBreaker, Metrics, TokenBudget
-from .chat import CHAT_PAGE, ChatRequest, chat_view, friendly_error
-from .helper import QuestionHelper, needs_rewrite
+from .chat import CHAT_PAGE, ChatRequest, SuggestRequest, chat_view, friendly_error
+from .helper import QuestionHelper, needs_rewrite as needs_suggestion
 from care_router.features import parse_free_text
 
 
@@ -127,6 +127,7 @@ class Service(object):
         self.warmup_info = None
         self.cache = AnswerCache(settings.CACHE_SIZE, settings.CACHE_TTL_S)
         self.helper = QuestionHelper()
+        self.inflight, self._inflight_lock = 0, threading.Lock()   # questions being answered (suggestions wait for none)
         self.progress, self._progress_lock = {}, threading.Lock()
 
     # -- live progress for the chat page (display only)
@@ -314,6 +315,16 @@ def create_app(router=None, artifact_dir=None, warmup=True):
     async def handle(req):
         """Shared by /ask and /chat: guards, routing in a worker thread, logging, metrics."""
         s = svc()
+        with s._inflight_lock:
+            s.inflight += 1
+        try:
+            return await _handle(req)
+        finally:
+            with s._inflight_lock:
+                s.inflight -= 1
+
+    async def _handle(req):
+        s = svc()
         rid = uuid.uuid4().hex[:12]
         t0 = time.time()
         text = req.query if req.query is not None else req.question
@@ -379,15 +390,6 @@ def create_app(router=None, artifact_dir=None, warmup=True):
         if not req.message or not req.message.strip():
             raise HTTPException(status_code=422, detail="Please type a question.")
         prompt, kind, _q, opts = parse_free_text(req.message)
-        interpreted = None
-        if settings.QUESTION_HELPER and not req.no_rewrite and kind == "text" and needs_rewrite(req.message):
-            s = svc()
-            s.set_progress(req.progress_id, "rewriting")
-            new = await asyncio.get_event_loop().run_in_executor(s.pool, s.helper.rewrite, req.message)
-            if new:
-                p2, k2, q2, o2 = parse_free_text(new)
-                if k2 == "text":                       # only a restated text question; never change the question type
-                    prompt, kind, _q, opts, interpreted = p2, k2, q2, o2, new
         ask_req = AskRequest(query=prompt, target=req.target,
                              answer_type={"numeric": "numeric", "text": "substring"}.get(kind),
                              second_opinion=(kind == "mc"), use_large=not req.local_only, fast=req.fast, progress_id=req.progress_id)
@@ -398,9 +400,22 @@ def create_app(router=None, artifact_dir=None, warmup=True):
         if isinstance(out, JSONResponse):
             code = out.status_code
             return JSONResponse(status_code=code, content={"error": friendly_error(code, None)})
-        view = chat_view(out, kind, opts, question=_q)
-        view["interpreted_as"] = interpreted
-        return view
+        return chat_view(out, kind, opts, question=_q)
+
+    @app.post("/suggest", summary="Chat page: a complete question to offer for a short or misspelt message (never applied automatically)")
+    async def suggest(req: SuggestRequest, x_api_key: Optional[str] = Header(None)):
+        check_key(x_api_key)
+        m = (req.message or "").strip()
+        if not settings.SUGGEST or not m:
+            return {"suggestion": None}
+        _p, kind, _q, _o = parse_free_text(m)
+        if kind != "text" or not needs_suggestion(m):
+            return {"suggestion": None}                 # maths, multiple choice and clear questions get none
+        s = svc()
+        if s.inflight > 0:
+            return {"suggestion": None, "busy": True}   # the local model is answering a question; never slow it down
+        sug = await asyncio.get_event_loop().run_in_executor(s.pool, s.helper.suggest, m)
+        return {"suggestion": sug}
 
     @app.get("/progress/{progress_id}", summary="Routing stage of a request that sent this progress_id (display only)")
     async def progress_of(progress_id: str, x_api_key: Optional[str] = Header(None)):

@@ -24,10 +24,9 @@ MAX_QUERY_CHARS = int(os.environ.get("CARE_MAX_QUERY_CHARS", "50000"))
 KEEP_WARM_S = _f("CARE_KEEP_WARM", "240")                    # ping the small model this often (Ollama unloads after 5 min idle); 0 = off
 CACHE_SIZE = int(os.environ.get("CARE_CACHE_SIZE", "500"))    # exact-repeat answer cache (0 = off)
 CACHE_TTL_S = _f("CARE_CACHE_TTL", "0")                       # seconds; 0 = keep until CARE restarts (memory only, never on disk)
-# Chat page question helper: restate short or misspelt messages with the local model before routing. Off by default:
-# on 32 ad-hoc short phrases it changed the route of 3 (1 kept locally instead of escalated, 2 the other way) and adds
-# up to a few seconds (research/12_helper). CARE_QUESTION_HELPER=1 turns it on.
-QUESTION_HELPER = os.environ.get("CARE_QUESTION_HELPER", "0") == "1"
+# Chat page "Did you mean …": while the user types a short phrase or a misspelt question, the local model proposes a
+# complete question the user can take or ignore. Nothing is changed unless the user picks it. CARE_SUGGEST=0 turns it off.
+SUGGEST = os.environ.get("CARE_SUGGEST", "1") != "0"
 AUDIT_RATE = _f("CARE_AUDIT_RATE", "0")                       # share of KEPT local answers re-checked by the large model (e.g. 0.05)
 AUDIT_LOG = os.environ.get("CARE_AUDIT_LOG", os.path.join(LOG_DIR, "care_audits.jsonl"))
 MONITOR_WINDOW = int(os.environ.get("CARE_MONITOR_WINDOW", "500"))

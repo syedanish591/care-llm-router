@@ -76,3 +76,13 @@ Development results come from the 2,681 development questions; final results wil
   why those escalate however they are phrased. Files: `research/12_helper/`.
 - Display fix: a short answer starting "J.K. Rowling …" was cut to "J.K." (initials ended the sentence).
 - Tests: 131 pass (new: `tests/test_helper.py`, service and router tests for the three options).
+
+## 2026-12-06 · Question helper becomes a suggestion (owner request)
+- The helper no longer rewrites anything. While the user types a short bare phrase or a question with a likely
+  misspelling, the chat page shows "Did you mean …" with a complete question from the local model; clicking it puts it
+  in the box (still editable), × or Esc dismisses it, and Enter always sends exactly what is in the box. `POST /suggest`.
+- Shown only when it differs from the message and, for a full question, actually changes a word the word list flagged
+  (the list flags some correct lower-case words such as "einstein"; then nothing is shown). Same meaning check as before.
+- No suggestion is requested while a question is being answered, so the local model is never slowed for a question.
+- On by default (`CARE_SUGGEST=1`), since it changes nothing unless the user picks it. `CARE_QUESTION_HELPER`,
+  `no_rewrite` and the "Understood as" line are removed. Routing, certificates and thresholds are not involved.
