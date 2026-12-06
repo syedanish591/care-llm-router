@@ -29,7 +29,12 @@ class TestNeedsRewrite(unittest.TestCase):
         self.assertEqual(unknown_words("who developed navidia"), ["navidia"])
         self.assertTrue(needs_rewrite("who developed navidia"))
         self.assertTrue(needs_rewrite("Who inventd the telefone?"))
-        self.assertEqual(unknown_words("Who founded Nvidia and where is it located?"), [])   # names (capitalised) are never flagged
+        self.assertEqual(unknown_words("What is the capital of Australio"), ["Australio"])   # capitalised typos too
+        self.assertEqual(unknown_words("Who leads NASA and the USA?"), [])                     # acronyms are skipped
+        self.assertTrue(worth_showing("What is the capital of Australio", "What is the capital of Australia?", "typo"))
+        # a real name missing from the word list is flagged, but nothing is offered when the model keeps it
+        self.assertEqual(unknown_words("Who founded Nvidia?"), ["Nvidia"])
+        self.assertFalse(worth_showing("Who founded Nvidia?", "Who founded NVIDIA?", "typo"))
 
 
 class TestWhenToShow(unittest.TestCase):

@@ -65,14 +65,16 @@ def _known(word, words):
 
 
 def unknown_words(message):
-    """Lower-case words of 4+ letters that are not in the system word list (likely typos). Capitalised words are
-    treated as names and never flagged. Empty when no word list is available."""
+    """Words of 4+ letters that are not in the system word list (likely typos), lower-case or capitalised
+    ("Australio"). All-capital and mixed-case words (USA, iPhone) are skipped. A real name missing from the list
+    (Nvidia) is flagged too, but worth_showing() then offers nothing unless the model actually changes it.
+    Empty when no word list is available."""
     words = _dictionary()
     if not words:
         return []
     out = []
     for t in _WORD.findall(message):
-        if len(t) >= 4 and t.islower() and not _known(t, words):
+        if len(t) >= 4 and (t.islower() or (t[0].isupper() and t[1:].islower())) and not _known(t, words):
             out.append(t)
     return out
 

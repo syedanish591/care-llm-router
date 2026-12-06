@@ -89,3 +89,6 @@ Development results come from the 2,681 development questions; final results wil
 - 6 Dec, owner request: the per-answer note "Short factual answers are certified at 20% wrong…" is removed from the chat
   page. The hint under the question box still says "short facts: 20%", and `/ask` and `/chat` responses are unchanged
   apart from that note (the router still reports `certified_target`).
+- 6 Dec: "Did you mean" now also checks capitalised words ("Australio" → "Australia"); acronyms are skipped, and real
+  names missing from the word list (Nvidia, Gandhi) show nothing because the model keeps them. 24-message live check in
+  `research/12_helper/RESULTS.md`.

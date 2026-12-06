@@ -30,3 +30,8 @@ default (`CARE_SUGGEST=1`). Live check (`live_suggest.py`, `live_suggest.jsonl`,
   "einstein" but the model keeps it, so there is nothing to fix).
 - Missed: "who wrote harry poter" ("poter" is in the system word list) and "who was the first prezident of the usa"
   (the model wrote out "usa", which the meaning check rejects); "who developed navidia" (the model cannot fix the name).
+
+Update (6 Dec): capitalised words are now checked too (all-capital acronyms are skipped). Re-run on 24 messages
+(`live_suggest.jsonl`): new suggestions "What is the capital of Australio" → "…Australia?", "Who discovred Penicilin?" →
+"Who discovered Penicillin?", "What is the capital of Brazl?" → "…Brazil?". Real names missing from the word list
+(Nvidia, Gandhi) are sent to the model but nothing is shown because it keeps them; clear questions get no suggestion.
