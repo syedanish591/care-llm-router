@@ -109,11 +109,13 @@ class TestUncoveredNote(unittest.TestCase):
 
 
 class TestTextBelowMinimum(unittest.TestCase):
-    def test_note_says_which_target_covers_the_answer(self):
-        from care_service.chat import chat_view
+    def test_no_per_answer_note(self):
+        # owner request (6 Dec): no yellow note per answer; the hint under the box says "short facts: 20%"
+        from care_service.chat import chat_view, CHAT_PAGE
         v = chat_view({"decision": "keep_small", "answered_by": "small", "answer": "Canberra.", "answer_text": "Canberra.",
                        "target": 0.15, "certified_target": 0.2, "covered": True}, "text", None, question="Capital of Australia?")
-        self.assertTrue(any("certified at 20% wrong" in n for n in v["notes"]))
+        self.assertEqual(v["notes"], [])
+        self.assertIn("short facts: 20%", CHAT_PAGE)
 
 
 class TestNumericDisplay(unittest.TestCase):

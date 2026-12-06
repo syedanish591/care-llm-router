@@ -200,11 +200,9 @@ def chat_view(out, kind, opts, question=None):
         notes.append("This question is unlike the ones CARE was calibrated on, so its error guarantee may not apply.")
     if kind == "numeric" and ans not in (None, "") and reply == "" and dec != "unavailable":
         notes.append("This answer states more than one possible final result, so no single number is shown. Check the working.")
-    ct = out.get("certified_target")
-    if ct is not None and out.get("target") is not None and abs(ct - out["target"]) > 1e-9 and out.get("answered_by") == "small" \
-            and dec == "keep_small":
-        notes.append("Short factual answers are certified at %d%% wrong, the strictest level available for this kind of question, "
-                     "so this answer is covered at %d%% rather than %d%%." % (round(ct * 100), round(ct * 100), round(out["target"] * 100)))
+    # Short factual answers kept at the 10%/15% settings are covered at 20% (certified_target). The chat page no longer
+    # shows a per-answer note for this (owner request, 6 Dec); the hint under the question box states it ("short facts: 20%"),
+    # and the API response keeps certified_target.
     if out.get("covered") is False and out.get("answered_by") == "small":
         notes.append("This question is outside the types CARE is certified for (%s), so this answer from your computer is "
                      "not covered by the error guarantee." % (out.get("outside_population") or "uncertified type"))

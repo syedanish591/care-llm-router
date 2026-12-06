@@ -86,3 +86,6 @@ Development results come from the 2,681 development questions; final results wil
 - No suggestion is requested while a question is being answered, so the local model is never slowed for a question.
 - On by default (`CARE_SUGGEST=1`), since it changes nothing unless the user picks it. `CARE_QUESTION_HELPER`,
   `no_rewrite` and the "Understood as" line are removed. Routing, certificates and thresholds are not involved.
+- 6 Dec, owner request: the per-answer note "Short factual answers are certified at 20% wrong…" is removed from the chat
+  page. The hint under the question box still says "short facts: 20%", and `/ask` and `/chat` responses are unchanged
+  apart from that note (the router still reports `certified_target`).
