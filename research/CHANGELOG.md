@@ -42,3 +42,13 @@ Development results come from the 2,681 development questions; final results wil
   give byte-identical thresholds; router certification equals the validated research code on 9,000 random cases; v4 artifacts
   unchanged (checksums); live check on Phi-3-mini routes 7 questions consistently with the v5 thresholds.
 - Status: built and validated side by side. Switching the deployed `artifacts/` to v5 awaits approval.
+
+## 2026-12-06 · Independent audit (branch `audit-2026-12`; nothing certified or reported was re-run)
+- Full report: `research/11_audit/AUDIT_REPORT.md`. Certificates, thresholds, artifacts, datasets and reported results unchanged.
+- Verified: serving router (v5f + v5t) = research pipelines on all 7,000 fresh questions (36,000 decisions, 0 differ);
+  Ollama 0.40.18 reproduces the 0.40.15 greedy answers (30/30 identical); every paper number matches the result tables.
+- Fixed (serving only): population filter (factual questions containing a number and long-form requests are escalated in
+  the certified configuration; 0 of 6,000 fresh certified questions affected); no headline number for ambiguous numeric
+  answers; grader checks now run as tests; DNS-rebinding host guard; accurate "large model unavailable" message; README.
+- Open, needs a decision: lenient numeric grading (107/1,639 dev labels "correct" while the shown number is wrong);
+  v4 (uncertified) is still the default router.

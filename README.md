@@ -21,7 +21,7 @@ First time on a new machine, or after upgrading scikit-learn: double-click **`sc
 | `care_collect/` | Model calls, answer parsers and signal collectors shared by data collection and serving. |
 | `artifacts/` | Trained model and certified thresholds (`care_model.joblib`, `care_thresholds.json`, `train_report.json`). |
 | `data/` | All datasets; see `data/README.md`. |
-| `tests/` | 76 unit tests (no Ollama or Groq needed). |
+| `tests/` | 110 automatic tests (no Ollama or Groq needed; they use the trained artifacts on disk and fake model clients). |
 | `scripts/` | Retrain-and-test, Groq connection check, live check, latency benchmark. |
 | `logs/` | Request log (`care_requests.jsonl`, query text hashed) and optional audit log. |
 | `docs/` | Router guide, project brief, literature analysis, early reports. |
@@ -39,7 +39,7 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 
 ## Commands (run from this folder)
     python3 -m care_router.train                     # retrain: data/ -> artifacts/
-    python3 -m unittest tests.test_router tests.test_service tests.test_monitor tests.test_collect_common
+    python3 -m pytest -q tests                       # all tests (or: python3 -m unittest discover -s tests -t .)
     python3 -m uvicorn care_service.app:app --host 127.0.0.1 --port 8000 --workers 1
     python3 -m scripts.live_check [--large]          # live smoke test (Ollama; Groq with --large)
     python3 -m scripts.latency_bench                 # latency benchmark
@@ -54,7 +54,8 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 | `CARE_MAX_CONCURRENT` | 2 | Simultaneous routings (Ollama is the bottleneck on 8 GB). |
 | `CARE_AUDIT_RATE` | 0 | Share of kept answers re-checked by the large model for drift monitoring. |
 | `CARE_LOG_QUERY_TEXT` | 0 | 1 = store query text in the log (default: hash and length only). |
-| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. `Start CARE.command` serves the v4 router (`artifacts/`) by default; set `CARE_ARTIFACTS=artifacts_v5f` for the certified v5 router (multiple choice and numeric only; text questions go to the large model). |
+| `CARE_ALLOWED_HOSTS` | `127.0.0.1,localhost,[::1]` | Host names the service answers to (blocks DNS-rebinding access from web pages); add your machine's name to serve on a network. |
+| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. `Start CARE.command` serves the v4 router (`artifacts/`) by default; set `CARE_ARTIFACTS=artifacts_v5f` for the certified v5 router (multiple choice and numeric at 10/15/20%; short factual text at 20% via `artifacts_v5t`, which the router loads automatically; text at 10/15% goes to the large model). |
 
 ## Operating notes
 - The guarantee holds while traffic resembles the calibration data. Watch `/monitor`; on an alert, label 100-300
@@ -63,3 +64,8 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 - Secrets: never commit `project-admin_accessKeys.csv` (listed in `.gitignore`); move it out of this folder and
   rotate any keys it contains. Rotate the Groq key used during development.
 - Decisions use the raw risk score; `risk_calibrated` in each answer is a display-only probability.
+- The default router (`artifacts/`, v4) is NOT certified: its thresholds predate the v5 protocol and it has no text model,
+  so the chat page's "at most X% wrong" applies only to the certified router (`CARE_ARTIFACTS=artifacts_v5f`).
+- The certified router answers locally only inside its certified populations (4-option multiple choice, calculations and
+  word problems, short factual questions); other questions, e.g. explanations or factual questions about a number, are
+  escalated (see `research/11_audit/AUDIT_REPORT.md`).
