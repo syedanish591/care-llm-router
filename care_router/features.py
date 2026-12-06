@@ -85,6 +85,58 @@ def answer_type_of(question):
     return "substring"
 
 
+# ---------------- serving population filter (audit 2026-12) ----------------
+# The certificates cover P_numeric = GSM8K/arithmetic word problems and calculations, and P_text = short TriviaQA-style
+# factual questions. answer_type_of() (frozen: it defines population membership) calls ANY question with a digit
+# numeric, so "Which 1960s band sang Yellow Submarine?" would be answered as a calculation ("1960") under the numeric
+# certificate, and nothing stopped "Explain gradient descent" from being served under the short-fact text certificate.
+# These two checks only ESCALATE such questions; they were designed on development and unused pool questions and verified
+# to keep every fresh calibration/test question in its population (research/11_audit/population_rules.py).
+_ARITH = re.compile(r"\d\s*[-+*/×÷^]\s*\(?-?\.?\d|\d\s*(plus|minus|times|divided by|multiplied by|over)\s*-?\d", re.I)
+_QTY_WIDE = re.compile(
+    r"\bhow (many|much|long|far|old|fast|tall|high|heavy|big|large|wide|deep|often|soon)\b|"
+    r"\bwhat(?:'s|\s+is|\s+was|\s+are|\s+were|\s+will be|\s+would be)\s+(the\s+|her\s+|his\s+|their\s+|its\s+|our\s+|my\s+)?"
+    r"(total|sum|difference|product|quotient|number|cost|price|value|average|mean|percent|percentage|ratio|area|"
+    r"perimeter|volume|speed|distance|amount|remainder|result|profit|loss|change|balance|time|age|weight|length|"
+    r"height|width|rate|fraction|probability|score|salary|income|revenue|savings|discount|tax|interest|square|cube|"
+    r"half|double|twice|answer|combined|final|minimum|maximum|least|greatest)\b|"
+    r"\b(calculate|compute|solve|evaluate|simplify|estimate|round|convert)\b|\bfind (out )?the\b|%|\bpercent\b|\$\s*\d", re.I)
+_MATH_CUE = re.compile(
+    r"\b(combined|total|average|sum|twice|thrice|times as|half|altogether|in all|remaining|left|each|per|more than|"
+    r"less than|fewer|older|younger|faster|slower|longer|shorter|costs?|price|pays?|paid|earns?|spends?|saves?|buys?|"
+    r"sells?|speed|distance|minutes|hours|days|weeks|months|miles|pounds|dollars|cents|meters|feet|inches|"
+    r"kilograms|grams|liters|gallons)\b|\$", re.I)
+_NUM_TOKEN = re.compile(r"\d+(?:[.,]\d+)?")
+_FACT_START = re.compile(r"^\W*(who|whom|whose|which|where|when|name|in which|in what year|on which|at which)\b", re.I)
+
+
+def looks_quantitative(question):
+    """True for calculations and word problems (the certified numeric population): an arithmetic expression, a
+    quantity question or calculation verb, two or more numbers, or numbers (digits or number words) together with
+    a word-problem cue."""
+    q = str(question)
+    if _FACT_START.match(q) and len(re.findall(r"[.?!](\s|$)", q.strip())) <= 1 and not (_ARITH.search(q) or _QTY_WIDE.search(q)):
+        return False                                  # "Who had a 70s No 1 hit ...?": a factual question about a number
+    n_digits = len(_NUM_TOKEN.findall(q))
+    n_all = n_digits + len(_NUMWORD.findall(q))
+    return bool(_ARITH.search(q) or _QTY_WIDE.search(q) or n_digits >= 2 or (n_all >= 2 and _MATH_CUE.search(q))
+                or (_NUMWORD.search(q) and _QTY.search(q)))
+
+
+_LONG_FORM = re.compile(
+    r"^\W*(please\s+)?(explain|describe|discuss|compare|contrast|differentiate|distinguish|elaborate|derive|prove|"
+    r"summari[sz]e|outline|write|draft|compose|list|illustrate|analy[sz]e|critique|argue|justify|teach)\b|"
+    r"^\W*(please\s+)?(walk me through|tell me (about|how|why)|give me\b|help me\b|can you (explain|describe|write|help|tell)|"
+    r"what do you think|what are your thoughts|what would you recommend|what should i\b|how (do|can|should|would) (i|we|you)\b|"
+    r"why (do|does|did|is|are|was|were|should|would|can)\b)", re.I)
+
+
+def looks_long_form(question):
+    """True for explanations, advice, writing and other long-form requests (no automatic grader; outside P_text)."""
+    q = str(question).strip()
+    return bool(_LONG_FORM.match(q)) or len(q.split()) > 150
+
+
 # ---------------- self-consistency (care_selfcons.run_row) ----------------
 def sc_features(sample_keys, greedy_key):
     k = len(sample_keys)
@@ -323,7 +375,7 @@ def parse_free_text(text):
             return build_prompt(q, opts), "mc", q, opts
         return q + "\n" + "\n".join("%s) %s" % (chr(65 + i), p) for i, p in enumerate(opts)), "unsupported_mc", q, opts
     body = _TAIL.sub("", t).strip()
-    kind = "numeric" if answer_type_of(body) == "numeric" else "text"
+    kind = "numeric" if (answer_type_of(body) == "numeric" and looks_quantitative(body)) else "text"
     return body, kind, body, None
 
 

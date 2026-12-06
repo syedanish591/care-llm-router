@@ -34,7 +34,8 @@ from . import config
 from .progress import emit
 from .clients import LargeModelClient, LargeModelUnavailable, SmallModelClient, SmallModelError
 from .features import (CONF, KN, LET, MC_PAT, STAGE1, STAGE2, answer_type_of, build_prompt, composite, display_text,
-                       embed, format_of, knn_features, normalize_prompt, orig_index, os_features, perm_features,
+                       embed, format_of, knn_features, looks_long_form, looks_quantitative, normalize_prompt, orig_index,
+                       os_features, perm_features,
                        sc_features, text_agree_features, short_agree_features, text_entity_features, text_question_answer_features, text_normalize, text_stage1_features)
 
 ANSWER_TYPES = ("numeric", "substring")
@@ -204,9 +205,20 @@ class CareRouter(object):
             answer_type = None                            # certified configuration: the prompt decides the answer type (R3)
         st = {"prompt": prompt, "fmtk": fmtk, "small_text": None,
               "fmt": "mc_letter" if fmtk == "mc" else (answer_type or answer_type_of(prompt))}
+        # Serving population filter (audit 2026-12; research/11_audit/population_rules.py). A question with a digit is not
+        # necessarily a calculation ("Which 1960s band ...?"); certified: outside both populations -> escalate;
+        # uncertified (v4): answered as text instead of being parsed as a number.
+        if fmtk == "nonmc" and st["fmt"] == "numeric" and answer_type is None and not looks_quantitative(prompt):
+            if self.certified:
+                res["lane"] = "skip_small (factual question containing a number: outside the certified populations)"
+                return self._escalate(res, st, use_large, second_opinion, t_start)
+            st["fmt"] = "substring"
         if self.certified.get("escalate_substring") and fmtk == "nonmc" and st["fmt"] == "substring":
             if self.text is None:
                 res["lane"] = "skip_small (text-answer question: outside the certified population)"
+                return self._escalate(res, st, use_large, second_opinion, t_start)
+            if looks_long_form(prompt):
+                res["lane"] = "skip_small (explanation or long-form request: outside the certified text population)"
                 return self._escalate(res, st, use_large, second_opinion, t_start)
             fmtk = st["fmtk"] = res["format"] = "text"       # certified text answers (A7)
 

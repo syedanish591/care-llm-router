@@ -1,0 +1,90 @@
+"""Regression tests for the 2026-12 audit fixes (no Ollama or Groq needed).
+    python3 -m unittest tests.test_audit -v"""
+import json
+import os
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("CARE_NO_AUTOAPP", "1")
+
+from care_router.features import answer_type_of, looks_long_form, looks_quantitative, parse_free_text  # noqa: E402
+
+
+class TestPopulationFilter(unittest.TestCase):
+    """A digit does not make a calculation; explanations are not short facts (research/11_audit/population_rules.py)."""
+
+    def test_factual_questions_with_numbers_are_not_calculations(self):
+        for q in ("Which 1960s band sang Yellow Submarine?", "Who won the 2010 FIFA World Cup?",
+                  "Who had a 70s No 1 hit with Billy, Don't Be A Hero?"):
+            self.assertEqual(answer_type_of(q), "numeric")          # the frozen rule, unchanged
+            self.assertFalse(looks_quantitative(q), q)
+            self.assertEqual(parse_free_text(q)[1], "text", q)
+
+    def test_calculations_and_word_problems_stay_numeric(self):
+        for q in ("What is 17 * 23?", "What is 1,234 + 5,678?", "Riya buys 4 pens at $3 each. How much does she pay?",
+                  "Sally Two is three years older than Granny Red. If Sally Four is 8 years old, what's the total age?",
+                  "When Marcus wakes up, his house is 40 degrees. He bakes for 3 hours. What is the final temperature?"):
+            self.assertTrue(looks_quantitative(q), q)
+            self.assertEqual(parse_free_text(q)[1], "numeric", q)
+
+    def test_long_form_requests(self):
+        for q in ("Explain gradient descent", "explain gradient descent", "Why is the sky blue?",
+                  "Compare TCP and UDP.", "Give me three tips for sleeping better", "How do I install Python?"):
+            self.assertTrue(looks_long_form(q), q)
+        for q in ("What is the capital of Australia?", "Derived from naval artillery, what is the top edge of a boat called?",
+                  "Composers Haydn and Schubert were born in which country?", "Give an example of an 'ordinal number'?",
+                  "Who wrote Hamlet?"):
+            self.assertFalse(looks_long_form(q), q)
+
+
+class TestRouterFilter(unittest.TestCase):
+    def _routers(self):
+        import joblib
+        from care_router.router import CareRouter
+        from tests.test_router import FakeLarge, FakeSmall
+        art = joblib.load(os.path.join(ROOT, "artifacts", "care_model.joblib"))
+        th = json.load(open(os.path.join(ROOT, "artifacts", "care_thresholds.json")))
+        cert = dict(art); cert["certified_configuration"] = {"escalate_substring": True, "ignore_answer_type_override": True,
+                                                              "escalate_novel": False}
+        text = {"bundle": {"cfg": {}, "knn": art["knn"], "models": {}}, "th": {"thresholds": {"0.2": {"text": {"threshold": 1.0}}}}}
+        s1, s2 = FakeSmall(text="The Beatles"), FakeSmall(text="The Beatles were the 1960s band.")
+        return (CareRouter(cert, th, small=s1, large=FakeLarge(answer="The Beatles"), text=text), s1,
+                CareRouter(art, th, small=s2, large=FakeLarge(answer="The Beatles")), s2)
+
+    def test_certified_router_escalates_out_of_population_before_the_small_model(self):
+        r, small, _, _ = self._routers()
+        out = r.route("Which 1960s band sang Yellow Submarine?", target=0.15)
+        self.assertIn("outside the certified populations", out["lane"])
+        out = r.route("Explain gradient descent", target=0.20)
+        self.assertIn("long-form", out["lane"])
+        self.assertEqual(small.calls, [])
+        self.assertEqual(out["answered_by"], "large")
+
+    def test_uncertified_router_answers_factual_number_questions_as_text(self):
+        _, _, v4, small = self._routers()
+        out = v4.route("Which 1960s band sang Yellow Submarine?", target=0.15, use_large=False)
+        self.assertNotEqual(out.get("answer"), "1960")            # not parsed as a calculation
+        self.assertIn("Beatles", str(out.get("answer")))
+        self.assertTrue(small.calls)                               # v4 still answers locally (its own, uncertified rules)
+
+
+class TestNumericDisplay(unittest.TestCase):
+    def test_conflicting_final_numbers_show_no_headline(self):
+        from care_service.chat import chat_view
+        v = chat_view({"decision": "keep_small", "answer": "336", "answered_by": "small",
+                       "answer_text": "The result is -11. Since 347 is larger than 336, the difference will be negative."},
+                      "numeric", None, question="What is 336 - 347?")
+        self.assertEqual(v["reply"], "")
+        self.assertEqual(v["layout"], "long")
+        self.assertTrue(any("more than one possible final result" in n for n in v["notes"]))
+
+    def test_clear_numbers_keep_their_headline(self):
+        from care_service.chat import chat_view
+        v = chat_view({"decision": "keep_small", "answer": "8", "answered_by": "small",
+                       "answer_text": "4 x $3 = $12, so the change is $20 - $12 = $8."}, "numeric", None, question="q")
+        self.assertEqual(v["reply"], "8")
+        self.assertEqual(v["layout"], "short")
+
+
+if __name__ == "__main__":
+    unittest.main()

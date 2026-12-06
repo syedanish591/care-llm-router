@@ -1,0 +1,219 @@
+{
+ "ollama_version_now": "0.40.18",
+ "frozen_version": "0.40.15",
+ "n": 30,
+ "same_text": 30,
+ "same_answer": 30,
+ "rows": [
+  {
+   "qid": "11436523a3793481",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "f2219dd8108eee14",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "31ce60e7fef920bf",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "1b595df635be602f",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "7ed5983562175192",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "066173614d6eab94",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "681d1ba7b42b8344",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "634397db058b9d26",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "c22893c97de4f8f9",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "457c387b9c06bdd0",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "662a370c5e62bfc6",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "f9c832939ed4adda",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "eb5bafe2429a9405",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "85ae8f12bdfd93d2",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "38c635e652aefb7b",
+   "fmtk": "mc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "effffce093209be3",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "f2d0122087999ec1",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "7c096e8d09afe5c5",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "2a4c1ac810c0ce1c",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "e8d3b6ec187ec393",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "10a43f03f156b5b3",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "29e3212f8273b5b3",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "a09913e416341fd7",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "8437bae2c2df146b",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 1.0587372630363467e-05
+  },
+  {
+   "qid": "e44f64b1a5f5f011",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "09dc2c9820361a93",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "f7487ee27c75570b",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "167cdd95aaa73813",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "80a0a5314aa3d8ef",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  },
+  {
+   "qid": "cca68747a6c12f57",
+   "fmtk": "nonmc",
+   "same_text": true,
+   "same_answer": true,
+   "lp_mean_diff": 0.0
+  }
+ ]
+}

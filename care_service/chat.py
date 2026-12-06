@@ -91,6 +91,22 @@ def _lead(text):
     return s.strip()
 
 
+def _ambiguous_number(text):
+    """Display only: True if the answer text supports more than one final number (audit 2026-12: on development data the
+    shown number was wrong while the grader accepted another stated result in 107 of 1,639 numeric answers; all 107
+    are ambiguous by this test)."""
+    from care_collect.common import candidate_numbers
+    vals = []
+    for x in candidate_numbers(text or ""):
+        try:
+            v = float(x)
+        except ValueError:
+            continue
+        if v not in vals:
+            vals.append(v)
+    return len(vals) > 1
+
+
 def _skip_headings(text):
     """Drop leading Markdown headings and rules so the one-sentence answer is not a title."""
     lines = str(text or "").splitlines()
@@ -139,6 +155,8 @@ def chat_view(out, kind, opts, question=None):
         reply = "Sorry, neither the local model nor the large model is available right now. Please check that Ollama is running and try again."
     elif kind == "mc" and opts and ans in LET:
         reply = "%s) %s" % (ans, opts[LET.index(ans)])
+    elif kind == "numeric" and ans not in (None, "") and _ambiguous_number(full):
+        reply = ""                                                # conflicting final results: show the working, no headline
     elif kind == "numeric" and ans not in (None, ""):
         reply = str(ans)
     elif kind == "unsupported_mc" and opts and _picked_letter(full or ans, len(opts)):
@@ -156,6 +174,8 @@ def chat_view(out, kind, opts, question=None):
         notes.append("Two large models disagreed on this question. Please verify the answer.")
     if out.get("novel_query"):
         notes.append("This question is unlike the ones CARE was calibrated on, so its error guarantee may not apply.")
+    if kind == "numeric" and ans not in (None, "") and reply == "" and dec != "unavailable":
+        notes.append("This answer states more than one possible final result, so no single number is shown. Check the working.")
     if "could not be parsed" in w:
         notes.append("The large model's answer had an unusual format; see the full answer.")
     who = out.get("answered_by")
@@ -172,7 +192,7 @@ def chat_view(out, kind, opts, question=None):
         layout = "long"                                           # the whole answer, formatted, is the reply
     elif kind not in ("mc", "unsupported_mc", "numeric", "text") and len(reply) > 280:
         layout = "long"
-    elif kind == "numeric" and ans in (None, "") and len(reply) > 280:
+    elif kind == "numeric" and (reply == "" or (ans in (None, "") and len(reply) > 280)):
         layout = "long"
     else:
         layout = "short"
