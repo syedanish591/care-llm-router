@@ -15,8 +15,8 @@ __pycache__/
 artifacts_v5/
 artifacts_v5_*/
 
-# v5-frozen: large binaries stay local (hashes in research/REGISTRY.md)
-artifacts_v5f/*.joblib
+# v5-frozen: large data files stay local (hashes in research/REGISTRY.md); the certified models in
+# artifacts_v5f/ are committed so a fresh clone can run the certified router
 research/6_frozen/fresh/rows.jsonl
 research/6_frozen/fresh/labels_sealed.jsonl
 research/6_frozen/fresh/large_answers.jsonl

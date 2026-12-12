@@ -1,0 +1,43 @@
+ 0 medium_mmlu     full -> escalate             fallback_small    3.6s
+ 1 medium_mmlu     full                         keep_small       10.7s
+ 2 medium_mmlu     fast_keep                    keep_small        1.2s
+ 3 medium_mmlu     full -> escalate             fallback_small    2.2s
+ 4 medium_mmlu     full -> escalate             fallback_small    3.0s
+ 5 medium_mmlu     full -> escalate             fallback_small    3.3s
+ 6 medium_mmlu     full                         keep_small        1.8s
+ 7 medium_mmlu     fast_keep                    keep_small        0.9s
+ 8 medium_mmlu     fast_escalate -> escalate    fallback_small    5.9s
+ 9 medium_mmlu     full -> escalate             fallback_small    2.1s
+10 medium_mmlu     full                         keep_small        3.1s
+11 medium_mmlu     full -> escalate             fallback_small    3.8s
+12 medium_mmlu     full                         keep_small        2.6s
+13 medium_mmlu     full -> escalate             fallback_small    6.7s
+14 hard_math       fast_keep                    keep_small        9.0s
+15 hard_math       fast_escalate -> escalate    fallback_small   32.5s
+16 hard_math       fast_keep                    keep_small        5.9s
+17 hard_math       fast_keep                    keep_small        2.6s
+18 hard_math       full                         keep_small      128.0s
+19 hard_math       fast_escalate -> escalate    fallback_small   44.4s
+20 hard_math       fast_keep                    keep_small       17.4s
+21 hard_math       fast_keep                    keep_small        7.5s
+22 easy_arithmetic fast_keep                    keep_small        1.2s
+23 easy_arithmetic fast_keep                    keep_small        0.8s
+24 easy_arithmetic fast_keep                    keep_small        0.7s
+25 easy_arithmetic full                         keep_small       27.4s
+26 easy_arithmetic fast_keep                    keep_small        6.6s
+27 easy_arithmetic fast_keep                    keep_small        3.5s
+28 text_dev        full                         keep_small       12.5s
+29 text_dev        full                         keep_small       18.3s
+30 text_dev        fast_keep                    keep_small        1.6s
+31 text_dev        full                         keep_small       40.2s
+32 text_dev        full                         keep_small       19.9s
+33 text_dev        full                         keep_small       32.0s
+34 text_dev        full                         keep_small       27.4s
+35 text_dev        full                         keep_small       26.3s
+36 text_dev        full                         keep_small       41.8s
+37 text_dev        full                         keep_small       90.0s
+38 text_dev        full                         keep_small       16.1s
+39 text_dev        full                         keep_small      100.1s
+40 text_dev        full                         keep_small       99.7s
+41 text_dev        full                         keep_small      116.7s
+done: /Users/syeddanish/Projects/llmRouter/research/10_latency/runs/par2.jsonl

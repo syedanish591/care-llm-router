@@ -74,3 +74,10 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
   questions (explanations, factual questions about a number) get a text risk check and are kept locally when it is
   confident, labelled "not covered by the error guarantee"; set `CARE_OUTSIDE_POPULATION=escalate` to send them to the
   large model instead.
+
+## Licence and third-party material
+- The code in this repository is released under the MIT licence (see `LICENSE`).
+- Questions in `data/` and `research/` come from MMLU, GSM8K and TriviaQA, and stay under their own licences; see
+  each dataset's original source before reusing them.
+- The chat page bundles marked, DOMPurify and KaTeX in `care_service/static/vendor/`, each with its licence file.
+- Model answers were produced by Phi-3-mini (via Ollama) and gpt-oss-120b (via Groq).
