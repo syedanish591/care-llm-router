@@ -4,8 +4,9 @@ project-admin_accessKeys.csv
 .env
 *.pem
 # machine-specific / generated
+# (/logs/ is the service log folder; research run logs are committed)
 # (artifacts/ holds the earlier v4 router that the unit tests use; it is committed)
-logs/
+/logs/
 archive/
 __pycache__/
 *.pyc

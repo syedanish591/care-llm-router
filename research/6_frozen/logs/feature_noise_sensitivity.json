@@ -1,0 +1,14 @@
+{
+ "0.0036": {
+  "max_abs_change_s1": 0.1046,
+  "max_abs_change_s2": 0.1056,
+  "p99_abs_change_s2": 0.0259,
+  "share_s2_change_gt_0.01": 0.0203
+ },
+ "0.01": {
+  "max_abs_change_s1": 0.1123,
+  "max_abs_change_s2": 0.1156,
+  "p99_abs_change_s2": 0.0368,
+  "share_s2_change_gt_0.01": 0.0533
+ }
+}

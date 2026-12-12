@@ -1,0 +1,129 @@
+== Wed Nov 25 09:47:18 IST 2026 fresh text collection
+to do: 2000 (already done 0)
+[25/2000] 10.0s/question; ~5.5 h left
+[50/2000] 11.2s/question; ~6.1 h left
+[75/2000] 11.0s/question; ~5.9 h left
+[100/2000] 11.4s/question; ~6.0 h left
+[125/2000] 11.0s/question; ~5.7 h left
+[150/2000] 10.8s/question; ~5.5 h left
+[175/2000] 10.6s/question; ~5.4 h left
+[200/2000] 10.4s/question; ~5.2 h left
+[225/2000] 10.3s/question; ~5.1 h left
+[250/2000] 10.4s/question; ~5.1 h left
+[275/2000] 10.5s/question; ~5.0 h left
+[300/2000] 16.1s/question; ~7.6 h left
+[325/2000] 48.6s/question; ~22.6 h left
+[350/2000] 50.2s/question; ~23.0 h left
+[375/2000] 112.4s/question; ~50.8 h left
+[400/2000] 107.2s/question; ~47.6 h left
+[425/2000] 102.6s/question; ~44.9 h left
+[450/2000] 98.2s/question; ~42.3 h left
+== Wed Nov 25 22:09:54 IST 2026 fresh text collection
+to do: 1550 (already done 450)
+[25/1550] 11.5s/question; ~4.9 h left
+[50/1550] 11.3s/question; ~4.7 h left
+[75/1550] 11.9s/question; ~4.9 h left
+[100/1550] 11.6s/question; ~4.7 h left
+[125/1550] 11.8s/question; ~4.7 h left
+[150/1550] 12.1s/question; ~4.7 h left
+[175/1550] 12.4s/question; ~4.7 h left
+[200/1550] 12.6s/question; ~4.7 h left
+[225/1550] 12.6s/question; ~4.7 h left
+[250/1550] 12.7s/question; ~4.6 h left
+[275/1550] 12.7s/question; ~4.5 h left
+[300/1550] 12.8s/question; ~4.4 h left
+[325/1550] 12.9s/question; ~4.4 h left
+[350/1550] 13.0s/question; ~4.3 h left
+[375/1550] 13.1s/question; ~4.3 h left
+[400/1550] 13.1s/question; ~4.2 h left
+[425/1550] 13.1s/question; ~4.1 h left
+[450/1550] 13.1s/question; ~4.0 h left
+[475/1550] 13.1s/question; ~3.9 h left
+[500/1550] 13.3s/question; ~3.9 h left
+[525/1550] 13.4s/question; ~3.8 h left
+[550/1550] 13.3s/question; ~3.7 h left
+[575/1550] 13.3s/question; ~3.6 h left
+[600/1550] 13.3s/question; ~3.5 h left
+[625/1550] 13.2s/question; ~3.4 h left
+[650/1550] 13.3s/question; ~3.3 h left
+[675/1550] 13.4s/question; ~3.3 h left
+[700/1550] 13.4s/question; ~3.2 h left
+[725/1550] 13.4s/question; ~3.1 h left
+[750/1550] 13.3s/question; ~3.0 h left
+[775/1550] 13.3s/question; ~2.9 h left
+[800/1550] 13.2s/question; ~2.8 h left
+[825/1550] 13.2s/question; ~2.7 h left
+[850/1550] 13.2s/question; ~2.6 h left
+[875/1550] 13.1s/question; ~2.5 h left
+[900/1550] 13.1s/question; ~2.4 h left
+[925/1550] 42.0s/question; ~7.3 h left
+== Thu Nov 26 09:34:31 IST 2026 fresh text collection
+to do: 619 (already done 1381)
+[25/619] 9.1s/question; ~1.5 h left
+[50/619] 9.0s/question; ~1.4 h left
+[75/619] 9.4s/question; ~1.4 h left
+[100/619] 9.5s/question; ~1.4 h left
+[125/619] 9.8s/question; ~1.3 h left
+[150/619] 9.8s/question; ~1.3 h left
+[175/619] 9.8s/question; ~1.2 h left
+[200/619] 10.0s/question; ~1.2 h left
+[225/619] 10.0s/question; ~1.1 h left
+[250/619] 10.1s/question; ~1.0 h left
+[275/619] 10.1s/question; ~1.0 h left
+[300/619] 10.1s/question; ~0.9 h left
+[325/619] 10.2s/question; ~0.8 h left
+[350/619] 10.3s/question; ~0.8 h left
+[375/619] 10.3s/question; ~0.7 h left
+[400/619] 10.3s/question; ~0.6 h left
+[425/619] 10.3s/question; ~0.6 h left
+[450/619] 10.4s/question; ~0.5 h left
+[475/619] 10.4s/question; ~0.4 h left
+[500/619] 10.5s/question; ~0.3 h left
+[525/619] 10.7s/question; ~0.3 h left
+[550/619] 10.7s/question; ~0.2 h left
+[575/619] 10.7s/question; ~0.1 h left
+[600/619] 10.7s/question; ~0.1 h left
+[619/619] 10.7s/question; ~0.0 h left
+== Thu Nov 26 11:24:41 IST 2026 single text certification
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/pandas/core/indexes/base.py", line 3653, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 147, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 176, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7080, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'prompt'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "research/9_text/certify_text.py", line 56, in <module>
+    main()
+  File "research/9_text/certify_text.py", line 30, in main
+    cal, missing = load_fresh("calibration", with_labels=True)
+  File "/Users/syeddanish/Projects/llmRouter/research/9_text/text_data.py", line 55, in load_fresh
+    d = _frame(rows, q)
+  File "/Users/syeddanish/Projects/llmRouter/research/9_text/text_data.py", line 23, in _frame
+    d["query"] = d["prompt"]; d["fmtk"] = "text"; d["format"] = "substring"
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/pandas/core/frame.py", line 3761, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/pandas/core/indexes/base.py", line 3655, in get_loc
+    raise KeyError(key) from err
+KeyError: 'prompt'
+STOP: certification failed
+== Thu Nov 26 11:31:00 IST 2026 fresh text collection
+to do: 0 (already done 2000)
+== Thu Nov 26 11:31:02 IST 2026 single text certification
+ alpha procedure  n_planned  n_eff  n_rows  n_B  start_index  threshold   N   K        U
+  0.20       v5b       1000   1000    1000    0          2.0   0.356876 464  71 0.186710
+  0.20       v5c       1000   1000    1000    0          NaN   0.294878 397  50 0.181830
+  0.25       v5b       1000   1000    1000    0          1.0   0.478386 563 120 0.246992
+  0.25       v5c       1000   1000    1000    0          NaN   0.353903 464  72 0.210052
+  0.30       v5b       1000   1000    1000    0          1.0   0.579367 650 168 0.291660
+  0.30       v5c       1000   1000    1000    0          NaN   0.531474 601 140 0.286965
+== Thu Nov 26 11:31:05 IST 2026 single text test evaluation (certificate commit 4350d477da923fb1cfa3fb2570a404abee8a41d3)
+ alpha  kept  kept_err                              kept_err_ci95  within_target  small_passes
+  0.20 0.477  0.169811   [0.13720324416029825, 0.206576029084219]           True         3.220
+  0.25 0.586  0.225256 [0.19203550571159325, 0.26127299912798024]           True         3.085
+  0.30 0.668  0.257485  [0.22471138279513778, 0.2924176627874976]           True         2.788
+== Thu Nov 26 11:31:12 IST 2026 TEXT_PIPELINE_DONE

@@ -1,35 +1,51 @@
-# CARE router core (v4)
+# CARE router guide
 
 Routes each query to the local small model (Phi-3-mini via Ollama) or the large model (gpt-oss-120b on Groq),
-keeping a small-model answer only when its calibrated risk is below the threshold certified for the query's format.
+keeping a small-model answer only when its risk is below the threshold certified for the query's answer type.
 
-## Setup (on the serving machine)
-    python3 -m care_router.train                                   # reads data/, writes artifacts/ (THIS machine's scikit-learn)
-    python3 -m unittest tests.test_router tests.test_service tests.test_monitor tests.test_collect_common   # no Ollama/Groq needed
-    python3 -m scripts.live_check                                  # live smoke test with Ollama (no Groq)
+Two routers are in the repository:
+- `artifacts_v5f/` (with `artifacts_v5t/` for short text answers): the **certified router**. Use this one.
+- `artifacts/`: the earlier v4 router. It is not certified and is kept for the unit tests.
 
-## Use
+## Setup
+No training is needed: the certified models are in the repository. They are tied to scikit-learn 1.3.2.
+
+    pip install -r requirements.txt
+    ollama pull phi3:mini
+    CARE_NO_AUTOAPP=1 python3 -m pytest -q tests        # no Ollama or Groq needed
+    CARE_ARTIFACTS=artifacts_v5f python3 -m scripts.live_check   # live check with Ollama (add --large for Groq)
+
+## Use from Python
     from care_router import CareRouter
     from care_router.features import build_prompt
-    r = CareRouter.load()          # artifacts/ by default
+    r = CareRouter.load("artifacts_v5f")      # loads the text component from artifacts_v5t automatically
+    r.warmup()                                # loads Phi-3-mini once, so the first query is not slow
     r.route("What is 17 * 23?", target=0.15)
     r.route(build_prompt("Which planet is red?", ["Venus", "Mars", "Jupiter", "Saturn"]), target=0.15, second_opinion=True)
 
-`target` is the certified error budget on kept answers: 0.10, 0.15 (default) or 0.20.
-Set `GROQ_API_KEY` in the environment for escalations; without it, escalated queries fall back to the small
-model and are flagged `uncertain`.
+`target` is the certified error target on kept answers: 0.10, 0.15 (default) or 0.20 for multiple-choice and numeric
+questions. Short factual questions are certified at 0.20, 0.25 and 0.30; at 0.10 and 0.15 they use the 0.20 text
+certificate, and the result reports `certified_target` (set `CARE_TEXT_BELOW_MIN=escalate` to escalate them instead).
+Set `GROQ_API_KEY` for escalations; without it, escalated queries fall back to the small model and are flagged
+`uncertain`.
 
 ## Result fields
-decision (keep_small / escalate / fallback_small), answered_by, answer, answer_text, format, lane
-(fast_keep / full / fast_escalate / skip_small / escalate reasons), risk_calibrated (display only), risk_stage1, risk_stage2, composite, threshold,
-small_calls, warning, uncertain, timings, router_version.
+decision (keep_small / escalate / fallback_small / unavailable), answered_by, answer, answer_text, format, lane
+(fast_keep / full / fast_escalate / skip_small / escalate reasons), risk_calibrated (display only), risk_stage1,
+risk_stage2, composite, threshold, certified_target, covered, outside_population, small_calls, warning, uncertain,
+large_cached, timings, router_version.
 
 ## Limits
-* Prompts must follow the calibration templates (4-option MC built with `build_prompt`; plain questions otherwise).
+* Prompts must follow the calibration templates (4-option multiple choice built with `build_prompt`; plain questions
+  otherwise).
 * The guarantee holds for queries resembling the calibration data (exchangeability); monitor drift in production.
-* Non-MC questions are graded as numeric or text from the QUESTION wording (`answer_type_of`); pass
-  `answer_type=` to override.
-* Retrain (`care_router.train`) after any change to the small model, Ollama build, prompts or decoding settings.
+* Questions outside the certified types (explanations and other long-form requests, factual questions that merely
+  contain a number) are marked `covered: false`. By default they get the text risk check at its strictest threshold;
+  set `CARE_OUTSIDE_POPULATION=escalate` to send them to the large model.
+* Non-multiple-choice questions are graded as numeric or text from the question wording; pass `answer_type=` to
+  override.
+* The certificates assume the same small model, Ollama build, prompts and decoding settings. After any change, the
+  router must be re-certified on fresh data under the frozen protocol (`docs/REPRODUCIBILITY.md`).
 
 ## Failure handling (hardened)
 | Situation | Behaviour |
@@ -46,18 +62,23 @@ small_calls, warning, uncertain, timings, router_version.
 Call `router.warmup()` once at start-up so the first query does not pay Phi-3-mini's ~10 s load time.
 
 ## Service (FastAPI)
-    double-click run_service.command          # or: python3 -m uvicorn care_service.app:app --host 127.0.0.1 --port 8000
-    open http://127.0.0.1:8000/docs           # interactive API page
+    CARE_ARTIFACTS=artifacts_v5f python3 -m uvicorn care_service.app:app --host 127.0.0.1 --port 8000 --workers 1
+    open http://127.0.0.1:8000/docs           # interactive API page (on macOS: double-click Start CARE.command)
 
     curl -s -X POST http://127.0.0.1:8000/ask -H 'Content-Type: application/json' \
          -d '{"question": "Which planet is red?", "options": ["Venus","Mars","Jupiter","Saturn"], "target": 0.15}'
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /ask` | route one query: `query` (full prompt) or `question` (+ 4 `options`), `target`, `answer_type`, `second_opinion`, `use_large` |
+| `GET /` | Chat page |
+| `POST /chat` | Chat API: any question; CARE detects the type and returns a readable reply, where it came from and any notes |
+| `POST /ask` | Route one query: `query` (full prompt) or `question` (+ 4 `options`), `target`, `answer_type`, `second_opinion`, `use_large`, `fast` |
+| `POST /suggest` | "Did you mean" suggestion for a short or misspelt question (never applied automatically) |
+| `GET /progress/{id}` | Routing stage of a request that sent this `progress_id` |
 | `GET /health` | Ollama reachable, Groq key present, circuit breaker, Groq tokens used in 24 h, artifact fingerprint |
-| `GET /metrics` | request counts by decision/lane/format, escalation and kept-local rates, p50/p95 latency |
-| `GET /targets` | calibrated targets (0.10 / 0.15 / 0.20) and the default |
+| `GET /metrics` | Request counts by decision, lane and format, escalation and kept-local rates, latency |
+| `GET /monitor` | Drift status and shadow-audit estimate of the kept-answer error |
+| `GET /targets` | Certified targets and the default |
 
 Guards (environment variables): `CARE_REQUEST_TIMEOUT` (90 s, then HTTP 504), `CARE_MAX_CONCURRENT` (2 routings at once,
 others wait `CARE_QUEUE_WAIT` 30 s then HTTP 503), Groq circuit breaker (`CARE_BREAKER_FAILURES` 3 failures ->
@@ -66,20 +87,21 @@ others wait `CARE_QUEUE_WAIT` 30 s then HTTP 503), Groq circuit breaker (`CARE_B
 text stored only with `CARE_LOG_QUERY_TEXT=1`). Run a single worker process: the guards keep their state in memory.
 
 ## Latency features
-* **Fast replies** (`fast=true`, chat default ON): for number/text questions the router skips the 3 extra local checks and
-  keeps the answer only if its one-pass (stage-1) risk is below a threshold calibrated separately for this mode
-  (Learn-then-Test with delta/4). 100-split test, non-MC: kept local 15.9 / 61.5 / 88.5 %, kept error 2.4 / 10.4 / 15.6 %,
-  violations 4 / 5 / 2 % at the 10 / 15 / 20 % targets. Multiple choice keeps its (cheap, ~1 s) extra checks.
-* **Keep-warm**: the service pings Phi-3-mini every `CARE_KEEP_WARM` s (240) so Ollama never unloads it (saves ~2.5 s).
-* **Repeat cache**: identical questions with the same settings are answered instantly (`CARE_CACHE_SIZE` 500,
-  `CARE_CACHE_TTL` 3600 s). Fallback/failed answers are never cached.
+* **Fast replies** (`fast=true`, chat default on): numeric questions skip the 3 extra local checks and are kept only if
+  their one-pass (stage-1) risk is below a threshold certified separately for this mode. On the fresh test set, Fast
+  mode kept 81.5% of numeric questions (8.3% error) at the 10% target and made the same decisions as full mode at 15%
+  and 20%. Multiple-choice questions keep their extra checks.
+* **Keep-warm**: the service pings Phi-3-mini every `CARE_KEEP_WARM` seconds (240) so Ollama does not unload it.
+* **Repeat cache**: identical questions with the same settings are answered instantly (`CARE_CACHE_SIZE` 500;
+  `CARE_CACHE_TTL` 0 keeps them until CARE restarts). Large-model answers are also remembered until restart
+  (`CARE_REMEMBER_LARGE`). Nothing is written to disk, and failed answers are never cached.
 
-## Monitoring and recalibration
-* `GET /monitor`: per-format drift status from the request log (PSI of stage-1 risk vs the calibration reference;
-  PSI of query similarity; novelty rate) -> ok / warn / alert, plus the shadow-audit estimate below.
-* **Shadow audit** (`CARE_AUDIT_RATE`, e.g. 0.05): a random share of answers KEPT locally is re-asked to the large model
-  in the background (MC and numeric only). Disagreement is used as a proxy error label; `/monitor` reports the kept-answer
-  error with a Clopper-Pearson upper bound per format/target/mode and, if the bound exceeds the target, a stricter
-  threshold suggestion. Thresholds are never changed automatically.
-* Full recalibration: collect labelled queries from the new traffic (100-300 per format restored the guarantee in our
-  leave-one-dataset-out test) and rerun `python3 -m care_router.train`.
+## Monitoring
+* `GET /monitor`: per-format drift status from the request log (PSI of stage-1 risk against the calibration reference,
+  PSI of query similarity, novelty rate): ok, warn or alert, plus the shadow-audit estimate below.
+* **Shadow audit** (`CARE_AUDIT_RATE`, for example 0.05): a random share of answers kept locally is re-asked to the
+  large model in the background (multiple choice and numeric only). Disagreement is used as a proxy error label;
+  `/monitor` reports the kept-answer error with a Clopper-Pearson upper bound per format, target and mode and, if the
+  bound exceeds the target, suggests a stricter threshold. Thresholds are never changed automatically.
+* On an alert, collect labelled queries from the new traffic (100–300 per format restored the guarantee in the
+  development leave-one-dataset-out test) and re-certify.

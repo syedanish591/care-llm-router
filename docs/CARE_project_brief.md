@@ -4,6 +4,11 @@
 **Status (Nov 2026):** working router core + FastAPI service + chat UI on a MacBook Air M3 (8 GB); evaluation done; paper not yet written.
 **Name:** "CARE" (proposed expansion: Calibrated Abstention and Risk-controlled Escalation; not final).
 
+> **Note (Dec 2026):** this brief is a snapshot of the development phase (v4 router, November 2026) and is kept as a
+> record. Its numbers come from 100 random splits of the development data. The method was later revised (v5), frozen
+> and certified once on fresh data; those are the reported results (see the main `README.md`,
+> `research/6_frozen/results/` and `research/9_text/results/`). The paper has since been written and submitted.
+
 ---
 
 ## 1. Problem and idea
@@ -86,8 +91,8 @@
 - Learned "hard question" gate: gated 0.3% → useless; simple rule (skip small model for MC at 10%) kept.
 - Multiple choice at a 10% target is not certifiable with final thresholds; 5% not certifiable at this data size.
 
-## 7. Software (folder `/Users/syeddanish/Projects/llmRouter/`)
-- `care_router/` (router.py, features.py, clients.py, train.py, monitor.py, config.py); `care_service/` (FastAPI app.py, chat.py UI, guards.py, settings.py); `tests/` (46 unit tests); `care_artifacts/` (model + thresholds, Mac-trained).
+## 7. Software (at the time of this brief)
+- `care_router/` (router.py, features.py, clients.py, train.py, monitor.py, config.py); `care_service/` (FastAPI app.py, chat.py UI, guards.py, settings.py); `tests/` (46 unit tests); `artifacts/` (model + thresholds, Mac-trained).
 - Endpoints: `/` chat page (one box + Most accurate / Balanced / Most local + Fast replies), `/chat`, `/ask` (developer API), `/health`, `/metrics`, `/monitor`, `/targets`.
 - Guards: 90 s request timeout, 2 concurrent routings, Groq circuit breaker, 180K-token daily budget, JSON-lines request log (query hashed), artifact fingerprint on every answer, optional API key, keep-warm, repeat cache.
 - Key data files: `phaseB_unified_fmt.csv` (master table), `care_perm.csv`, `care_selfcons.csv`, `care_optscore.csv`, `care_rtsignal.csv`, `care_full_results.csv`.

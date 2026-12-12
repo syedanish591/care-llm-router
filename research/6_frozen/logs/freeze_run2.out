@@ -1,0 +1,9 @@
+{
+ "ollama_version": true,
+ "model_digest": true,
+ "logprobs": true,
+ "determinism_probe": true,
+ "escalate_novel_off": true,
+ "v4_artifacts_unchanged": true
+} 
+ALL OK

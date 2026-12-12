@@ -1,0 +1,8 @@
+               kept_0.10  err_0.10  kept_0.15  err_0.15  kept_0.20  err_0.20  auroc_s1  auroc_s2
+variant                                                                                         
+short                0.0       NaN     0.0000       NaN     0.1904    0.1477    0.7407    0.8093
+short+A              0.0       NaN     0.0111    0.1525     0.1936    0.1377    0.7407    0.8090
+short+ENT            0.0       NaN     0.0204    0.1443     0.1797    0.1419    0.7407    0.8177
+short+Q              0.0       NaN     0.0097    0.0998     0.1995    0.1364    0.7402    0.8087
+short+Q+A+ENT        0.0       NaN     0.0235    0.1377     0.2033    0.1402    0.7402    0.8167
+variants tried: ['short', 'short+Q', 'short+A', 'short+ENT', 'short+Q+A+ENT']

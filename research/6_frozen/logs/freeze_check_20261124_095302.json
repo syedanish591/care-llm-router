@@ -1,0 +1,31 @@
+{
+ "time": "2026-11-24 09:50:30",
+ "checks": {
+  "ollama_version": {
+   "value": "0.40.15",
+   "ok": true
+  },
+  "model_digest": {
+   "value": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9",
+   "ok": true
+  },
+  "logprobs": {
+   "ok": true
+  },
+  "determinism_probe": {
+   "prompts": 20,
+   "text_differences": [],
+   "max_feature_abs_diff": 0.0036393404006958008,
+   "ok": true
+  },
+  "escalate_novel_off": {
+   "ok": true
+  }
+ },
+ "env": {
+  "OLLAMA_NUM_PARALLEL": null,
+  "CARE_SMALL_WORKERS": null,
+  "CARE_ESCALATE_NOVEL": null
+ },
+ "ok": true
+}

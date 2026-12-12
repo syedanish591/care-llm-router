@@ -1,0 +1,276 @@
+== Sat Nov 21 21:19:47 IST 2026 session start
+{
+ "ollama_version": true,
+ "model_digest": true,
+ "logprobs": true,
+ "determinism_probe": true,
+ "escalate_novel_off": true
+} 
+ALL OK
+to do: 5000 (already done 0)
+[25/5000] 15.5s/question; ~21.4 h left
+[50/5000] 15.2s/question; ~20.9 h left
+== Sat Nov 21 22:38:26 IST 2026 session start
+{
+ "ollama_version": true,
+ "model_digest": true,
+ "logprobs": true,
+ "determinism_probe": true,
+ "escalate_novel_off": true
+} 
+ALL OK
+to do: 4930 (already done 70)
+== Sun Nov 22 00:25:39 IST 2026 session start
+{
+ "ollama_version": true,
+ "model_digest": true,
+ "logprobs": true,
+ "determinism_probe": true,
+ "escalate_novel_off": true
+} 
+ALL OK
+to do: 4919 (already done 81)
+[25/4919] 16.8s/question; ~22.8 h left
+[50/4919] 19.8s/question; ~26.8 h left
+[75/4919] 17.0s/question; ~22.9 h left
+[100/4919] 17.1s/question; ~22.8 h left
+[125/4919] 17.7s/question; ~23.6 h left
+[150/4919] 17.8s/question; ~23.5 h left
+[175/4919] 16.7s/question; ~22.0 h left
+[200/4919] 16.9s/question; ~22.2 h left
+[225/4919] 16.9s/question; ~22.0 h left
+[250/4919] 16.9s/question; ~22.0 h left
+[275/4919] 17.4s/question; ~22.4 h left
+[300/4919] 17.2s/question; ~22.1 h left
+[325/4919] 16.8s/question; ~21.4 h left
+[350/4919] 16.7s/question; ~21.2 h left
+[375/4919] 16.3s/question; ~20.6 h left
+[400/4919] 16.4s/question; ~20.6 h left
+[425/4919] 16.2s/question; ~20.2 h left
+[450/4919] 16.0s/question; ~19.9 h left
+[475/4919] 15.9s/question; ~19.6 h left
+[500/4919] 15.7s/question; ~19.2 h left
+[525/4919] 15.5s/question; ~18.9 h left
+[550/4919] 15.6s/question; ~18.9 h left
+[575/4919] 15.2s/question; ~18.3 h left
+[600/4919] 14.9s/question; ~17.8 h left
+[625/4919] 14.9s/question; ~17.8 h left
+[650/4919] 14.7s/question; ~17.5 h left
+[675/4919] 14.9s/question; ~17.6 h left
+[700/4919] 15.0s/question; ~17.5 h left
+[725/4919] 14.8s/question; ~17.2 h left
+[750/4919] 14.7s/question; ~17.0 h left
+[775/4919] 14.6s/question; ~16.8 h left
+[800/4919] 14.5s/question; ~16.6 h left
+== Mon Nov 23 10:02:02 IST 2026 session start
+{
+ "ollama_version": true,
+ "model_digest": true,
+ "logprobs": true,
+ "determinism_probe": true,
+ "escalate_novel_off": true
+} 
+ALL OK
+to do: 4100 (already done 900)
+[25/4100] 16.8s/question; ~19.0 h left
+[50/4100] 19.8s/question; ~22.3 h left
+[75/4100] 17.0s/question; ~19.0 h left
+[100/4100] 17.9s/question; ~19.9 h left
+[125/4100] 17.0s/question; ~18.8 h left
+[150/4100] 16.3s/question; ~17.9 h left
+[175/4100] 15.5s/question; ~16.9 h left
+[200/4100] 15.1s/question; ~16.3 h left
+[225/4100] 14.6s/question; ~15.8 h left
+[250/4100] 14.4s/question; ~15.4 h left
+[275/4100] 14.7s/question; ~15.6 h left
+[300/4100] 14.9s/question; ~15.7 h left
+[325/4100] 15.2s/question; ~15.9 h left
+[350/4100] 15.2s/question; ~15.8 h left
+[375/4100] 15.6s/question; ~16.2 h left
+[400/4100] 15.6s/question; ~16.0 h left
+[425/4100] 15.8s/question; ~16.1 h left
+[450/4100] 15.8s/question; ~16.1 h left
+[475/4100] 16.0s/question; ~16.1 h left
+[500/4100] 15.8s/question; ~15.8 h left
+[525/4100] 15.6s/question; ~15.5 h left
+[550/4100] 15.6s/question; ~15.4 h left
+[575/4100] 15.7s/question; ~15.4 h left
+[600/4100] 15.8s/question; ~15.3 h left
+[625/4100] 15.7s/question; ~15.1 h left
+[650/4100] 15.5s/question; ~14.8 h left
+[675/4100] 15.3s/question; ~14.6 h left
+[700/4100] 15.4s/question; ~14.5 h left
+[725/4100] 15.4s/question; ~14.4 h left
+[750/4100] 15.2s/question; ~14.1 h left
+[775/4100] 20.2s/question; ~18.6 h left
+[800/4100] 19.8s/question; ~18.2 h left
+[825/4100] 19.6s/question; ~17.8 h left
+[850/4100] 19.3s/question; ~17.5 h left
+[875/4100] 19.4s/question; ~17.3 h left
+[900/4100] 19.0s/question; ~16.9 h left
+[925/4100] 18.9s/question; ~16.7 h left
+[950/4100] 18.7s/question; ~16.4 h left
+[975/4100] 18.7s/question; ~16.2 h left
+[1000/4100] 18.5s/question; ~15.9 h left
+[1025/4100] 18.3s/question; ~15.6 h left
+[1050/4100] 18.2s/question; ~15.5 h left
+[1075/4100] 18.2s/question; ~15.3 h left
+[1100/4100] 18.3s/question; ~15.2 h left
+[1125/4100] 18.2s/question; ~15.0 h left
+[1150/4100] 18.0s/question; ~14.8 h left
+[1175/4100] 17.8s/question; ~14.5 h left
+[1200/4100] 17.8s/question; ~14.4 h left
+[1225/4100] 17.8s/question; ~14.3 h left
+[1250/4100] 17.7s/question; ~14.0 h left
+[1275/4100] 17.6s/question; ~13.8 h left
+[1300/4100] 17.5s/question; ~13.6 h left
+[1325/4100] 17.4s/question; ~13.4 h left
+[1350/4100] 17.3s/question; ~13.2 h left
+[1375/4100] 17.3s/question; ~13.1 h left
+[1400/4100] 17.2s/question; ~12.9 h left
+[1425/4100] 17.1s/question; ~12.7 h left
+[1450/4100] 17.2s/question; ~12.6 h left
+[1475/4100] 17.1s/question; ~12.5 h left
+[1500/4100] 17.0s/question; ~12.3 h left
+[1525/4100] 16.9s/question; ~12.1 h left
+[1550/4100] 17.0s/question; ~12.0 h left
+[1575/4100] 16.9s/question; ~11.9 h left
+[1600/4100] 16.8s/question; ~11.7 h left
+[1625/4100] 16.8s/question; ~11.5 h left
+[1650/4100] 16.8s/question; ~11.4 h left
+[1675/4100] 16.7s/question; ~11.2 h left
+[1700/4100] 16.7s/question; ~11.2 h left
+[1725/4100] 16.7s/question; ~11.0 h left
+[1750/4100] 16.7s/question; ~10.9 h left
+[1775/4100] 16.6s/question; ~10.7 h left
+[1800/4100] 16.7s/question; ~10.6 h left
+[1825/4100] 16.6s/question; ~10.5 h left
+[1850/4100] 16.5s/question; ~10.3 h left
+[1875/4100] 16.5s/question; ~10.2 h left
+[1900/4100] 16.5s/question; ~10.1 h left
+[1925/4100] 16.4s/question; ~9.9 h left
+[1950/4100] 16.4s/question; ~9.8 h left
+[1975/4100] 16.4s/question; ~9.7 h left
+[2000/4100] 16.4s/question; ~9.5 h left
+[2025/4100] 16.3s/question; ~9.4 h left
+[2050/4100] 16.2s/question; ~9.2 h left
+[2075/4100] 16.1s/question; ~9.1 h left
+[2100/4100] 16.1s/question; ~8.9 h left
+[2125/4100] 16.0s/question; ~8.8 h left
+[2150/4100] 15.9s/question; ~8.6 h left
+[2175/4100] 15.9s/question; ~8.5 h left
+[2200/4100] 15.8s/question; ~8.4 h left
+[2225/4100] 15.9s/question; ~8.3 h left
+[2250/4100] 15.9s/question; ~8.2 h left
+[2275/4100] 15.9s/question; ~8.1 h left
+[2300/4100] 15.9s/question; ~7.9 h left
+[2325/4100] 15.8s/question; ~7.8 h left
+[2350/4100] 15.8s/question; ~7.7 h left
+[2375/4100] 15.7s/question; ~7.5 h left
+[2400/4100] 15.7s/question; ~7.4 h left
+[2425/4100] 15.7s/question; ~7.3 h left
+[2450/4100] 15.8s/question; ~7.2 h left
+[2475/4100] 15.8s/question; ~7.1 h left
+[2500/4100] 15.8s/question; ~7.0 h left
+[2525/4100] 15.8s/question; ~6.9 h left
+[2550/4100] 15.8s/question; ~6.8 h left
+[2575/4100] 15.9s/question; ~6.7 h left
+[2600/4100] 16.0s/question; ~6.6 h left
+[2625/4100] 16.0s/question; ~6.5 h left
+[2650/4100] 15.9s/question; ~6.4 h left
+[2675/4100] 15.9s/question; ~6.3 h left
+[2700/4100] 15.9s/question; ~6.2 h left
+[2725/4100] 15.8s/question; ~6.1 h left
+[2750/4100] 15.9s/question; ~6.0 h left
+[2775/4100] 16.0s/question; ~5.9 h left
+[2800/4100] 16.0s/question; ~5.8 h left
+[2825/4100] 15.9s/question; ~5.6 h left
+[2850/4100] 15.9s/question; ~5.5 h left
+[2875/4100] 15.9s/question; ~5.4 h left
+[2900/4100] 15.9s/question; ~5.3 h left
+[2925/4100] 15.9s/question; ~5.2 h left
+[2950/4100] 15.9s/question; ~5.1 h left
+[2975/4100] 15.9s/question; ~5.0 h left
+[3000/4100] 15.9s/question; ~4.8 h left
+[3025/4100] 15.9s/question; ~4.7 h left
+[3050/4100] 15.9s/question; ~4.7 h left
+[3075/4100] 16.0s/question; ~4.5 h left
+[3100/4100] 16.0s/question; ~4.4 h left
+[3125/4100] 16.1s/question; ~4.4 h left
+[3150/4100] 16.1s/question; ~4.2 h left
+[3175/4100] 16.1s/question; ~4.1 h left
+[3200/4100] 16.2s/question; ~4.0 h left
+[3225/4100] 16.2s/question; ~3.9 h left
+[3250/4100] 16.1s/question; ~3.8 h left
+[3275/4100] 16.1s/question; ~3.7 h left
+[3300/4100] 16.1s/question; ~3.6 h left
+[3325/4100] 16.1s/question; ~3.5 h left
+[3350/4100] 16.1s/question; ~3.4 h left
+[3375/4100] 16.1s/question; ~3.2 h left
+[3400/4100] 16.1s/question; ~3.1 h left
+[3425/4100] 16.1s/question; ~3.0 h left
+[3450/4100] 16.1s/question; ~2.9 h left
+[3475/4100] 16.1s/question; ~2.8 h left
+[3500/4100] 16.1s/question; ~2.7 h left
+== Tue Nov 24 09:50:29 IST 2026 session start
+{
+ "ollama_version": true,
+ "model_digest": true,
+ "logprobs": true,
+ "determinism_probe": true,
+ "escalate_novel_off": true
+} 
+ALL OK
+to do: 582 (already done 4418)
+[25/582] 8.3s/question; ~1.3 h left
+[50/582] 9.2s/question; ~1.4 h left
+[75/582] 10.4s/question; ~1.5 h left
+[100/582] 11.0s/question; ~1.5 h left
+[125/582] 10.8s/question; ~1.4 h left
+[150/582] 10.8s/question; ~1.3 h left
+[175/582] 11.0s/question; ~1.2 h left
+[200/582] 11.0s/question; ~1.2 h left
+[225/582] 11.3s/question; ~1.1 h left
+[250/582] 11.5s/question; ~1.1 h left
+[275/582] 11.5s/question; ~1.0 h left
+[300/582] 11.6s/question; ~0.9 h left
+[325/582] 11.4s/question; ~0.8 h left
+[350/582] 11.5s/question; ~0.7 h left
+[375/582] 11.6s/question; ~0.7 h left
+[400/582] 11.8s/question; ~0.6 h left
+[425/582] 11.7s/question; ~0.5 h left
+[450/582] 11.8s/question; ~0.4 h left
+[475/582] 11.8s/question; ~0.4 h left
+[500/582] 12.1s/question; ~0.3 h left
+[525/582] 11.8s/question; ~0.2 h left
+[550/582] 12.1s/question; ~0.1 h left
+[575/582] 12.5s/question; ~0.0 h left
+[582/582] 12.7s/question; ~0.0 h left
+== Tue Nov 24 11:56:12 IST 2026 single certification
+ alpha mode format procedure  n_planned  n_eff  n_rows  n_B  n_nonB  start_index  threshold    N   K        U
+  0.10 fast  nonmc       v5b       1000    996    1000    1     999          1.0   0.217277  807  64 0.096744
+  0.10 full     mc       v5b       2000   1903    2000   13    1987          1.0   0.117027  622  37 0.077516
+  0.10 full  nonmc       v5b       1000    996    1000    1     999          1.0   0.442648  880  61 0.085075
+  0.15 fast  nonmc       v5b       1000    996    1000    1     999          1.0   0.444354  953 111 0.134979
+  0.15 full     mc       v5b       2000   1903    2000   13    1987          1.0   0.336473 1047 129 0.141186
+  0.15 full  nonmc       v5b       1000    996    1000    1     999          1.0   2.444354  953 111 0.134979
+  0.20 fast  nonmc       v5b       1000    996    1000    1     999          1.0   0.982599  999 149 0.168955
+  0.20 full     mc       v5b       2000   1903    2000   13    1987          1.0   0.399925 1154 174 0.169199
+  0.20 full  nonmc       v5b       1000    996    1000    1     999          1.0   2.982599  999 149 0.168955
+== Tue Nov 24 11:56:48 IST 2026 single test evaluation (certificate commit 2ea6d1206ea8569c4d0b40f3220343cab3a26924)
+ alpha mode   kept  kept_err                              kept_err_ci95  within_target sys_acc
+  0.10 full 0.5940  0.066498 [0.05299740247074081, 0.08219058487624492]           True    None
+  0.10 fast 0.5530  0.073237 [0.05858288703979417, 0.09020717109365345]           True    None
+  0.15 full 0.7360  0.114810  [0.09896548938043835, 0.1322087192385075]           True    None
+  0.15 fast 0.7360  0.114810  [0.09896548938043835, 0.1322087192385075]           True    None
+  0.20 full 0.7825  0.140575 [0.12372152253810852, 0.15878920222784007]           True    None
+  0.20 fast 0.7825  0.140575 [0.12372152253810852, 0.15878920222784007]           True    None
+{
+ "ollama_version": true,
+ "model_digest": true,
+ "logprobs": true,
+ "determinism_probe": true,
+ "escalate_novel_off": true
+} 
+ALL OK
+== Tue Nov 24 12:04:06 IST 2026 PIPELINE_DONE

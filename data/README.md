@@ -3,7 +3,12 @@
 All datasets, in one flat folder (scripts address them by file name). Every row is one question answered by
 Phi-3-mini (local, Ollama) and, where needed, gpt-oss-120b (Groq). Ground truth is known for every question.
 
-## Used to train the router (`python3 -m care_router.train`)
+The certified router is trained on the 2,681 in-distribution questions in the master table
+(`research/6_frozen/train_frozen.py`) and then certified on fresh questions collected later (`research/6_frozen/`);
+the fresh data is not in this folder. The same development data feeds the development study (`research/7_dev_study/`)
+and is used to remove near-duplicates from the fresh pool.
+
+## Used to train the router (certified: `research/6_frozen/train_frozen.py`; earlier v4: `python3 -m care_router.train`)
 | File | Rows | What it is |
 |---|---|---|
 | `phaseB_unified_fmt.csv` | 2,979 | **Master table.** One row per question: query, benchmark (`source`, `tier`), format, small/large answers and correctness, log-prob confidence features, `ood` flag (ARC), paraphrase `group`. |

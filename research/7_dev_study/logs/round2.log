@@ -1,0 +1,30 @@
+hgb_small+mc_os0       kept@.15 0.6139 err 0.1079 | @.10 0.4765 | @.20 0.7482 | fast@.15 0.5379 | passes 3.24 | 48s
+{
+ "round1_winner": "hgb_small",
+ "round2": {
+  "hgb_small+mc_os0": {
+   "pass": false,
+   "delta_kept_points": [
+    -0.16,
+    0.2,
+    0.92,
+    0.32,
+    -0.2,
+    0.88
+   ],
+   "passes_change": 0.0161
+  }
+ },
+ "final_design": "hgb_small"
+}
+hgb_small+feat_conf_only kept@.15 0.4367 err 0.1144 | @.10 0.2181 | @.20 0.6718 | fast@.15 0.4367 | passes 0.66 | 51s
+hgb_small+feat_no_knn  kept@.15 0.6093 err 0.1081 | @.10 0.4736 | @.20 0.7386 | fast@.15 0.5314 | passes 3.15 | 53s
+hgb_small+feat_no_optscore kept@.15 0.5710 err 0.1081 | @.10 0.4707 | @.20 0.7081 | fast@.15 0.4990 | passes 2.65 | 67s
+hgb_small+feat_no_consistency kept@.15 0.5346 err 0.1108 | @.10 0.2299 | @.20 0.7362 | fast@.15 0.5346 | passes 2.29 | 61s
+hgb_small+single_stage kept@.15 0.5052 err 0.1105 | @.10 0.2162 | @.20 0.7129 | fast@.15 0.5052 | passes 1.10 | 60s
+hgb_small+always_stage2 kept@.15 0.6358 err 0.1047 | @.10 0.4781 | @.20 0.7471 | fast@.15 0.5526 | passes 4.88 | 65s
+hgb_small+care_rt      kept@.15 0.6110 err 0.1042 | @.10 0.4818 | @.20 0.7391 | fast@.15 0.5399 | passes 3.19 | 65s
+hgb_small+b_in_training kept@.15 0.6173 err 0.1064 | @.10 0.4715 | @.20 0.7339 | fast@.15 0.5457 | passes 3.10 | 64s
+hgb_small+n_planned    kept@.15 0.6118 err 0.1065 | @.10 0.4794 | @.20 0.7390 | fast@.15 0.5397 | passes 3.16 | 66s
+hgb_small+logreg       kept@.15 0.5916 err 0.1063 | @.10 0.4833 | @.20 0.7170 | fast@.15 0.5423 | passes 2.69 | 59s
+ablations done

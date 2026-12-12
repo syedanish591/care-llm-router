@@ -1,0 +1,70 @@
+{
+ "n_dev": 1200,
+ "B_rate": 0.0,
+ "small_accuracy_nonB": 0.5816666666666667,
+ "means": {
+  "base": {
+   "seed": 49.5,
+   "kept_0.10": 0.0,
+   "kept_err_0.10": NaN,
+   "passes_0.10": 0.0,
+   "kept_0.15": 0.0,
+   "kept_err_0.15": NaN,
+   "passes_0.15": 0.0,
+   "kept_0.20": 0.0045,
+   "kept_err_0.20": 0.2557,
+   "passes_0.20": 0.0642,
+   "auroc_s1": 0.7403,
+   "auroc_s2": 0.7399,
+   "auroc_rt": 0.6271,
+   "auroc_logprob": 0.7048
+  },
+  "short": {
+   "seed": 49.5,
+   "kept_0.10": 0.0,
+   "kept_err_0.10": NaN,
+   "passes_0.10": 0.0,
+   "kept_0.15": 0.0062,
+   "kept_err_0.15": 0.1354,
+   "passes_0.15": 0.0712,
+   "kept_0.20": 0.1758,
+   "kept_err_0.20": 0.1483,
+   "passes_0.20": 1.7368,
+   "auroc_s1": 0.7403,
+   "auroc_s2": 0.8035,
+   "auroc_rt": 0.6271,
+   "auroc_logprob": 0.7048
+  },
+  "txt": {
+   "seed": 49.5,
+   "kept_0.10": 0.0,
+   "kept_err_0.10": NaN,
+   "passes_0.10": 0.0,
+   "kept_0.15": 0.0,
+   "kept_err_0.15": NaN,
+   "passes_0.15": 0.0,
+   "kept_0.20": 0.0057,
+   "kept_err_0.20": 0.1763,
+   "passes_0.20": 0.0679,
+   "auroc_s1": 0.742,
+   "auroc_s2": 0.7676,
+   "auroc_rt": 0.6271,
+   "auroc_logprob": 0.7048
+  }
+ },
+ "delta_points_vs_base": {
+  "txt": {
+   "0.1": 0.0,
+   "0.15": 0.0,
+   "0.2": 0.11
+  },
+  "short": {
+   "0.1": 0.0,
+   "0.15": 0.62,
+   "0.2": 17.13
+  }
+ },
+ "rule": "adopt the variant (txt or short) with the larger delta at 0.15 among those with delta >= +1.0 at 0.15 and no target < -1.0; else base",
+ "final_variant": "base"
+}
+STUDY_DONE
