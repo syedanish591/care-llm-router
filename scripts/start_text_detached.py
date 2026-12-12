@@ -1,4 +1,4 @@
-"""Start an A7 (text certification) stage as its own session that survives closing Terminal or the Claude app.
+"""Start an A7 (text certification) stage as its own session that survives closing Terminal or the app that started it.
     python3 scripts/start_text_detached.py dev|fresh"""
 import os, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

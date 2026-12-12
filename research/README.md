@@ -32,7 +32,7 @@ Collection and analysis scripts in folders 1–3, `5_label_audit/` and `6_benchm
 
     research/run.sh research/2_early_baselines/compute_cascade.py
 
-Scripts in `4_final_experiments/` were run in the analysis sandbox on copies of `data/`; they document exactly how
+Scripts in `4_final_experiments/` were run in a separate working folder on copies of `data/`; they document exactly how
 each reported number was computed. To re-run one, point its data paths at `data/` (they read the same CSV names).
 
 The frozen pipelines (`6_frozen/`, `9_text/`) are run from the project folder as described in

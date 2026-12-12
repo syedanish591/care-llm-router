@@ -4,7 +4,7 @@ Routes each query to the local small model (Phi-3-mini via Ollama) or the large 
 keeping a small-model answer only when its risk is below the threshold certified for the query's answer type.
 
 Two routers are in the repository:
-- `artifacts_v5f/` (with `artifacts_v5t/` for short text answers): the **certified router**. Use this one.
+- `artifacts_v5f/` (with `artifacts_v5t/` for short text answers): the certified router. Use this one.
 - `artifacts/`: the earlier v4 router. It is not certified and is kept for the unit tests.
 
 ## Setup
@@ -87,19 +87,19 @@ others wait `CARE_QUEUE_WAIT` 30 s then HTTP 503), Groq circuit breaker (`CARE_B
 text stored only with `CARE_LOG_QUERY_TEXT=1`). Run a single worker process: the guards keep their state in memory.
 
 ## Latency features
-* **Fast replies** (`fast=true`, chat default on): numeric questions skip the 3 extra local checks and are kept only if
+* Fast replies (`fast=true`, chat default on): numeric questions skip the 3 extra local checks and are kept only if
   their one-pass (stage-1) risk is below a threshold certified separately for this mode. On the fresh test set, Fast
   mode kept 81.5% of numeric questions (8.3% error) at the 10% target and made the same decisions as full mode at 15%
   and 20%. Multiple-choice questions keep their extra checks.
-* **Keep-warm**: the service pings Phi-3-mini every `CARE_KEEP_WARM` seconds (240) so Ollama does not unload it.
-* **Repeat cache**: identical questions with the same settings are answered instantly (`CARE_CACHE_SIZE` 500;
+* Keep-warm: the service pings Phi-3-mini every `CARE_KEEP_WARM` seconds (240) so Ollama does not unload it.
+* Repeat cache: identical questions with the same settings are answered instantly (`CARE_CACHE_SIZE` 500;
   `CARE_CACHE_TTL` 0 keeps them until CARE restarts). Large-model answers are also remembered until restart
   (`CARE_REMEMBER_LARGE`). Nothing is written to disk, and failed answers are never cached.
 
 ## Monitoring
 * `GET /monitor`: per-format drift status from the request log (PSI of stage-1 risk against the calibration reference,
   PSI of query similarity, novelty rate): ok, warn or alert, plus the shadow-audit estimate below.
-* **Shadow audit** (`CARE_AUDIT_RATE`, for example 0.05): a random share of answers kept locally is re-asked to the
+* Shadow audit (`CARE_AUDIT_RATE`, for example 0.05): a random share of answers kept locally is re-asked to the
   large model in the background (multiple choice and numeric only). Disagreement is used as a proxy error label;
   `/monitor` reports the kept-answer error with a Clopper-Pearson upper bound per format, target and mode and, if the
   bound exceeds the target, suggests a stricter threshold. Thresholds are never changed automatically.

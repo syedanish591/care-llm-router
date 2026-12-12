@@ -5,7 +5,7 @@ OS1=['os0_top','os0_margin','os0_entropy','os0_mass','os0_orig_prob']
 OS2=OS1+['os_top','os_margin','os_entropy','os_mass_mean','os_top_std','os_orig_prob','os_argmax_is_orig','os_argmax_agree']
 def build(osdf,d):
     """osdf: care_optscore.csv; d: rows with query, small_answer_g, ground_truth. Returns per-query features + argmax answer correctness."""
-    import sys; sys.path.insert(0,'/tmp/claude-0/-home-claude/87f16574-bdcb-5cae-a924-08d5a0b9f818/scratchpad/opt')
+    import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     m=osdf.merge(d[['query','small_answer_g','ground_truth']].drop_duplicates('query'),on='query',how='left')
     P=np.stack([m[[f's{s}_p{L}' for L in LET]].values for s in range(4)],1)   # n x 4 orders x 4 options
     mass=P.sum(2); Pn=P/np.clip(mass[:,:,None],1e-9,None)

@@ -17,10 +17,7 @@ if [ ! -f artifacts_v5f/care_thresholds.json ]; then
   $PY research/6_frozen/certify_fresh.py || { echo "STOP: certification failed"; exit 1; }
   git add artifacts_v5f/care_thresholds.json artifacts_v5f/care_thresholds_pre.json artifacts_v5f/train_report.json \
           research/6_frozen/results/T1_certificates.csv research/6_frozen/results/certify.json research/REGISTRY.md
-  git commit -q -m "v5-frozen: single certification on the fresh calibration set
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015u4uXBZouGGXcqva6bx3mv"
+  git commit -q -m "v5-frozen: single certification on the fresh calibration set"
   git tag v5-certified
 fi
 C=$(git rev-list -n 1 v5-certified)
@@ -28,10 +25,7 @@ if [ ! -f research/6_frozen/results/T2_main.csv ]; then
   echo "== $(date) single test evaluation (certificate commit $C)"
   $PY research/6_frozen/evaluate_test.py --certificate-commit "$C" || { echo "STOP: evaluation failed"; exit 1; }
   git add research/6_frozen/results research/REGISTRY.md
-  git commit -q -m "v5-frozen: single evaluation on the fresh test set
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015u4uXBZouGGXcqva6bx3mv"
+  git commit -q -m "v5-frozen: single evaluation on the fresh test set"
 fi
 $PY research/6_frozen/freeze_check.py --probe-only
 echo "== $(date) PIPELINE_DONE"

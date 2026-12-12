@@ -1,4 +1,4 @@
-"""Start the CARE fresh pipeline as its own session (survives closing Terminal and restarting the Claude app)."""
+"""Start the CARE fresh pipeline as its own session (survives closing Terminal and closing the app that started it)."""
 import os, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if subprocess.run(["pgrep", "-f", "run_fresh_pipeline.sh"], capture_output=True).stdout.strip():

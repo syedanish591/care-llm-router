@@ -1,8 +1,8 @@
 # CARE: certified routing from a local LLM to a cloud LLM
 
 CARE answers each question with a small language model on your own computer (Phi-3-mini through Ollama) and sends
-it to a large cloud model (gpt-oss-120b on Groq) only when the local answer is too risky. Unlike other routers, the
-keep-or-escalate threshold comes with a statistical guarantee: the share of wrong answers among those kept on your
+it to a large cloud model (gpt-oss-120b on Groq) only when the local answer is too risky. The threshold that decides
+between keeping and escalating comes with a statistical guarantee: the share of wrong answers among those kept on your
 computer stays at or below the target you choose (10, 15 or 20%), with at least 95% confidence for each question
 type (90% for multiple choice and maths together).
 

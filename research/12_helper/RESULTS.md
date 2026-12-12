@@ -3,7 +3,7 @@
 Setup: CARE service with `artifacts_v5f`, real Phi-3-mini (Ollama 0.40.18), no Groq key (a question CARE would escalate
 returns `fallback_small`), Balanced (15%), Fast replies on. Each message sent as typed (`no_rewrite`) and through the
 helper. Messages are ad-hoc phrasings written for this check, not dataset items. Raw output: `e2e_helper.jsonl`
-(12 messages, includes the two from the user's screenshots) and `e2e_helper_more.jsonl` (20 messages).
+(12 messages, includes two messages that gave wrong answers in testing) and `e2e_helper_more.jsonl` (20 messages).
 
 | | Messages | Route changed | Escalated → kept | Kept → escalated |
 |---|---|---|---|---|

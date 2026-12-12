@@ -1,4 +1,4 @@
-"""P1.2 synthetic validity simulation (NEW FILE). Known error curve, so the TRUE kept-answer error at any threshold is exact.
+"""P1.2 synthetic validity simulation. Known error curve, so the TRUE kept-answer error at any threshold is exact.
 
 Score s ~ Uniform(0,1); P(wrong | s) = c * s**g, so the true selective risk is R(lam) = c * lam**g / (g + 1).
   'mc'    : c = 0.8,  g = 1 -> overall error 0.40, calibration n = 350
@@ -6,10 +6,11 @@ Score s ~ Uniform(0,1); P(wrong | s) = c * s**g, so the true selective risk is R
 Training sample (for v5 grids and start rule): n = 1.3 x calibration n, drawn independently; optionally with a score shift
 (training scores multiplied by 0.85) to mimic the out-of-fold vs final-model mismatch seen in the real data.
 Violation = R(lam_hat) > alpha. Nominal level per format: delta/2 = 0.05."""
-import sys, json, numpy as np
-sys.path.insert(0, '/tmp/claude-0/-home-claude/87f16574-bdcb-5cae-a924-08d5a0b9f818/scratchpad/v5')
+import os, sys, json, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import importlib.util
-spec = importlib.util.spec_from_file_location('cert', '/tmp/claude-0/-home-claude/87f16574-bdcb-5cae-a924-08d5a0b9f818/scratchpad/v5/cert.py')
+spec = importlib.util.spec_from_file_location('cert', os.path.join(HERE, 'cert.py'))
 cert = importlib.util.module_from_spec(spec); spec.loader.exec_module(cert)
 
 REPS = int(sys.argv[1]) if len(sys.argv) > 1 else 10000
