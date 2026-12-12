@@ -1,0 +1,84 @@
+{
+ "thresholds": {
+  "0.1": {
+   "mc": {
+    "skip_small_model": true,
+    "fast_keep_if_s1_le": null,
+    "fast_escalate_if_s1_ge": null,
+    "threshold": null
+   },
+   "nonmc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": null,
+    "fast_escalate_if_s1_ge": null,
+    "threshold": 0.4751918305258399
+   }
+  },
+  "0.15": {
+   "mc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": 0.10286509196580523,
+    "fast_escalate_if_s1_ge": 0.6982168764990606,
+    "threshold": 0.2800022995352441
+   },
+   "nonmc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": 0.12899497778884136,
+    "fast_escalate_if_s1_ge": 0.4852237455092536,
+    "threshold": 0.649810092460555
+   }
+  },
+  "0.2": {
+   "mc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": 0.22830555412131756,
+    "fast_escalate_if_s1_ge": 0.6982168764990606,
+    "threshold": 0.44568239938851706
+   },
+   "nonmc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": 0.19228307649258183,
+    "fast_escalate_if_s1_ge": 0.4852237455092536,
+    "threshold": 2.87457750975327
+   }
+  }
+ },
+ "thresholds_fast": {
+  "0.1": {
+   "nonmc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": null,
+    "fast_escalate_if_s1_ge": null,
+    "threshold": 0.14240032334997968,
+    "score": "stage1_risk"
+   }
+  },
+  "0.15": {
+   "nonmc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": null,
+    "fast_escalate_if_s1_ge": null,
+    "threshold": 0.27807689822482656,
+    "score": "stage1_risk"
+   }
+  },
+  "0.2": {
+   "nonmc": {
+    "skip_small_model": false,
+    "fast_keep_if_s1_le": null,
+    "fast_escalate_if_s1_ge": null,
+    "threshold": 0.8745775097532702,
+    "score": "stage1_risk"
+   }
+  }
+ },
+ "delta": 0.1,
+ "min_keep": 30,
+ "alphas": [
+  0.1,
+  0.15,
+  0.2
+ ],
+ "version": "v4",
+ "rule": "see care_router/router.py docstring"
+}

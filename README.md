@@ -1,50 +1,82 @@
-# CARE: Calibrated, risk-controlled LLM routing
+# CARE: certified routing from a local LLM to a cloud LLM
 
-CARE answers each question with a small local model (Phi-3-mini via Ollama) and escalates to a large model
-(gpt-oss-120b on Groq) only when the local answer is too risky. The keep/escalate threshold carries a
-statistical guarantee: with 90% confidence, the error rate of answers kept local stays at or below the target
-you choose (10%, 15% or 20%), separately for multiple-choice and other questions.
+CARE answers each question with a small language model on your own computer (Phi-3-mini through Ollama) and sends
+it to a large cloud model (gpt-oss-120b on Groq) only when the local answer is too risky. Unlike other routers, the
+keep-or-escalate threshold comes with a statistical guarantee: the share of wrong answers among those kept on your
+computer stays at or below the target you choose (10, 15 or 20%), with at least 95% confidence for each question
+type (90% for multiple choice and maths together).
 
-## Quick start (macOS)
-1. Start Ollama with `phi3:mini` pulled.
-2. Double-click **`Start CARE.command`**. Paste a Groq key when asked (typed hidden, never saved), or press Enter
-   to run local-only. The chat page opens at http://127.0.0.1:8000.
+## Results on fresh data
 
-First time on a new machine, or after upgrading scikit-learn: double-click **`scripts/Retrain and test.command`**.
+The method was frozen before any test data existed, then certified once on 3,000 new questions and tested once on
+2,000 more (MMLU multiple choice, GSM8K and arithmetic).
 
-## Folder map
+| Error target | Answered locally | Error among local answers (95% interval) | Base-paper signal, same certificate |
+|---|---|---|---|
+| 10% | 59.4% | 6.6% (5.3–8.2) | 31.3% |
+| 15% | 73.6% | 11.5% (9.9–13.2) | 61.9% |
+| 20% | 78.3% | 14.1% (12.4–15.9) | 77.4% |
+
+Short factual questions (TriviaQA) have their own certificate and met their 20, 25 and 30% targets on 1,000 fresh
+questions, answering 47.7 to 66.8% of them locally.
+
+## How it works
+
+1. The local model answers the question.
+2. A risk score estimates the chance that this answer is wrong: token confidence and the error rate on similar past
+   questions for every question, plus consistency checks (options reordered, the maths solved again) only when the
+   first look is unsure.
+3. If the risk is below the certified threshold, the local answer is kept; otherwise the question goes to the cloud.
+4. The threshold is chosen with a Learn-then-Test fixed-sequence test and Clopper-Pearson bounds on fresh
+   calibration data, which is what makes the guarantee hold.
+
+## Quick start
+
+You need Python 3.8, [Ollama](https://ollama.com) with the `phi3:mini` model, and optionally a Groq API key for the
+large model.
+
+    pip install -r requirements.txt
+    ollama pull phi3:mini
+    CARE_ARTIFACTS=artifacts_v5f OMP_NUM_THREADS=1 python3 -m uvicorn care_service.app:app --host 127.0.0.1 --port 8000
+
+Then open http://127.0.0.1:8000. To use the large model, set `GROQ_API_KEY` before starting; without it, questions
+CARE would escalate are answered locally and marked as uncertain.
+
+On macOS you can instead double-click `Start CARE.command`, which asks for the Groq key (typed hidden, never saved)
+and serves the certified router.
+
+The trained models are tied to scikit-learn 1.3.2 (pinned in `requirements.txt`); the router refuses files trained
+with another version.
+
+## Tests
+
+    CARE_NO_AUTOAPP=1 python3 -m pytest -q tests
+
+138 tests; none of them call Ollama or Groq. In a fresh copy, 8 of them are skipped: they check an optional
+development build (`artifacts_v5/`, made with `python3 -m care_router.train_v5`) that is not in the repository.
+
+## Repository layout
+
 | Path | What it is |
 |---|---|
-| `Start CARE.command` | Starts the service and opens the chat page. |
-| `care_router/` | Router library: features, risk models, Learn-then-Test thresholds, routing rules, training (`train.py`), drift monitoring. |
-| `care_service/` | FastAPI service and chat UI: `/` chat, `/chat`, `/ask` (API), `/health`, `/metrics`, `/monitor`, `/targets`. |
-| `care_collect/` | Model calls, answer parsers and signal collectors shared by data collection and serving. |
-| `artifacts/` | Trained model and certified thresholds (`care_model.joblib`, `care_thresholds.json`, `train_report.json`). |
-| `data/` | All datasets; see `data/README.md`. |
-| `tests/` | 110 automatic tests (no Ollama or Groq needed; they use the trained artifacts on disk and fake model clients). |
-| `scripts/` | Retrain-and-test, Groq connection check, live check, latency benchmark. |
-| `logs/` | Request log (`care_requests.jsonl`, query text hashed) and optional audit log. |
-| `docs/` | Router guide, project brief, literature analysis, early reports. |
-| `research/` | Experiments behind the paper, by stage; see `research/README.md`. |
-| `archive/` | Superseded material kept instead of deleted; see `archive/README.md`. |
+| `care_router/` | The router: features, risk models, certification, routing rules, drift monitoring. |
+| `care_service/` | Web service and chat page (FastAPI). |
+| `care_collect/` | Prompts, model calls and answer graders shared by data collection and serving. |
+| `artifacts_v5f/`, `artifacts_v5t/` | The certified models and thresholds (multiple choice and maths; short facts). |
+| `artifacts/` | The earlier, uncertified v4 router, kept for the unit tests. |
+| `data/` | Development data with model answers; see `data/README.md`. |
+| `research/` | Every experiment behind the paper, by stage; see `research/README.md`. |
+| `docs/` | Reproducibility guide, router API guide, project brief, literature notes. |
+| `scripts/` | Helper scripts for collection, checks and benchmarks. |
+| `tests/` | Automated tests. |
 
-## Research protocol (v5-frozen) and paper package
-The certified version of CARE follows a frozen protocol: training on the 2,681 development questions, a single certification on fresh calibration questions and a single evaluation on fresh test questions. See:
-- `docs/REPRODUCIBILITY.md`: every command, in order, with environment versions.
-- `care_router/pipeline.py`: the method (shared by the development study, certification and evaluation).
-- `research/7_dev_study/`: the development study (ablations, model choice, CARE vs RT) and its pre-written adoption rule.
-- `research/6_frozen/`: pool building, dedup, draw, collection, certification, evaluation and freeze checks; `frozen_config.json` holds every constant.
-- `research/8_paper/`: figures and tables for the paper.
-- `research/REGISTRY.md`: every frozen-protocol run, with commit and SHA-256 hashes.
+## Reproducing the paper
 
-## Commands (run from this folder)
-    python3 -m care_router.train                     # retrain: data/ -> artifacts/
-    python3 -m pytest -q tests                       # all tests (or: python3 -m unittest discover -s tests -t .)
-    python3 -m uvicorn care_service.app:app --host 127.0.0.1 --port 8000 --workers 1
-    python3 -m scripts.live_check [--large]          # live smoke test (Ollama; Groq with --large)
-    python3 -m scripts.latency_bench                 # latency benchmark
+`docs/REPRODUCIBILITY.md` lists every command in order. The git tags mark the protocol: `v5-frozen` (method frozen
+before fresh data), `v5-certified` (single certification and test), and `v5t-frozen` and `v5t-certified` for short
+factual answers. `research/REGISTRY.md` records every run with its commit and file hashes.
 
-## Configuration (environment variables)
+## Configuration
 | Variable | Default | Meaning |
 |---|---|---|
 | `GROQ_API_KEY` | unset | Large-model key; without it escalations fall back to the local answer, flagged uncertain. |
@@ -59,25 +91,21 @@ The certified version of CARE follows a frozen protocol: training on the 2,681 d
 | `CARE_REMEMBER_LARGE` | 1000 | Large-model answers remembered in memory until CARE restarts, so the same question is not sent to Groq twice (0 = off). |
 | `CARE_SUGGEST` | 1 | Chat page "Did you mean …": for a short phrase or a misspelt question, the local model offers a complete question the user can take, edit or ignore (never applied automatically; paused while a question is being answered). 0 = off. |
 | `CARE_ALLOWED_HOSTS` | `127.0.0.1,localhost,[::1]` | Host names the service answers to (blocks DNS-rebinding access from web pages); add your machine's name to serve on a network. |
-| `CARE_DATA`, `CARE_ARTIFACTS`, `CARE_LOG_DIR` | `data/`, `artifacts/`, `logs/` | Folder overrides. `Start CARE.command` serves the certified v5 router (`artifacts_v5f`) since 6 Dec 2026 (`CARE_ARTIFACTS=artifacts` for the old v4); set `CARE_ARTIFACTS=artifacts_v5f` for the certified v5 router (multiple choice and numeric at 10/15/20%; short factual text at 20% via `artifacts_v5t`, which the router loads automatically; text at 10/15% goes to the large model). |
+| `CARE_ARTIFACTS` | `artifacts` | Which router to serve. Use `artifacts_v5f` for the certified router (the macOS launcher does this); `artifacts` is the earlier, uncertified v4 router used by the unit tests. |
+| `CARE_DATA`, `CARE_LOG_DIR` | `data/`, `logs/` | Folder overrides. |
 
-## Operating notes
-- The guarantee holds while traffic resembles the calibration data. Watch `/monitor`; on an alert, label 100-300
-  recent queries and retrain.
-- Artifacts are tied to the scikit-learn version that trained them; the router refuses mismatched files.
-- Secrets: never commit `project-admin_accessKeys.csv` (listed in `.gitignore`); move it out of this folder and
-  rotate any keys it contains. Rotate the Groq key used during development.
-- Decisions use the raw risk score; `risk_calibrated` in each answer is a display-only probability.
-- The v4 router (`artifacts/`) is NOT certified (thresholds predate the v5 protocol, no text model); the chat page's
-  "at most X% wrong" applies to the certified router, which `Start CARE.command` uses by default since 6 Dec 2026.
-- The guarantee covers 4-option multiple choice, calculations and word problems, and short factual questions. Other
-  questions (explanations, factual questions about a number) get a text risk check and are kept locally when it is
-  confident, labelled "not covered by the error guarantee"; set `CARE_OUTSIDE_POPULATION=escalate` to send them to the
-  large model instead.
+## Limits of the guarantee
+
+- It holds while new questions resemble the calibration questions; the `/monitor` endpoint reports drift.
+- It covers four-option multiple choice, calculations and word problems, and short factual questions. Other
+  questions (such as explanations) are answered locally only when a risk check is confident, and are labelled
+  "not covered by the error guarantee".
+- It is per question type, not per subject, and it does not check the cloud model's answers.
 
 ## Licence and third-party material
-- The code in this repository is released under the MIT licence (see `LICENSE`).
-- Questions in `data/` and `research/` come from MMLU, GSM8K and TriviaQA, and stay under their own licences; see
+
+- The code is released under the MIT licence (see `LICENSE`).
+- Questions in `data/` and `research/` come from MMLU, GSM8K and TriviaQA and stay under their own licences; check
   each dataset's original source before reusing them.
 - The chat page bundles marked, DOMPurify and KaTeX in `care_service/static/vendor/`, each with its licence file.
-- Model answers were produced by Phi-3-mini (via Ollama) and gpt-oss-120b (via Groq).
+- Model answers were produced by Phi-3-mini (through Ollama) and gpt-oss-120b (through Groq).

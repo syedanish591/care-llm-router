@@ -4,7 +4,7 @@ project-admin_accessKeys.csv
 .env
 *.pem
 # machine-specific / generated
-artifacts/
+# (artifacts/ holds the earlier v4 router that the unit tests use; it is committed)
 logs/
 archive/
 __pycache__/
